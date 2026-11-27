@@ -2,93 +2,212 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contato | Leonardo P. Soares</title>
-    <meta name="description" content="Entre em contato com Leonardo P. Soares — e-mail, Linktree, GitHub e mais.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato | Leonardo P. Soares</title>
+  <meta name="description" content="Canais diretos de contato com Leonardo P. Soares." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
 
-    <!-- Script síncrono anti-FOUC (Prevenção de flash de tema) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light', 'light-theme');
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
         }
-    </script>
+      } catch (e) { }
+    })();
+  </script>
 
-    <!-- Fontes Google Otimizadas (display=swap, zero CLS) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body data-theme="kon">
-    <div class="content-wrapper">
-        <header class="hero glass-panel">
-            <h1>Contato</h1>
-            <p class="subtitle">Quer conversar sobre tecnologia, jogos ou ideias de projetos? Me acha por aqui. <svg
-                    class="anime-icon" style="color: var(--accent-gold);" aria-hidden="true">
-                    <use href="#icon-tea-cup"></use>
-                </svg></p>
-        </header>
+<body data-theme="kon" data-bg-key="contato">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-        <section class="contact-grid">
-            <a href="mailto:webglossdev@proton.me" class="bubble-card">
-                <span class="tape-label">SIDE-A // DIRECT TRANSMISSION</span>
-                <h3><svg class="anime-icon" style="color: var(--accent-gold);">
-                        <use href="#icon-tea-cup"></use>
-                    </svg> E-mail</h3>
-                <p>webglossdev@proton.me</p>
-            </a>
+  <main id="main-content" class="page-stage">
+    <header class="glass-sheet room-hero kon-tea-hero">
+      <div class="theme-ornament kon-music-ornament" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h1 class="glass-title">Contato</h1>
+      <p class="glass-copy" style="max-width: 64ch;">
+        Quer conversar sobre tecnologia, jogos, animes ou ideias de projetos? Me acha fácil por aqui.
+      </p>
+    </header>
 
-            <a href="https://wa.me/5521979475834" class="bubble-card">
-                <span class="tape-label">SIDE-A // INSTANT COMM</span>
-                <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                        <use href="#icon-cake-slice"></use>
-                    </svg> WhatsApp</h3>
-                <p>(21) 97947-5834</p>
-            </a>
+    <div class="contato-cassette-grid">
+      <!-- LADO A: Canais Diretos & Preferências (1ed3847) -->
+      <section class="glass-sheet cassette-shell" aria-label="Lado A: Canais diretos">
+        <div class="cassette-label">
+          <div class="cassette-label__head">
+            <span class="cassette-side-tag">DIRECT CHANNELS</span>
+            <span class="glass-kicker">C-60</span>
+          </div>
 
-            <a href="https://linktr.ee/webglossdev" target="_blank" rel="noopener noreferrer" class="bubble-card">
-                <span class="tape-label">SIDE-B // EXTERNAL PORTAL</span>
-                <h3><svg class="anime-icon" style="color: var(--accent-gold);">
-                        <use href="#icon-guitar"></use>
-                    </svg> Linktree</h3>
-                <p>Todos os meus links em um só lugar.</p>
-            </a>
+          <div class="channel-row">
+            <div>
+              <h3>WhatsApp</h3>
 
-            <a href="https://github.com/webglossdev" target="_blank" rel="noopener noreferrer" class="bubble-card">
-                <span class="tape-label">SIDE-B // SOURCE REPO</span>
-                <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                        <use href="#icon-guitar"></use>
-                    </svg> GitHub</h3>
-                <p>Repositórios e código open source.</p>
-            </a>
-        </section>
+            </div>
+            <div class="channel-actions">
 
-        <section class="glass-card contact-preferences">
-            <h2><svg class="anime-icon" style="color: var(--accent-gold);">
-                    <use href="#icon-tea-cup"></use>
-                </svg> Como eu prefiro ser contatado</h2>
-            <p>O Whatsapp é o melhor caminho pra qualquer coisa — dúvidas, ideias, feedback sobre algum projeto,
-                ou só pra trocar uma ideia sobre tech. Se for sobre um projeto específico, vale citar o nome
-                que eu respondo mais rápido. Caso queira mandar algo mais longo e formal, mande no meu e-mail, se eu não
-                responder em duas semanas me dá um toque no Whatsapp</p>
-            <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted);">
-                <svg class="anime-icon" style="color: var(--accent-rose);">
-                    <use href="#icon-cake-slice"></use>
-                </svg> Se você é de uma empresa e está me procurando para trabalho,
-                <a href="/contrate-me.html" style="color: var(--accent-gold); text-decoration: underline;">acesse minha
-                    página profissional</a>.
-            </p>
-        </section>
+              <a href="https://wa.me/5521979475834" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini glass-pill--accent">
+                <span>Abrir</span>
+                <svg class="ui-icon" aria-hidden="true">
+                  <use href="#ui-arrow-up-right"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="channel-row">
+            <div>
+              <h3>E-mail (Proton)</h3>
+              <p id="copy-email">webglossdev@proton.me</p>
+            </div>
+            <div class="channel-actions">
+              <button type="button" class="glass-pill glass-pill--mini" data-copy="#copy-email"
+                aria-label="Copiar e-mail">
+                <svg class="ui-icon" aria-hidden="true">
+                  <use href="#ui-copy"></use>
+                </svg>
+                <span data-copy-label>Copiar</span>
+              </button>
+              <a href="mailto:webglossdev@proton.me?subject=Contato%20via%20webglossdev.tech"
+                class="glass-pill glass-pill--mini">Enviar</a>
+            </div>
+          </div>
+
+          <div class="channel-row">
+            <div>
+              <h3>Central de Links</h3>
+              <p>Linktree temporário enquanto finalizo a nova página de links e redes.</p>
+            </div>
+            <div class="channel-actions">
+              <a href="https://linktr.ee/webglossdev" data-original-href="/links/" target="_blank"
+                rel="noopener noreferrer" class="glass-pill glass-pill--mini">
+                <span>Linktree</span>
+                <svg class="ui-icon" aria-hidden="true">
+                  <use href="#ui-arrow-up-right"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="channel-row">
+            <div>
+              <h3>GitHub</h3>
+              <p>Repositórios e código aberto (@webglossdev).</p>
+            </div>
+            <div class="channel-actions">
+              <a href="https://github.com/webglossdev" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">
+                <span>GitHub</span>
+                <svg class="ui-icon" aria-hidden="true">
+                  <use href="#ui-arrow-up-right"></use>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="cassette-reels" aria-hidden="true">
+            <span class="cassette-reel"></span>
+            <span class="cassette-reel"></span>
+          </div>
+        </div>
+        <div class="cassette-trap" aria-hidden="true"></div>
+
+        <hr class="glass-divider" style="margin-top: 38px;" />
+
+        <h2 style="font-size: 19px; font-weight: 400; margin-bottom: 8px;">Como eu prefiro ser contatado</h2>
+        <p class="glass-copy" style="font-size: 14.5px;">
+          O WhatsApp é o melhor caminho pra qualquer coisa — dúvidas, ideias, feedback sobre algum projeto ou só pra
+          trocar uma ideia sobre tech.
+          Se for sobre um projeto específico, vale citar o nome que eu respondo mais rápido. Caso queira mandar algo
+          mais longo e formal, mande no meu e-mail
+          (se eu não responder em duas semanas me dá um toque no WhatsApp).
+        </p>
+
+      </section>
+
+      <!-- LADO B: Recado Rápido pro Discord -->
+      <section class="glass-sheet cassette-shell" aria-label="Lado B: Recado rápido sem burocracia">
+        <div class="cassette-label">
+          <div class="cassette-label__head">
+            <span class="cassette-side-tag">RECADO RÁPIDO (DISCORD)</span>
+            <span class="glass-kicker">SEM LOGIN</span>
+          </div>
+
+          <p class="glass-copy" style="font-size: 14.5px; margin-bottom: 16px;">
+            Não precisa montar um e-mail formal só pra trocar uma ideia. Manda por aqui que cai no meu Discord na hora
+            <!--(ou vai pro mural em <code>/sobre/#mural</code> se quiser) -->.
+          </p>
+
+          <form id="recado-form-contato" class="recado-form" data-recado-form data-origem="contato">
+            <div class="recado-field">
+              <label for="contato-nome">Como te chamar? (opcional)</label>
+              <input type="text" id="contato-nome" name="nome" class="glass-input" maxlength="60"
+                placeholder="Seu nome, @nick ou visitante" />
+            </div>
+
+            <div class="recado-field">
+              <label for="contato-msg">Sua mensagem</label>
+              <textarea id="contato-msg" name="mensagem" class="glass-textarea" minlength="3" maxlength="500" required
+                placeholder="Pode mandar uma dúvida de tutorial, indicação de anime ou só dar um oi..."></textarea>
+            </div>
+
+            <div class="sr-only" aria-hidden="true">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="recado-field">
+              <div class="recado-vis-group">
+                <label class="recado-vis-option">
+                  <input type="radio" name="visibilidade" value="privado" checked />
+                  <strong>Só pro Leo (Discord)</strong>
+                  <small>Mensagem direta privada</small>
+                </label>
+                <!-- <label class="recado-vis-option">
+                  <input type="radio" name="visibilidade" value="publico" />
+                  <strong>Mandar pro Mural</strong>
+                  <small>Aparece em /sobre/#mural após aprovação</small>
+                </label>
+              </div> -->
+              </div>
+
+              <div class="recado-form-foot">
+                <span class="recado-char-count" data-char-count>0 / 500</span>
+                <button type="submit" class="glass-pill glass-pill--accent">
+                  <svg class="ui-icon" aria-hidden="true">
+                    <use href="#ui-send"></use>
+                  </svg>
+                  <span data-submit-label>Mandar pro Discord →</span>
+                </button>
+              </div>
+
+              <p class="recado-status" data-recado-status role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+        <div class="cassette-trap" aria-hidden="true"></div>
+      </section>
     </div>
+  </main>
 
-    <script defer src="/layout.js"></script>
-    <script defer src="/script.js"></script>
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/guestbook.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
 </body>
 
 </html>

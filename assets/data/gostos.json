@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T05:38:10.000Z",
+  "categories": [
+    {
+      "id": "animes",
+      "label": "Animes & Histórias"
+    },
+    {
+      "id": "jogos",
+      "label": "Jogos"
+    },
+    {
+      "id": "musica-criadores",
+      "label": "Músicas, Eletrônica, Rock & Criadores"
+    }
+  ],
+  "items": [
+    {
+      "id": "madoka-magica",
+      "title": "Puella Magi Madoka Magica",
+      "subtitle": "Série (2011), Rebellion & Walpurgisnacht: Rising",
+      "category": "animes",
+      "favoriteRank": 1,
+      "tags": [
+        "Top #1",
+        "Fantasia",
+        "Suspense",
+        "Drama"
+      ],
+      "accent": "#f472b6",
+      "cover": "/assets/wallpapers/original/bg-madoka.jpg",
+      "coverAvif": "/assets/wallpapers/avif/bg-madoka.avif",
+      "coverWebp": "/assets/wallpapers/webp/bg-madoka.webp",
+      "characters": [
+        "Homura Akemi",
+        "Madoka Kaname",
+        "Mami Tomoe",
+        "Sayaka Miki"
+      ],
+      "shortNote": "Meu anime favorito, cada regra mágica tem preço matemático e peso emocional.",
+      "review": "É facilmente o meu #1. Não é só pelo choque visual ou pelo estilo de arte de desenho + stop motion, mas porque tudo ali tem consequência: desde o sistema rígido de entropia dos Incubadores até os quase 100 loops temporais da Homura movidos por devoção extrema. Em Rebellion então, o choque entre idealismo e realidade bate ainda mais forte."
+    },
+    {
+      "id": "chuunibyou",
+      "title": "Chuunibyou demo Koi ga Shitai!",
+      "subtitle": "Kyoto Animation · Romance & Comédia",
+      "category": "animes",
+      "favoriteRank": 2,
+      "tags": [
+        "Romance",
+        "Comédia",
+        "Drama"
+      ],
+      "accent": "#38bdf8",
+      "cover": "/assets/wallpapers/original/bg-chuunibyou.jpg",
+      "coverAvif": "/assets/wallpapers/avif/bg-chuunibyou.avif",
+      "coverWebp": "/assets/wallpapers/webp/bg-chuunibyou.webp",
+      "characters": [
+        "Rikka Takanashi",
+        "Yuuta Togashi",
+        "Sanae Dekomori"
+      ],
+      "shortNote": "A fantasia como escudo emocional; e o tema padrão da Home e da minha página de Links.",
+      "review": "À primeira vista parece só comédia sobre adolescência e imaginação exagerada, mas por baixo tem um drama bem sincero sobre luto, fuga da realidade e crescer sem apagar quem você é. A dinâmica da Rikka com o Yuuta tem leveza, mas acerta em cheio quando o peso emocional aparece."
+    },
+    {
+      "id": "gosick",
+      "title": "Gosick",
+      "subtitle": "Mistério Histórico & Romance",
+      "category": "animes",
+      "favoriteRank": 3,
+      "tags": [
+        "Mistério",
+        "Drama",
+        "Romance"
+      ],
+      "accent": "#f59e0b",
+      "cover": "/assets/wallpapers/original/bg-gosick.jpg",
+      "coverAvif": "/assets/wallpapers/avif/bg-gosick.avif",
+      "coverWebp": "/assets/wallpapers/webp/bg-gosick.webp",
+      "characters": [
+        "Victorique de Blois",
+        "Kazuya Kujo",
+        "Grevil de Blois",
+        "Cecile Lafitte"
+      ],
+      "shortNote": "Casos de mistério que escalam para uma história de lealdade contra o caos.",
+      "review": "Gosick mora no meu topo junto de Madoka e Chuunibyou pelo mesmo motivo: não é romance vazio, tem altas apostas e uma devoção interessante entre o Kazuya e a Victorique. Começa com enigmas fechados na biblioteca e vai crescendo até virar uma jornada pesada onde eles literalmente enfrentam o mundo para ficarem juntos."
+    },
+    {
+      "id": "rezero",
+      "title": "Re:Zero − Starting Life in Another World",
+      "subtitle": "Isekai Psicológico & Suspense",
+      "category": "animes",
+      "favoriteRank": 4,
+      "tags": [
+        "Psicológico",
+        "Consequências",
+        "World-building"
+      ],
+      "accent": "#a855f7",
+      "cover": "/assets/wallpapers/original/bg-contrate.jpg",
+      "coverAvif": "/assets/wallpapers/avif/bg-contrate.avif",
+      "coverWebp": "/assets/wallpapers/webp/bg-contrate.webp",
+      "characters": [
+        "Natsuki Subaru",
+        "Reinhard van Astrea",
+        "Rem & Ram",
+        "Emilia",
+        "Beatrice"
+      ],
+      "shortNote": "Quando voltar no tempo não é poder apelão, mas sim desgaste psicológico.",
+      "review": "Gosto muito de como Re:Zero desmonta o clichê de herói invencível. Cada erro custa caro mentalmente, os personagens têm falhas reais e o world-building cheio de facções, mistérios e pactos te prende tentando juntar as peças junto com o protagonista."
+    },
+    {
+      "id": "made-in-abyss",
+      "title": "Made in Abyss",
+      "subtitle": "Aventura & Mistério",
+      "category": "animes",
+      "favoriteRank": 5,
+      "tags": [
+        "Terror Biológico",
+        "Aventura",
+        "Drama",
+        "Fantasia",
+        "Gore ''leve''",
+        "Mistério"
+      ],
+      "accent": "#14b8a6",
+      "cover": "/assets/wallpapers/original/bg-abyss.jpg",
+      "coverAvif": "/assets/wallpapers/avif/bg-abyss.avif",
+      "coverWebp": "/assets/wallpapers/webp/bg-abyss.webp",
+      "characters": [
+        "Bondrewd",
+        "Prushka",
+        "Vueroeruko",
+        "Riko",
+        "Nanachi",
+        "Reg"
+      ],
+      "shortNote": "Conceito novo e implacável que inspirou até a metáfora de camadas do meu Blog.",
+      "review": "O contraste entre a arte quase de livro ilustrado e a brutalidade das regras do Abismo é absurdo. Cada camada tem ecossistema, relíquias e maldições próprias; é um dos melhores exemplos de lógica interna de mundo que já assisti. E o criador consegue fazer bem a história dos personagens, incluindo seus finais. (pare de fazer os personagens sofrerem, plmds!🙏😓)."
+    },
+    {
+      "id": "kon",
+      "title": "K-On!",
+      "subtitle": "Kyoto Animation · Slice of Life Musical",
+      "category": "animes",
+      "favoriteRank": null,
+      "tags": [
+        "Música",
+        "Slice of Life",
+        "Comédia"
+      ],
+      "accent": "#fb923c",
+      "cover": "/assets/wallpapers/original/bg-kon.jpg",
+      "coverAvif": "/assets/wallpapers/avif/bg-kon.avif",
+      "coverWebp": "/assets/wallpapers/webp/bg-kon.webp",
+      "characters": [
+        "Yui Hirasawa",
+        "Mio Akiyama",
+        "Azusa Nakano",
+        "Tsumugi Kotobuki",
+        "Tainaka Ritsu"
+      ],
+      "shortNote": "Chá, bolo, guitarra e o lembrete perfeito de aproveitar o tempo com quem importa.",
+      "review": "Anime da KyoAni, estúdio que adoro. A história é bem divertida, tem personagens legais e me incentiva a querer tocar instrumentos também."
+    },
+    {
+      "id": "frieren",
+      "title": "Sousou no Frieren",
+      "subtitle": "Fantasia Contemplativa",
+      "category": "animes",
+      "favoriteRank": null,
+      "tags": [
+        "Aventura",
+        "Fantasia",
+        "Drama"
+      ],
+      "accent": "#93c5fd",
+      "cover": "/assets/gostos/frieren.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Frieren",
+        "Fern",
+        "Himmel"
+      ],
+      "shortNote": "Uma jornada depois do 'fim' da aventura sobre memória, tempo e conexões humanas.",
+      "review": "História tá sendo bem boa conforme eu assisto. Personagens e desafios intrigantes, e muitos questionamentos. (Imagina gostar duma elfa e ela só percebe depois que tu morre🥀😂)"
+    },
+    {
+      "id": "bocchi-the-rock",
+      "title": "Bocchi the Rock!",
+      "subtitle": "CloverWorks · Música & Comédia",
+      "category": "animes",
+      "favoriteRank": null,
+      "tags": [
+        "Música",
+        "Ansiedade Social",
+        "Comédia"
+      ],
+      "accent": "#f43f5e",
+      "cover": "/assets/gostos/bocchi-the-rock.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Hitori Gotoh",
+        "Ryou Yamada",
+        "Ikuyo Kita"
+      ],
+      "shortNote": "Criatividade visual misturada com rock de garagem e ansiedade muito identificável.",
+      "review": "Bocchi the Rock! é absurdamente criativo na parte audiovisual; toda hora muda de mídia, estilo e timing cômico para traduzir o pânico social da Gotoh, mas quando a banda sobe no palco a energia do som bate de verdade. É divertido e inspirador ao mesmo tempo. Também me incentiva a aprender instrumentos."
+    },
+    {
+      "id": "dr-stone",
+      "title": "Dr. Stone",
+      "subtitle": "Ciência, Engenharia & Sobrevivência",
+      "category": "animes",
+      "favoriteRank": null,
+      "tags": [
+        "Ciência",
+        "Aventura",
+        "Comédia"
+      ],
+      "accent": "#22c55e",
+      "cover": "/assets/gostos/dr-stone.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Senku Ishigami",
+        "Gen Asagiri",
+        "Kaseki",
+        "Dr. Xeno",
+        "Kohaku",
+        "Suika"
+      ],
+      "shortNote": "Um bilhão % de ctz que eu consigo fazer igual ele.",
+      "review": "Como alguém curioso por qualquer coisa, ver o Senku reconstruir a civilização passo a passo; de vidro e ácido sulfúrico até válvulas e rádio acerta direto na minha intriga. Dá vontade de aprender tudo que ele faz."
+    },
+    {
+      "id": "komi-cant-communicate",
+      "title": "Komi Can't Communicate",
+      "subtitle": "OLM · Comédia & Cotidiano",
+      "category": "animes",
+      "favoriteRank": null,
+      "tags": [
+        "Slice of Life",
+        "Comédia",
+        "Amizade"
+      ],
+      "accent": "#818cf8",
+      "cover": "/assets/gostos/komi-cant-communicate.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Hitohito Tadano",
+        "Osana Najimi",
+        "Nakanaka Omoharu",
+        "Shouko Komi"
+      ],
+      "shortNote": "Todo mundo assistiu na pandemia.",
+      "review": "É um anime bem legal de ver sem pressa. A premissa do caderno e da meta de fazer 100 amigos rende momentos fofos e engraçados, principalmente quando a comunicação acontece nos detalhes e silêncios. Mas não lembro muito bem da história já que assisti na pandemia."
+    },
+    {
+      "id": "osu",
+      "title": "osu!",
+      "subtitle": "Jogo de Ritmo · 4+ anos jogando",
+      "category": "jogos",
+      "tags": [
+        "Ritmo",
+        "Aim & Speed",
+        "Competitivo"
+      ],
+      "accent": "#ff66aa",
+      "cover": "/assets/hobbies/original/osu.jpg",
+      "coverAvif": "/assets/hobbies/avif/osu.avif",
+      "coverWebp": "/assets/hobbies/webp/osu.webp",
+      "characters": [],
+      "shortNote": "APERTAR BOLAS RÁPIDO🤑🤑🤑",
+      "review": "Não acredito que já jogo osu! há mais de três anos e continuo viciado. É o meu jeito favorito de esvaziar a cabeça ouvindo músicas rápidas, testar reflexo e ficar correndo atrás de PP e rank nas horas vagas."
+    },
+    {
+      "id": "blue-archive",
+      "title": "Blue Archive",
+      "subtitle": "RPG Tático · Nexon Games",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "História",
+        "Trilha Sonora",
+        "Personagens"
+      ],
+      "accent": "#0ea5e9",
+      "cover": "/assets/gostos/blue-archive.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Sorasaki Hina",
+        "Sunaookami Shiroko",
+        "Hayase Yuuka",
+        "Igusa Haruka",
+        "Tendou Alice",
+        "Yurizono Seia",
+        "Iochi Mari",
+        "Kasumizawa Miyu",
+        "Tachibana Nozomi & Hikari"
+      ],
+      "shortNote": "Não quero ouvir um piu sobre a comunidade desse jogo, não tenho involvimento. O jogo é bom sim.",
+      "review": "Blue Archive me ganhou principalmente pela escrita dos volumes principais, pela identidade visual  limpa e pela trilha sonora. A Hina, a Alice e a Yuuka são disparado algumas das minhas personagens favoritas pelo design e história."
+    },
+    {
+      "id": "touhou-project",
+      "title": "Touhou Project",
+      "subtitle": "Danmaku / Bullet Hell · ZUN",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "Bullet Hell",
+        "Trilha Clássica",
+        "Doujin"
+      ],
+      "accent": "#ef4444",
+      "cover": "/assets/gostos/touhou-project.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Marisa Kirisame",
+        "Cirno",
+        "Flandre Scarlet",
+        "Sakuya Izayoi",
+        "Patchoulli Knowledge",
+        "Remilia Scarlet",
+        "Daiyosei"
+      ],
+      "shortNote": "OS DE VERDADE JOGAM BULLET HELL SEMPRE NO INSANO, HARD É PRA FRESCO🤑🤑🤑",
+      "review": "Touhou é cultura pura de internet e design de jogo RAÍZ😎. Admiro muito como o ZUN criou um universo inteiro sozinho; das irmãs Scarlet em Embodiment of Scarlet Devil até as músicas MARAVILHOSAS que inspiram arranjos e beatmaps (no osu) até hoje (Touhou 1 e 2 é bom sim, não joga quem não consegue🗣️)."
+    },
+    {
+      "id": "zenless-zone-zero",
+      "title": "Zenless Zone Zero",
+      "subtitle": "Action RPG · HoYoverse",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "Combate"
+      ],
+      "accent": "#eab308",
+      "cover": "/assets/gostos/zenless-zone-zero.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [],
+      "shortNote": "Combate legal, mas infelizmente é jogo de 'gooner'💔🥀",
+      "review": "Muito top a mecânica de batalha do jogo, mas a história não me entretem tanto assim e só tem 'descabelador' nessa comunidade."
+    },
+    {
+      "id": "genshin-impact",
+      "title": "Genshin Impact",
+      "subtitle": "RPG de Mundo Aberto · HoYoverse",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "Exploração",
+        "Lore",
+        "Trilha Orquestral"
+      ],
+      "accent": "#38bdf8",
+      "cover": "/assets/gostos/genshin-impact.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [],
+      "shortNote": "O que eu escrevo aqui?",
+      "review": "Gosto dos gráficos, história interessante, exploração de mundo, e mecânicas. Jogo no meu ritmo, as vezes ficando uns meses sem jogar."
+    },
+    {
+      "id": "minecraft-dungeons",
+      "title": "Minecraft & Minecraft Dungeons",
+      "subtitle": "Sandbox & Dungeon Crawler",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "Co-op",
+        "HomeLab Server",
+        "Sandbox"
+      ],
+      "accent": "#4ade80",
+      "cover": "/assets/gostos/minecraft-dungeons.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [],
+      "shortNote": "Os de verdade lembram do Radmin VPN e servidor desgraçadamente lerdo no Aternos.",
+      "review": "Os dois são feitos pra jogar com os amigos, não tem como. O Dungeons é divertido jogar sozinho e mais ainda se for com amigos, mas depois que acabou meu game pass há 2 anos eu parei de jogar."
+    },
+    {
+      "id": "rocket-league",
+      "title": "Rocket League",
+      "subtitle": "Esporte / Arcade · Psyonix",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "Competitivo",
+        "Física",
+        "Co-op"
+      ],
+      "accent": "#60a5fa",
+      "cover": "/assets/gostos/rocket-league.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [],
+      "shortNote": "Futebol + Carro + Perder amizades, tem coisa melhor?",
+      "review": "Melhor jogo pra jogar com os amigos, pra cooperar ou irritar. Mecânica bem divertida e depois que adicionaram o modo 'Vale Tudo' melhorou mais ainda, virei expert no modo."
+    },
+    {
+      "id": "sonic-generations-unleashed",
+      "title": "Sonic Generations / Unleashed",
+      "subtitle": "Plataforma de Alta Velocidade · SEGA",
+      "category": "jogos",
+      "favoriteRank": null,
+      "tags": [
+        "Velocidade",
+        "Boost Formula",
+        "Trilha Rock"
+      ],
+      "accent": "#2563eb",
+      "cover": "/assets/gostos/sonic-generations-unleashed.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [],
+      "shortNote": "Jogo de infância, tlgd. Se não jogou não teve infância🗣️",
+      "review": "Zerei o Generations 3 vezes no Xbox 360 quando eu era menor, jogo INCRÍVEL. Já o Unleashed eu nunca descobrir como passar daquele país que parece a china😓."
+    },
+    {
+      "id": "vocaloids-eletronica-rock",
+      "title": "Vocaloids e Sintetizadores de Voz",
+      "subtitle": "Voz Neural, Eletrônica & Rock",
+      "category": "musica-criadores",
+      "favoriteRank": null,
+      "tags": [
+        "Vocaloid",
+        "UTAU / SynthV",
+        "Eletrônica",
+        "Rock"
+      ],
+      "accent": "#2dd4bf",
+      "cover": "/assets/gostos/vocaloids-eletronica-rock.jpg",
+      "coverAvif": null,
+      "coverWebp": null,
+      "characters": [
+        "Gumi",
+        "AI",
+        "Hatsune Miku",
+        "Kasane Teto",
+        "Kagamine Rin",
+        "Kaai Yuki"
+      ],
+      "shortNote": "Músicas muito boas são feitas com isso.",
+      "review": "Música eletrônica, rock, House, etc. Se é do estilo que eu gosto e tem letra boa eu gosto. O design dos personagens dos bancos de voz também são bem top."
+    }
+  ]
+}

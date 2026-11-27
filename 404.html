@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · Página Não Encontrada | Leonardo P. Soares</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
+
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+
+<body data-theme="abyss" data-bg-key="blog">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <main id="main-content" class="page-stage">
+    <section class="glass-sheet glass-sheet--hero abyss-cartography-hero" style="max-width: 760px; margin-inline: auto;">
+      <div class="theme-ornament abyss-compass-crest" aria-hidden="true"><span class="abyss-compass-ring"></span><span class="abyss-compass-star"></span></div>
+      <p style="font-family: var(--font-mono); font-size: clamp(54px, 9vw, 88px); font-weight: 200; line-height: 1; color: var(--world-accent); margin-bottom: 10px;">404</p>
+      <h1 class="glass-title">Página não encontrada</h1>
+      <p class="glass-copy" style="max-width: 56ch;">Parece que você desceu além do mapa — esse endereço não existe, foi movido ou mudou de rota durante a reorganização do site.</p>
+      <div class="home-hero-actions">
+        <a href="/" class="glass-pill glass-pill--accent">Voltar ao Início</a>
+        <a href="/sobre/" class="glass-pill">Sobre Mim</a>
+        <a href="/projetos/" class="glass-pill">Projetos</a>
+        <a href="/blog/" class="glass-pill">Blog</a>
+        <a href="/contato/" class="glass-pill">Contato</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+</body>
+
+</html>

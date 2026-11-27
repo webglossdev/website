@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conquistas, Olimpíadas &amp; Diplomas | Leonardo P. Soares</title>
+  <meta name="description"
+    content="Medalhas olímpicas na OBR e ONIA, Diploma IRS de 532 horas em 3D e certificados técnicos da FIAP, DevClub e Bradesco." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
+
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+
+<body data-theme="madoka" data-subtheme="mami" data-bg-key="sobre">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <main id="main-content" class="page-stage">
+    <header class="glass-sheet room-hero mami-ribbon-band inu-curry-collage">
+      <h1 class="glass-title">Conquistas, Olimpíadas &amp; Diplomas</h1>
+      <p class="glass-copy" style="max-width: 64ch;">
+        Marcos reais de competições científicas que curto participar por diversão e aprendizado, além da minha formação
+        técnica e certificados verificáveis.
+      </p>
+      <div class="inu-ribbon-trim" aria-hidden="true"></div>
+    </header>
+
+    <!-- PÓDIO FIXO DE DESTAQUES (Sem esconder prêmios dentro de abas) -->
+    <section class="glass-sheet mami-ribbon-band" aria-labelledby="podio-title">
+      <span class="glass-kicker">Destaques Principais</span>
+      <h2 id="podio-title" style="font-size: 24px; font-weight: 200; margin: 6px 0 18px;">Pódio Olímpico &amp; Formação
+        Longa</h2>
+
+      <div class="podium-grid">
+        <article class="podium-item">
+          <span class="glass-kicker">OBR 2024 · Estadual RJ</span>
+          <h3>Medalha de Melhor Design</h3>
+          <p>Conquistada na Etapa Estadual da Olimpíada Brasileira de Robótica (Maricá), após avançar da 1ª Fase
+            Regional.</p>
+        </article>
+
+        <article class="podium-item">
+          <span class="glass-kicker">ONIA 2ª &amp; 3ª Edição · Nacional</span>
+          <h3>Finalista da 2ª ONIA &amp; Avanço na 3ª ONIA</h3>
+          <p>Na 2ª ONIA cheguei até a 3ª Fase (2ª Etapa) e na 3ª ONIA já avancei até a 2ª Fase (1ª Etapa) na área de IA (EDUSPACE · H2IA · IIA-LNCC · MCTI).</p>
+        </article>
+
+        <article class="podium-item">
+          <span class="glass-kicker">IRS · 2024–2025</span>
+          <h3>Diploma de 532 Horas</h3>
+          <p>Programa Desenvolvendo Talentos II no Instituto Rogerio Steinberg: Robótica, LabMaker, Áudio Visual, Excel,
+            Finanças e Empreendedorismo.</p>
+        </article>
+      </div>
+
+      <hr class="inu-lace-divider" />
+
+      <!-- INSPETOR 3D DO DIPLOMA IRS (Frente & Verso sem beacon piscando) -->
+      <div class="irs-showcase">
+        <div class="irs-flip-stage">
+          <div id="irs-flip-card" class="irs-flip-card">
+            <figure class="irs-flip-face irs-flip-face--front">
+              <picture>
+                <source type="image/avif" srcset="/assets/certificates/avif/irs-frente.avif" />
+                <source type="image/webp" srcset="/assets/certificates/webp/irs-frente.webp" />
+                <img src="/assets/certificates/original/irs-frente.png" alt="Frente do diploma IRS de 532 horas"
+                  width="1000" height="726" />
+              </picture>
+            </figure>
+            <figure class="irs-flip-face irs-flip-face--back">
+              <picture>
+                <source type="image/avif" srcset="/assets/certificates/avif/irs-verso.avif" />
+                <source type="image/webp" srcset="/assets/certificates/webp/irs-verso.webp" />
+                <img src="/assets/certificates/original/irs-verso.png"
+                  alt="Verso do diploma IRS com carga horária de 532 horas" width="1000" height="726" />
+              </picture>
+            </figure>
+          </div>
+        </div>
+
+        <div>
+          <span class="glass-kicker">Inspetor 3D Frente &amp; Verso</span>
+          <h3 style="font-size: 22px; font-weight: 300; margin: 6px 0 10px;">Desenvolvendo Talentos II — 532h</h3>
+          <p class="glass-copy" style="margin-bottom: 18px;">
+            O verso do diploma detalha todas as oficinas cursadas entre 2024 (292h) e 2025 (240h). Clique abaixo para
+            girar o cartão ou baixar o PDF oficial.
+          </p>
+          <div class="home-hero-actions" style="margin-top: 0;">
+            <button type="button" id="flip-irs-btn" class="glass-pill glass-pill--accent" aria-pressed="false">
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-flip"></use>
+              </svg>
+              <span id="flip-irs-label">Virar para o Verso</span>
+            </button>
+            <a href="/assets/docs/IRS.pdf" target="_blank" rel="noopener noreferrer" class="glass-pill">
+              <span>Abrir PDF (IRS.pdf)</span>
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-arrow-up-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODOS OS CERTIFICADOS COM 4 FILTROS PRÁTICOS -->
+    <section class="glass-sheet section-gap" aria-labelledby="certs-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Acervo Verificável · Clique para ampliar</span>
+          <h2 id="certs-title">Todos os Certificados</h2>
+        </div>
+        <span class="gostos-count" data-cert-count>17 de 17</span>
+      </div>
+
+      <div class="certs-toolbar">
+        <div class="certs-filter-row" role="group" aria-label="Filtrar certificados por grupo">
+          <button type="button" class="glass-pill glass-pill--mini is-active" data-cert-filter="all">Todos</button>
+          <button type="button" class="glass-pill glass-pill--mini" data-cert-filter="olimpiadas">Olimpíadas (OBR &amp;
+            ONIA)</button>
+          <button type="button" class="glass-pill glass-pill--mini" data-cert-filter="irs">Formação Longa (IRS)</button>
+          <button type="button" class="glass-pill glass-pill--mini" data-cert-filter="cursos">Cursos &amp; Eletivas (FIAP,
+            DevClub, Bradesco, Pensi)</button>
+        </div>
+      </div>
+
+      <div class="certs-grid">
+        <!-- OBR (4) -->
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2024"
+          data-lightbox-src="/assets/certificates/original/OURODESIGN-EST.png"
+          data-lightbox-avif="/assets/certificates/avif/OURODESIGN-EST.avif"
+          data-lightbox-webp="/assets/certificates/webp/OURODESIGN-EST.webp"
+          data-lightbox-title="Medalha de Melhor Design na OBR 2024 Estadual"
+          data-lightbox-desc="Premiação de Melhor Design de Robô na Etapa Estadual da Olimpíada Brasileira de Robótica 2024 em Maricá (IFRN · RoboCup Brasil).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/OURODESIGN-EST.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/OURODESIGN-EST.webp" />
+              <img src="/assets/certificates/original/OURODESIGN-EST.png" alt="Medalha Melhor Design OBR 2024"
+                loading="lazy" />
+            </picture>
+            <span class="cert-card__year">09/2024</span>
+          </div>
+          <h3>Medalha de Melhor Design · OBR 2024 Estadual</h3>
+          <p>IFRN · RoboCup Brasil</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2024"
+          data-lightbox-src="/assets/certificates/original/EST-P.png"
+          data-lightbox-avif="/assets/certificates/avif/EST-P.avif"
+          data-lightbox-webp="/assets/certificates/webp/EST-P.webp" data-lightbox-title="OBR 2024 | 2ª Fase, Estadual"
+          data-lightbox-desc="Participação na modalidade prática da 2ª Fase Estadual da OBR 2024 em Maricá.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/EST-P.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/EST-P.webp" />
+              <img src="/assets/certificates/original/EST-P.png" alt="OBR 2024 Estadual" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">09/2024</span>
+          </div>
+          <h3>OBR 2024 | 2ª Fase, Estadual</h3>
+          <p>IFRN · RoboCup Brasil</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2024"
+          data-lightbox-src="/assets/certificates/original/REG-P.png"
+          data-lightbox-avif="/assets/certificates/avif/REG-P.avif"
+          data-lightbox-webp="/assets/certificates/webp/REG-P.webp" data-lightbox-title="OBR 2024 | 1ª Fase, Regional"
+          data-lightbox-desc="Participação na modalidade prática da 1ª Fase Regional da OBR 2024 em Maricá.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/REG-P.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/REG-P.webp" />
+              <img src="/assets/certificates/original/REG-P.png" alt="OBR 2024 Regional" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">08/2024</span>
+          </div>
+          <h3>OBR 2024 | 1ª Fase, Regional</h3>
+          <p>IFRN · RoboCup Brasil</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2024"
+          data-lightbox-src="/assets/certificates/original/TEO3-P.png"
+          data-lightbox-avif="/assets/certificates/avif/TEO3-P.avif"
+          data-lightbox-webp="/assets/certificates/webp/TEO3-P.webp"
+          data-lightbox-title="OBR 2024 | Modalidade Teórica Nível 3"
+          data-lightbox-desc="Participação na modalidade teórica Nível 3 da Olimpíada Brasileira de Robótica 2024.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/TEO3-P.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/TEO3-P.webp" />
+              <img src="/assets/certificates/original/TEO3-P.png" alt="OBR 2024 Teórica N3" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">06/2024</span>
+          </div>
+          <h3>OBR 2024 | Teórica Nível 3</h3>
+          <p>IFRN · RoboCup Brasil</p>
+        </button>
+
+        <!-- ONIA 3ª Edição (2) + ONIA 2ª Edição (4) -->
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/ONIA3-P2.1.png"
+          data-lightbox-avif="/assets/certificates/avif/ONIA3-P2.1.avif"
+          data-lightbox-webp="/assets/certificates/webp/ONIA3-P2.1.webp"
+          data-lightbox-title="3ª ONIA | 2ª Fase (1ª Etapa) — Cat. Ens. Fund. II"
+          data-lightbox-desc="Participação na 1ª etapa da 2ª fase da 3ª Olimpíada Nacional de Inteligência Artificial (Porto Alegre, novembro de 2026 · EDUSPACE · H2IA · UFPel · LNCC · MCTI).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIA3-P2.1.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIA3-P2.1.webp" />
+              <img src="/assets/certificates/original/ONIA3-P2.1.png" alt="3ª ONIA 2ª Fase 1ª Etapa" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">11/2026</span>
+          </div>
+          <h3>3ª ONIA | 2ª Fase (1ª Etapa)</h3>
+          <p>EDUSPACE · H2IA · UFPel · LNCC · MCTI</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/ONIA3-P1.png"
+          data-lightbox-avif="/assets/certificates/avif/ONIA3-P1.avif"
+          data-lightbox-webp="/assets/certificates/webp/ONIA3-P1.webp"
+          data-lightbox-title="3ª ONIA | 1ª Fase — Ens. Fund. II"
+          data-lightbox-desc="Participação na 1ª fase da 3ª Olimpíada Nacional de Inteligência Artificial (Porto Alegre, outubro de 2026 · EDUSPACE · H2IA · UFPel · LNCC · MCTI).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIA3-P1.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIA3-P1.webp" />
+              <img src="/assets/certificates/original/ONIA3-P1.png" alt="3ª ONIA 1ª Fase" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">10/2026</span>
+          </div>
+          <h3>3ª ONIA | 1ª Fase</h3>
+          <p>EDUSPACE · H2IA · UFPel · LNCC · MCTI</p>
+        </button>
+
+        <!-- ONIA 2ª Edição (4) -->
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/ONIAP3.2.png"
+          data-lightbox-avif="/assets/certificates/avif/ONIAP3.2.avif"
+          data-lightbox-webp="/assets/certificates/webp/ONIAP3.2.webp"
+          data-lightbox-title="ONIA 2 | 3ª Fase — Aprovado na 2ª Etapa"
+          data-lightbox-desc="Aprovado na 2ª etapa da 3ª fase da 2ª Olimpíada Nacional de Inteligência Artificial (Porto Alegre, maio de 2026 · EDUSPACE · H2IA · IIA-LNCC · MCTI).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIAP3.2.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIAP3.2.webp" />
+              <img src="/assets/certificates/original/ONIAP3.2.png" alt="ONIA 2 3ª Fase 2ª Etapa" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">05/2026</span>
+          </div>
+          <h3>ONIA 2 | 3ª Fase (2ª Etapa)</h3>
+          <p>EDUSPACE · H2IA · IIA-LNCC · MCTI</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/ONIAP3.png"
+          data-lightbox-avif="/assets/certificates/avif/ONIAP3.avif"
+          data-lightbox-webp="/assets/certificates/webp/ONIAP3.webp"
+          data-lightbox-title="ONIA 2 | 3ª Fase — Aprovado na 1ª Etapa"
+          data-lightbox-desc="Aprovado na 1ª etapa da 3ª fase da 2ª Olimpíada Nacional de Inteligência Artificial (Porto Alegre, maio de 2026).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIAP3.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIAP3.webp" />
+              <img src="/assets/certificates/original/ONIAP3.png" alt="ONIA 2 3ª Fase" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">05/2026</span>
+          </div>
+          <h3>ONIA 2 | 3ª Fase</h3>
+          <p>EDUSPACE · H2IA · IIA-LNCC · MCTI</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2025"
+          data-lightbox-src="/assets/certificates/original/ONIAP2.png"
+          data-lightbox-avif="/assets/certificates/avif/ONIAP2.avif"
+          data-lightbox-webp="/assets/certificates/webp/ONIAP2.webp" data-lightbox-title="ONIA 2 | 2ª Fase"
+          data-lightbox-desc="Avanço e participação na 2ª fase da Olimpíada Nacional de Inteligência Artificial.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIAP2.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIAP2.webp" />
+              <img src="/assets/certificates/original/ONIAP2.png" alt="ONIA 2 2ª Fase" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">12/2025</span>
+          </div>
+          <h3>ONIA 2 | 2ª Fase</h3>
+          <p>EDUSPACE · H2IA · IIA-LNCC · MCTI</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="olimpiadas" data-year="2025"
+          data-lightbox-src="/assets/certificates/original/ONIAP1.png"
+          data-lightbox-avif="/assets/certificates/avif/ONIAP1.avif"
+          data-lightbox-webp="/assets/certificates/webp/ONIAP1.webp" data-lightbox-title="ONIA 2 | 1ª Fase"
+          data-lightbox-desc="Participação na 1ª fase da 2ª Olimpíada Nacional de Inteligência Artificial.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIAP1.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIAP1.webp" />
+              <img src="/assets/certificates/original/ONIAP1.png" alt="ONIA 2 1ª Fase" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">11/2025</span>
+          </div>
+          <h3>ONIA 2 | 1ª Fase</h3>
+          <p>EDUSPACE · H2IA · IIA-LNCC · MCTI</p>
+        </button>
+
+        <!-- IRS (2 imagens no acervo: frente e verso) -->
+        <button type="button" class="cert-card glass-card" data-cert-cat="irs" data-year="2025"
+          data-lightbox-src="/assets/certificates/original/irs-frente.png"
+          data-lightbox-avif="/assets/certificates/avif/irs-frente.avif"
+          data-lightbox-webp="/assets/certificates/webp/irs-frente.webp"
+          data-lightbox-title="Programa Desenvolvendo Talentos II — Frente"
+          data-lightbox-desc="Diploma oficial de conclusão pelo Instituto Rogerio Steinberg (total de 532 horas entre 2024 e 2025).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/irs-frente.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/irs-frente.webp" />
+              <img src="/assets/certificates/original/irs-frente.png" alt="Diploma IRS Frente" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">12/2025</span>
+          </div>
+          <h3>IRS · Desenvolvendo Talentos II (Frente)</h3>
+          <p>Instituto Rogerio Steinberg · 532h</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="irs" data-year="2025"
+          data-lightbox-src="/assets/certificates/original/irs-verso.png"
+          data-lightbox-avif="/assets/certificates/avif/irs-verso.avif"
+          data-lightbox-webp="/assets/certificates/webp/irs-verso.webp"
+          data-lightbox-title="Programa Desenvolvendo Talentos II — Grade Curricular (532h)"
+          data-lightbox-desc="Verso oficial detalhando oficinas de LabMaker, Áudio Visual, Excel, Educação Financeira, Desenvolvimento Expressivo (2024: 292h), Oficina de Robótica, Empreendedorismo e Plataforma Mangahigh (2025: 240h).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/irs-verso.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/irs-verso.webp" />
+              <img src="/assets/certificates/original/irs-verso.png" alt="Diploma IRS Verso" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">12/2025</span>
+          </div>
+          <h3>IRS · Grade Curricular Completa (532h)</h3>
+          <p>Instituto Rogerio Steinberg · Verso</p>
+        </button>
+
+        <!-- CURSOS & ELETIVAS: EAI Pensi, FIAP, DevClub, Bradesco (5) -->
+        <button type="button" class="cert-card glass-card" data-cert-cat="cursos" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/EAI-PENSI-FOTOGRAFIA.png"
+          data-lightbox-avif="/assets/certificates/avif/EAI-PENSI-FOTOGRAFIA.avif"
+          data-lightbox-webp="/assets/certificates/webp/EAI-PENSI-FOTOGRAFIA.webp"
+          data-lightbox-title="Eletiva de Fotografia — EAI · Pensi (15h)"
+          data-lightbox-desc="Certificado de conclusão da eletiva de Fotografia no Ecossistema de Aprendizagem Inovador (EAI · Colégio Pensi), com carga horária de 15 horas em 31/08/2026.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/EAI-PENSI-FOTOGRAFIA.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/EAI-PENSI-FOTOGRAFIA.webp" />
+              <img src="/assets/certificates/original/EAI-PENSI-FOTOGRAFIA.png" alt="Certificado Eletiva de Fotografia EAI Pensi" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">08/2026</span>
+          </div>
+          <h3>Eletiva de Fotografia (15h)</h3>
+          <p>EAI · Pensi</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="cursos" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/DEVCLUBC.png"
+          data-lightbox-avif="/assets/certificates/avif/DEVCLUBC.avif"
+          data-lightbox-webp="/assets/certificates/webp/DEVCLUBC.webp"
+          data-lightbox-title="Missão Programação com IA do Zero"
+          data-lightbox-desc="Certificado de conclusão pela plataforma DevClub em 02/03/2026 (HTML, CSS, JavaScript e aplicação de IA com aproveitamento 10).">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/DEVCLUBC.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/DEVCLUBC.webp" />
+              <img src="/assets/certificates/original/DEVCLUBC.png" alt="Missão Programação com IA" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">03/2026</span>
+          </div>
+          <h3>Missão Programação com IA</h3>
+          <p>DevClub</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="cursos" data-year="2026"
+          data-lightbox-src="/assets/certificates/original/FIAP-ST1.jpg"
+          data-lightbox-avif="/assets/certificates/avif/FIAP-ST1.avif"
+          data-lightbox-webp="/assets/certificates/webp/FIAP-ST1.webp"
+          data-lightbox-title="Semana Carreira Tech — FIAP + Alura (1h)"
+          data-lightbox-desc="Certificado da Semana Carreira Tech (live 'O Futuro é Tech: Descubra Qual Carreira dá Match com Você', 18 de maio de 2026 · 1h) promovida por FIAP &amp; Alura.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/FIAP-ST1.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/FIAP-ST1.webp" />
+              <img src="/assets/certificates/original/FIAP-ST1.jpg" alt="Semana Tech FIAP" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">05/2026</span>
+          </div>
+          <h3>Semana Carreira Tech FIAP</h3>
+          <p>FIAP · Alura · 1h</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="cursos" data-year="2025"
+          data-lightbox-src="/assets/certificates/original/BPOO.png"
+          data-lightbox-avif="/assets/certificates/avif/BPOO.avif"
+          data-lightbox-webp="/assets/certificates/webp/BPOO.webp"
+          data-lightbox-title="Introdução à Programação Orientada a Objetos (POO) — 5h"
+          data-lightbox-desc="Certificado de conclusão (5h, de 08/11/2025 a 09/11/2025) emitido pela Fundação Bradesco — Escola Virtual.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/BPOO.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/BPOO.webp" />
+              <img src="/assets/certificates/original/BPOO.png" alt="POO Bradesco" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">11/2025</span>
+          </div>
+          <h3>Introdução à POO (5h)</h3>
+          <p>Fundação Bradesco EV</p>
+        </button>
+
+        <button type="button" class="cert-card glass-card" data-cert-cat="cursos" data-year="2025"
+          data-lightbox-src="/assets/certificates/original/FTI.png"
+          data-lightbox-avif="/assets/certificates/avif/FTI.avif"
+          data-lightbox-webp="/assets/certificates/webp/FTI.webp"
+          data-lightbox-title="Fundamentos de TI: Hardware e Software — 7h"
+          data-lightbox-desc="Certificado de conclusão de Fundamentos de TI: Hardware e Software (7h, em 09/11/2025) emitido pela Fundação Bradesco — Escola Virtual.">
+          <div class="cert-card__thumb">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/FTI.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/FTI.webp" />
+              <img src="/assets/certificates/original/FTI.png" alt="Fundamentos de TI Bradesco" loading="lazy" />
+            </picture>
+            <span class="cert-card__year">11/2025</span>
+          </div>
+          <h3>Fundamentos de TI: Hardware e Software (7h)</h3>
+          <p>Fundação Bradesco EV</p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox de Certificados -->
+  <dialog id="media-lightbox" class="glass-dialog" aria-labelledby="lightbox-title">
+    <div class="dialog-head">
+      <div>
+        <span class="glass-kicker">Documento Verificável</span>
+        <h2 id="lightbox-title" data-lightbox-title style="font-size: 20px; font-weight: 400; margin-top: 4px;"></h2>
+      </div>
+      <button type="button" class="glass-pill dialog-close" data-lightbox-close aria-label="Fechar imagem">
+        <svg class="ui-icon" aria-hidden="true">
+          <use href="#ui-close"></use>
+        </svg>
+      </button>
+    </div>
+    <picture hidden>
+      <source type="image/avif" srcset="" />
+      <source type="image/webp" srcset="" />
+      <img alt="" class="dialog-media" />
+    </picture>
+    <p id="lightbox-desc" data-lightbox-desc class="glass-copy"></p>
+  </dialog>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
+</body>
+
+</html>

@@ -2,156 +2,318 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leonardo P. Soares | Página Inicial</title>
-    <meta name="description" content="Website pessoal do webglossdev (Leonardo).">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leonardo P. Soares · webglossdev</title>
+  <meta name="description" content="Website pessoal do webglossdev (Leonardo)" />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
 
-    <!-- Script síncrono anti-FOUC (Prevenção de flash de tema) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light', 'light-theme');
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
         }
-    </script>
+      } catch (e) { }
+    })();
+  </script>
 
-    <!-- Fontes Google Otimizadas (display=swap, zero CLS) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body data-theme="chuunibyou">
+<body data-theme="chuunibyou" data-bg-key="landing">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-    <div class="content-wrapper">
-        <header class="hero glass-panel">
-            <p class="hero-greeting">Oi, eu sou o</p>
+  <main id="main-content" class="page-stage">
+    <!-- PALCO GROUP 29 EXPANDIDO (Centralizado como /links/ + voz autoral) -->
+    <header class="home-hero-stage" aria-label="Apresentação de Leonardo P. Soares">
+      <img src="/assets/svg/estrelas.svg" alt="" width="44" height="44" class="chuunibyou-sparkle chuunibyou-sparkle--a"
+        aria-hidden="true" decoding="async" />
+      <img src="/assets/svg/estrelas.svg" alt="" width="30" height="30" class="chuunibyou-sparkle chuunibyou-sparkle--b"
+        aria-hidden="true" decoding="async" />
+      <img src="/assets/svg/estrelas.svg" alt="" width="24" height="24" class="chuunibyou-sparkle chuunibyou-sparkle--c"
+        aria-hidden="true" decoding="async" />
+
+      <div class="home-avatar">
+        <img src="/assets/avatar.jpg" alt="Avatar de Leonardo Soares" width="320" height="320" decoding="async" />
+      </div>
+
+      <div class="home-identity-cluster">
+        <div class="home-motto-row" aria-label="Pilares pessoais">
+          <span class="home-badge">Curiosidade</span>
+          <span class="home-badge">Conhecimento</span>
+          <span class="home-badge">Aperfeiçoamento</span>
+        </div>
+
+        <div class="home-name-row">
+          <div class="glass-identity">
             <h1>Leonardo P. Soares</h1>
-            <p class="subtitle">Estudante, maker e entusiasta de tecnologia.</p>
+          </div>
+          <div class="glass-identity home-handles-pill">
+            <span>@webglossdev</span>
+          </div>
+        </div>
+      </div>
 
-            <div class="hero-buttons">
-                <a href="/sobre" class="btn-primary">Sobre Mim</a>
-                <a href="/projetos" class="btn-secondary">Meus Projetos</a>
-            </div>
-        </header>
+      <section class="glass-sheet glass-sheet--hero home-hero-sheet">
+        <p class="home-hero-lead">
+          Oi, eu sou o Leonardo; estudante, maker e curioso profissional tentando aprender tudo sobre tecnologia e o
+          mundo.
+        </p>
+        <p class="home-hero-copy">
+          Carioca e apaixonado por tecnologia desde pequeno. Gosto de montar, modificar e consertar computadores e
+          eletrônicos,
+          mexer com inteligência artificial local e administrar sistemas, aprendendo algo novo todo dia enquanto estudo
+          com cursos online e competindo em olimpíadas. <br>
+          Esse aqui é o meu espaço pessoal na web onde compartilho o que ando fazendo pra internautas aleatórios.
+        </p>
 
-        <section class="pro-headline glass-bubble">
-            <p id="comeco">Carioca e apaixonado por tecnologia desde pequeno.
-                Gosto de montar e consertar computadores e eletrônicos, mexer com inteligência artificial e sistemas,
-                aprendendo algo novo todo dia. Esta aqui é a minha página da internet
-                onde compartilho o que ando fazendo pra internautas aleatórios.</p>
-        </section>
+        <div class="home-hero-actions">
+          <a href="/sobre/" class="glass-pill glass-pill--accent">
+            <span>Descubra mais sobre mim</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+          <a href="/projetos/" class="glass-pill">Meus Projetos</a>
+        </div>
+      </section>
+    </header>
 
-        <section class="quick-stats">
-            <div class="stat-badge"><svg class="anime-icon" style="color: var(--accent-cyan);"><use href="#icon-eyepatch"></use></svg> Hardware & Maker</div>
-            <div class="stat-badge"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-rune-circle"></use></svg> IA & Machine Learning</div>
-            <div class="stat-badge"><svg class="anime-icon" style="color: var(--accent-red);"><use href="#icon-dekomori-balls"></use></svg> Gamer</div>
-            <div class="stat-badge"><svg class="anime-icon" style="color: var(--accent-violet);"><use href="#icon-rune-circle"></use></svg> Conserto de Eletrônicos</div>
-            <div class="stat-badge"><svg class="anime-icon" style="color: var(--accent-cyan);"><use href="#icon-kumin-pillow"></use></svg> HomeLab</div>
-        </section>
+    <!-- PONTE DIVISÓRIA COM RIKKA CHIBI UMBRELLA -->
+    <div class="chuunibyou-bridge glass-sheet glass-sheet--compact" aria-label="Convite rápido para explorar o site">
+      <div class="deco-rikka-slot" data-deco-slot="chuunibyou-bridge">
+        <picture>
+          <source type="image/avif" srcset="/assets/deco/Rikka/avif/rikka-chibi-umbrella.avif" />
+          <source type="image/webp" srcset="/assets/deco/Rikka/webp/rikka-chibi-umbrella.webp" />
+          <img src="/assets/deco/Rikka/cutout/rikka-chibi-umbrella.png" alt="" width="220" height="240"
+            decoding="async" />
+        </picture>
+      </div>
+      <p class="chuunibyou-bridge__copy">
+        Aqui você pode ver bastante sobre quem eu sou, e espero não deixar más impressões, kk. <br> Se quiser me mandar
+        um
+        recado anônimo você pode!
+      </p>
+      <a href="/sobre/#mural" class="glass-pill glass-pill--mini">Deixar um recado →</a>
+    </div>
 
-        <section id="interesses" class="home-interests">
-            <div class="section-header">
-                <h2 class="section-title"><svg class="anime-icon" style="color: var(--accent-cyan);"><use href="#icon-eyepatch"></use></svg> O que me interessa</h2>
-            </div>
-            <div class="interests-grid">
-                <div class="interest-card">
-                    <div class="interest-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-cyan);"><use href="#icon-eyepatch"></use></svg></div>
-                    <h3>Hardware & Maker</h3>
-                    <p>Monto e conserto computadores, faço overclock e estou aprendendo
-                        eletrônica. Montei meu primeiro computador desktop sozinho desde cedo.</p>
-                </div>
+    <div class="chuunibyou-bridge glass-sheet glass-sheet--compact" aria-label="Convite rápido para explorar o site">
 
-                <div class="interest-card">
-                    <div class="interest-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-gold);"><use href="#icon-rune-circle"></use></svg></div>
-                    <h3>Inteligência Artificial</h3>
-                    <p>Rodo LLMs locais, mexo com APIs do Gemini e Pollinations para projetos e também sei fazer
-                        inferência de voz com Applio.</p>
-                </div>
-
-                <div class="interest-card">
-                    <div class="interest-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-cyan);"><use href="#icon-kumin-pillow"></use></svg></div>
-                    <h3>HomeLab</h3>
-                    <p>Tenho minha Workstation em casa pra rodar alguns projetos e um servidor da Oracle Cloud em Vinhedo
-                        (Always Free) se eu quiser fazer algo fora de casa. </p>
-                </div>
-
-                <div class="interest-card">
-                    <div class="interest-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-violet);"><use href="#icon-rune-circle"></use></svg></div>
-                    <h3>Audiovisual</h3>
-                    <p>Edito vídeos e áudio no DaVinci Resolve e faço design básico
-                        no Figma e Canva. Tenho vídeos planejados pro YouTube.</p>
-                </div>
-
-                <div class="interest-card">
-                    <div class="interest-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-red);"><use href="#icon-dekomori-balls"></use></svg></div>
-                    <h3>Gaming</h3>
-                    <p>Jogo principalmente OSU!, mas também curto jogar com amigos.
-                        É o meu jeito de relaxar entre estudos e projetos.</p>
-                </div>
-
-                <div class="interest-card">
-                    <div class="interest-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-gold);"><use href="#icon-eyepatch"></use></svg></div>
-                    <h3>Olimpíadas Científicas</h3>
-                    <p>Gosto bastante de participar em olimpíadas e competições relacionados aos meus hobbies por
-                        diversão.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="home-featured">
-            <div class="section-header">
-                <h2 class="section-title"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-rune-circle"></use></svg> Projetos em Destaque</h2>
-            </div>
-            <div class="featured-grid">
-                <a href="https://calendario-olimpico.vercel.app/" class="featured-card">
-                    <div class="featured-tag"><svg class="anime-icon" style="margin-right: 4px; vertical-align: -0.12em;"><use href="#icon-rune-circle"></use></svg> Público</div>
-                    <h3>Calendário Olímpico</h3>
-                    <p>Website que criei pra englobar todas as olimpíadas nacionais, suas datas, materiais de estudo,
-                        etc. Não tenho tempo pra mantê-lo atualizado.</p>
-                    <div class="tech-stack">
-                        <span class="tech-pill">HTML</span>
-                        <span class="tech-pill">CSS</span>
-                        <span class="tech-pill">JS</span>
-                        <span class="tech-pill">JSON</span>
-                    </div>
-                </a>
-
-                <a href="ajuda/index.html" class="featured-card" target="_blank">
-                    <div class="featured-tag"><svg class="anime-icon" style="margin-right: 4px; vertical-align: -0.12em;"><use href="#icon-eyepatch"></use></svg> Em Desenvolvimento</div>
-                    <h3>Diagnóstico Técnico</h3>
-                    <p>Quero consertar eletrônicos e ganhar uma grana, então esse vai ser o primeiro contato do cliente
-                        comigo.</p>
-                    <div class="tech-stack">
-                        <span class="tech-pill">HTML</span>
-                        <span class="tech-pill">CSS</span>
-                        <span class="tech-pill">JS</span>
-                        <span class="tech-pill">JSON</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <section class="home-cta">
-            <div class="cta-card">
-                <div class="cta-icon"><svg class="anime-icon anime-icon-lg" style="color: var(--accent-gold);"><use href="#icon-rune-circle"></use></svg></div>
-                <div class="cta-text">
-                    <h3>Está me procurando para trabalho?</h3>
-                    <p>Tenho uma página dedicada com minhas habilidades, formação, certificados e currículo.</p>
-                </div>
-                <a href="/contrate-me.html" class="btn-primary">Ver Página Profissional →</a>
-            </div>
-        </section>
+      <p class="chuunibyou-bridge__copy">
+        Atualmente estou participando da terceira edição da Olimpíada Brasileira de Inteligência Artificial; pela
+        segunda
+        vez consecutiva decidi competir pra testar meu conhecimento e dessa vez tentar passar para a IOAI.
+      </p>
 
     </div>
 
-    <script defer src="/layout.js"></script>
-    <script defer src="/script.js"></script>
 
+
+    <!-- MOSAICO AUTOBIOGRÁFICO HETEROGÊNEO (Cada bloco com silhueta única) -->
+    <section class="home-mosaic" aria-label="Portais e recortes do meu universo">
+      <!-- 1. Lista aberta de Projetos & Bancada (7 cols) -->
+      <article class="glass-sheet mosaic-projects">
+        <div class="sheet-head">
+          <div>
+            <span class="glass-kicker">Construído na Prática</span>
+            <h2>Projetos &amp; Experimentos</h2>
+          </div>
+          <a href="/projetos/" class="glass-pill glass-pill--mini">Ver todos →</a>
+        </div>
+
+        <div class="open-row-list">
+          <a href="https://polus.webglossdev.tech/" target="_blank" rel="noopener noreferrer" class="open-row-item">
+            <img src="/assets/previews/original/polus.png" alt="Prévia Polus" class="open-row-thumb" loading="lazy" />
+            <div>
+              <h3>Polus</h3>
+              <p>Observatório político multidimensional em 13 eixos ortogonais derivado de projetos open-source do
+                12axes, reconstruído com embasamento em ciência política e psicologia.
+              </p>
+            </div>
+            <span class="glass-pill glass-pill--mini">
+              <span>Abrir</span>
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-arrow-up-right"></use>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://calendario-olimpico.vercel.app/" target="_blank" rel="noopener noreferrer"
+            class="open-row-item">
+            <img src="/assets/previews/original/calendario-olimpico.png" alt="Prévia do Calendário Olímpico"
+              class="open-row-thumb" loading="lazy" />
+            <div>
+              <h3>Calendário Olímpico</h3>
+              <p>Agregador gratuito e open-source das olimpíadas científicas brasileiras com cronogramas, acervo de
+                provas e links de estudo.</p>
+            </div>
+            <span class="glass-pill glass-pill--mini">
+              <span>Testar</span>
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-arrow-up-right"></use>
+              </svg>
+            </span>
+          </a>
+
+          <a href="https://webglossdev.github.io/praca/" target="_blank" rel="noopener noreferrer"
+            class="open-row-item">
+            <img src="/assets/previews/original/praca.png" alt="Prévia do projeto praça." class="open-row-thumb"
+              loading="lazy" />
+            <div>
+              <h3>praça.</h3>
+              <p>Observatório aberto de política e governo brasileiro com 594 perfis reais da Câmara e do Senado, dados
+                citáveis e zero rastreadores.</p>
+            </div>
+            <span class="glass-pill glass-pill--mini">
+              <span>Abrir</span>
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-arrow-up-right"></use>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Último Sinal do Abismo (5 cols deslocado) -->
+      <aside class="glass-sheet glass-sheet--compact mosaic-journal" aria-label="Último texto do blog">
+
+        <h2 style="font-size: 22px; font-weight: 200; margin: 6px 0 14px;">Último Sinal do Blog</h2>
+        <div data-home-latest-post>
+          <a href="/blog/" class="home-latest-post__link">
+            <div class="home-latest-post__meta">
+              <span>Camada 1</span>
+              <time>24 Ago 2026</time>
+            </div>
+            <h3 class="home-latest-post__title">Como funcionam as "camadas" dos meus posts?</h3>
+            <p class="home-latest-post__excerpt">
+              Da Superfície com notas rápidas e opiniões até mergulhos técnicos profundos no Abismo.
+            </p>
+            <span class="home-latest-post__cta">
+              <span>Abrir /blog/</span>
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-arrow-up-right"></use>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- 3. Mini-Estante Cultural (6 cols) -->
+      <article class="glass-sheet mosaic-estante">
+        <div class="sheet-head">
+          <div>
+
+            <h2>Da Minha Estante</h2>
+          </div>
+          <a href="/sobre/gostos/" class="glass-pill glass-pill--mini">Explorar estante →</a>
+        </div>
+        <p class="glass-copy" style="margin-bottom: 16px;">
+          Aqui o que eu gosto e acho interessante.
+        </p>
+        <div class="mini-gostos-grid" data-home-gostos-preview>
+          <a href="/sobre/gostos/?item=madoka-magica" class="mini-gosto-card glass-pill">
+            <img src="/assets/wallpapers/original/bg-madoka.jpg" alt="Puella Magi Madoka Magica"
+              class="mini-gosto-card__img" loading="lazy" />
+            <div class="mini-gosto-card__info">
+              <strong>Madoka Magica</strong>
+              <small>Top #1</small>
+            </div>
+          </a>
+          <a href="/sobre/gostos/?item=osu" class="mini-gosto-card glass-pill">
+            <img src="/assets/hobbies/original/osu.jpg" alt="osu!" class="mini-gosto-card__img" loading="lazy" />
+            <div class="mini-gosto-card__info">
+              <strong>osu!</strong>
+              <small>3+ anos</small>
+            </div>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. Recorte da Bancada & Conquistas (6 cols) -->
+      <article class="glass-sheet glass-sheet--compact mosaic-lab-brief">
+        <div class="sheet-head" style="margin-bottom: 10px;">
+          <div>
+            <span class="glass-kicker">Quarto &amp; Medalhas</span>
+            <h2>Bancada &amp; Troféus</h2>
+          </div>
+        </div>
+        <p class="glass-copy">
+          Setup com som "5.1" caseiro montado com TV de plasma Samsung 2006 + cabos VGA reciclados, DDR4 afinada a 3934
+          MHz e um
+          diploma de 532h pra virar em 3D.
+        </p>
+        <ul class="spec-inline-list">
+          <li><span>Workstation</span><strong>Ryzen 7 5700G · Noctua NH-D15 · 24GB</strong></li>
+          <li><span>Olimpíadas</span><strong>OBR 2024 Melhor Design · ONIA 3ª Fase</strong></li>
+          <li><span>Formação</span><strong>PENSI · IRS 532h · FIAP · DevClub</strong></li>
+        </ul>
+        <div class="home-hero-actions" style="margin-top: 18px;">
+          <a href="/sobre/setup/" class="glass-pill glass-pill--mini">Ver Setup &amp; Bancada →</a>
+          <a href="/sobre/conquistas/" class="glass-pill glass-pill--mini">Conquistas &amp; Diplomas →</a>
+        </div>
+      </article>
+
+      <!-- 5. @webglossdev vs @leosoares.rj (temporariamente oculto até preparar redes novas) -->
+      <article class="glass-sheet mosaic-personas" hidden data-temp-hidden="redes-sociais">
+        <div class="personas-split">
+          <div>
+            <span class="glass-kicker">Perfil Principal</span>
+            <h3><code>@webglossdev</code> — Tech, Bancada &amp; Hobbies</h3>
+            <p class="glass-copy">
+              Meu nick principal em quase tudo: onde compartilho código, eletrônica, HomeLab, jogos de ritmo e
+              experimentos aleatórios.
+            </p>
+            <div class="personas-pills">
+              <a href="https://github.com/webglossdev" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">GitHub</a>
+              <a href="https://www.youtube.com/@webglossdev" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">YouTube</a>
+              <a href="https://x.com/webglossdev" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">X</a>
+              <a href="https://www.instagram.com/webglossdev/" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">Instagram</a>
+              <a href="https://osu.ppy.sh/users/webglossdev" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">osu!</a>
+              <button type="button" class="glass-pill glass-pill--mini" data-copy="mineleogamer"
+                aria-label="Copiar usuário Discord @mineleogamer">Discord (@mineleogamer)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="glass-kicker">Conta Secundária</span>
+            <h3><code>@leosoares.rj</code> — Crítica, Documentários &amp; Política</h3>
+            <p class="glass-copy">
+              Minha conta secundária para publicar vídeos documentais, análises sociais, política brasileira e reflexões
+              fora da bolha de código.
+            </p>
+            <div class="personas-pills">
+              <a href="https://www.youtube.com/@leosoares.rj" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">YouTube</a>
+              <a href="https://www.instagram.com/leosoares.rj/" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">Instagram</a>
+              <a href="https://www.tiktok.com/@leosoares.rj" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini">TikTok</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
 </body>
 
 </html>

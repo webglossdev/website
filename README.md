@@ -77,10 +77,15 @@ website-main/
 ├── posts/                   # Artigos em Markdown e índice de publicações
 │
 └── assets/
-    ├── backgrounds/         # Coleção de wallpapers indexados por página e dispositivo
+    ├── backgrounds/         # Wallpapers rotativos por página (avif/, webp/, original/)
     │   └── manifest.json    # Catálogo gerado automaticamente de backgrounds
-    ├── icons-anime.svg      # Biblioteca de ícones vetoriais temáticos
-    └── ...                  # Imagens, certificados e documentos (IRS.pdf, logos, etc.)
+    ├── wallpapers/          # Wallpapers canônicos dos temas (avif/, webp/, original/)
+    ├── previews/            # Prévia de projetos e tutoriais (avif/, webp/, original/)
+    ├── certificates/        # Certificados e diplomas (avif/, webp/, original/)
+    ├── hobbies/             # Cards de hobbies (avif/, webp/, original/)
+    ├── icons/ & misc/       # Ícones raster e mídias auxiliares (avif/, webp/, original/)
+    ├── svg/                 # Vetores e ícones SVG (logo.svg, icons-anime.svg, etc.)
+    └── docs/                # Documentos PDF (IRS.pdf)
 ```
 
 ---

@@ -2,61 +2,252 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contrate-me | Leonardo P. Soares</title>
-    <meta name="description" content="Serviços e projetos profissionais de Leonardo P. Soares — Soluções sob medida em software, automação e hardware.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrate-me &amp; Perfil Profissional | Leonardo P. Soares</title>
+  <meta name="description" content="Perfil profissional" />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
 
-    <!-- Script síncrono anti-FOUC (Prevenção de flash de tema) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light', 'light-theme');
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
         }
-    </script>
+      } catch (e) { }
+    })();
+  </script>
 
-    <!-- Fontes Google Otimizadas (display=swap, zero CLS) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body data-theme="rezero">
-    <div class="content-wrapper">
-        <header class="hero glass-panel">
-            <h1>Contrate-me</h1>
-            <p class="subtitle">Soluções sob medida em software, automação e hardware.</p>
-        </header>
+<body data-theme="executive" data-bg-key="none">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-        <section class="glass-card" style="max-width: 680px; margin: 0 auto; text-align: center; padding: 48px 32px;">
-            <div style="font-size: 2.8rem; margin-bottom: 16px;">🚧</div>
-            <h2 style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 16px; color: var(--text-primary);">
-                Página em Construção
-            </h2>
-            <p style="font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 32px; line-height: 1.7;">
-                Esta página dedicada de serviços profissionais está sendo preparada. Enquanto isso, você pode conferir minhas qualificações e projetos técnicos ou entrar em contato diretamente comigo:
+  <main id="main-content" class="page-stage">
+    <!-- HERO EXECUTIVO NEUTRO (ZERO ANIME — Prova visual e técnica nos primeiros 3s) -->
+    <header class="glass-sheet glass-sheet--hero exec-hero">
+      <h1 class="glass-title">Leonardo P. Soares — Infraestrutura, Hardware, IA Local &amp; Web.</h1>
+      <p class="glass-copy" style="max-width: 66ch;">
+        Estudante técnico (PENSI Copacabana · IRS 532h · FIAP · DevClub) focado em resolver problemas práticos:
+        de redes seguras em Linux/Cloudflare e execução de IA offline até diagnóstico físico de hardware e interfaces
+        web enxutas.
+      </p>
+
+      <div class="home-hero-actions">
+        <a href="/ajuda/" class="glass-pill glass-pill--accent">
+          <span>Estimar Serviço no Diagnóstico (/ajuda/)</span>
+          <svg class="ui-icon" aria-hidden="true">
+            <use href="#ui-arrow-up-right"></use>
+          </svg>
+        </a>
+        <a href="https://wa.me/5521979475834" target="_blank" rel="noopener noreferrer" class="glass-pill">Chamar no
+          WhatsApp</a>
+        <a href="https://github.com/webglossdev" target="_blank" rel="noopener noreferrer" class="glass-pill">Código no
+          GitHub</a>
+        <a href="/sobre/conquistas/" class="glass-pill">Certificados &amp; IRS 3D</a>
+      </div>
+
+      <div class="exec-proof-strip" aria-label="Provas verificáveis">
+        <div class="exec-proof-item">
+          <strong>OBR 2024 Estadual</strong>
+          <span>Medalha de Melhor Design em Robótica (Maricá).</span>
+        </div>
+        <div class="exec-proof-item">
+          <strong>ONIA 2ª Edição</strong>
+          <span>Classificado até a 3ª Fase (2ª Etapa) Nacional em IA.</span>
+        </div>
+        <div class="exec-proof-item">
+          <strong>IRS 532h · FIAP · DevClub</strong>
+          <span>Formação multidisciplinar documentada e verificável.</span>
+        </div>
+        <div class="exec-proof-item">
+          <strong>Sistemas em Produção</strong>
+          <span>Código aberto GPLv3, deploy Vercel/Cloudflare e bancada real.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROOF OF WORK (Projetos com foco em entrega) -->
+    <section class="glass-sheet section-gap" aria-labelledby="pow-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Proof of Work</span>
+          <h2 id="pow-title">O que já construí e coloquei no ar</h2>
+        </div>
+        <a href="/projetos/" class="glass-pill glass-pill--mini">Ver todos os 13 casos →</a>
+      </div>
+
+      <div class="exec-work-grid">
+        <article style="padding-top: 14px; border-top: 1px solid var(--glass-hairline);">
+          <span class="glass-kicker">Modelagem Política · 13 Eixos</span>
+          <h3 style="font-size: 19px; font-weight: 400; margin: 6px 0 8px;">Polus</h3>
+          <p class="glass-copy" style="font-size: 14px; margin-bottom: 12px;">
+            Observatório multidimensional com CAT Bayesiano e calibração acadêmica (V-Dem, WVS 7 e MARPOR), cobrindo 276
+            ideologias, 784 figuras históricas e 207 partidos.
+          </p>
+          <a href="https://polus.webglossdev.tech/" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--mini">Acessar Polus →</a>
+        </article>
+
+        <article style="padding-top: 14px; border-top: 1px solid var(--glass-hairline);">
+          <span class="glass-kicker">Aplicação Pública</span>
+          <h3 style="font-size: 19px; font-weight: 400; margin: 6px 0 8px;">Calendário Olímpico</h3>
+          <p class="glass-copy" style="font-size: 14px; margin-bottom: 12px;">
+            Portal centralizador das olimpíadas científicas nacionais com filtros por modalidade, acervo de provas, API
+            pública e deploy serverless na Vercel.
+          </p>
+          <a href="https://calendario-olimpico.vercel.app/" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--mini">Acessar App →</a>
+        </article>
+
+        <article style="padding-top: 14px; border-top: 1px solid var(--glass-hairline);">
+          <span class="glass-kicker">Transparência Pública · Astro</span>
+          <h3 style="font-size: 19px; font-weight: 400; margin: 6px 0 8px;">praça.</h3>
+          <p class="glass-copy" style="font-size: 14px; margin-bottom: 12px;">
+            Observatório aberto de política brasileira em interface estática citável com 594 perfis reais da Câmara e do
+            Senado, fontes datadas e zero rastreadores.
+          </p>
+          <a href="https://webglossdev.github.io/praca/" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--mini">Abrir Observatório →</a>
+        </article>
+
+        <article style="padding-top: 14px; border-top: 1px solid var(--glass-hairline);">
+          <span class="glass-kicker">Produto &amp; Triagem</span>
+          <h3 style="font-size: 19px; font-weight: 400; margin: 6px 0 8px;">Diagnóstico Técnico Interativo (/ajuda)</h3>
+          <p class="glass-copy" style="font-size: 14px; margin-bottom: 12px;">
+            Árvore de decisão configurável via <code>quiz.json</code> para clientes estimarem custo e prazo antes do
+            contato, com painel administrativo protegido por hash SHA-256.
+          </p>
+          <a href="/ajuda/" class="glass-pill glass-pill--mini">Abrir Ferramenta →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- FRENTES DE SERVIÇO & HONESTIDADE TÉCNICA -->
+    <section class="glass-sheet section-gap" aria-labelledby="escopos-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Escopos &amp; Transparência</span>
+          <h2 id="escopos-title">Como posso ajudar — e onde estão meus limites</h2>
+        </div>
+      </div>
+
+      <div class="exec-honesty-grid">
+        <div>
+          <h3 style="font-size: 18px; font-weight: 400; color: var(--world-accent); margin-bottom: 12px;">O que faço com
+            autonomia</h3>
+          <ul class="spec-inline-list" style="margin-top: 0;">
+            <li><span>Hardware &amp; Bancada (RJ)</span><strong>Montagem, limpeza, undervolt &amp; diagnóstico</strong>
+            </li>
+            <li><span>Infra &amp; Redes</span><strong>Linux VPS, Nginx, Cloudflare Zero Trust, Tailscale</strong></li>
+            <li><span>IA Local &amp; Automação</span><strong>Ollama, LM Studio, Docker MCP &amp; integrações</strong>
+            </li>
+            <li><span>Web Front-end</span><strong>Landing pages rápidas, responsivas e sem bloat</strong></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size: 18px; font-weight: 400; color: var(--world-accent); margin-bottom: 12px;">Como trabalho
+            hoje</h3>
+          <p class="glass-copy" style="font-size: 14.5px; margin-bottom: 12px;">
+            Sou estudante e prefiro clareza total à promessa vazia: aceito apenas escopos que consigo testar, entregar e
+            documentar de ponta a ponta.
+          </p>
+          <p class="glass-copy" style="font-size: 14.5px;">
+            Estou cursando a trilha Full Stack &amp; IA na <strong>DevClub</strong> e certificações de
+            Infraestrutura/Design na <strong>FIAP</strong>.
+            No desenvolvimento web, combino fundamentos de HTML/CSS/JS com revisão manual rigorosa — e todo repositório,
+            domínio ou servidor entregue fica 100% no nome do cliente.
+          </p>
+        </div>
+      </div>
+
+      <hr class="glass-divider" />
+
+      <!-- FAQ & CONTATO DIRETO -->
+      <div class="exec-honesty-grid" style="align-items: start;">
+        <div class="exec-faq-list" aria-label="Perguntas frequentes">
+          <details class="exec-faq-item" open>
+            <summary>Como funciona o orçamento de serviços ou projetos?</summary>
+            <p>
+              Para suporte de hardware, redes ou IA local, use o <a href="/ajuda/"
+                style="color: var(--world-accent);">Quiz de Diagnóstico (/ajuda/)</a> para estimativa rápida.
+              Para páginas web e projetos sob medida, alinhamos escopo e prazo numa conversa direta no WhatsApp ou
+              ProtonMail.
             </p>
+          </details>
+          <details class="exec-faq-item">
+            <summary>Você atende fora do Rio de Janeiro?</summary>
+            <p>
+              Front-end web, configuração de VPS Linux, Cloudflare Zero Trust, VPN Tailscale e IA local são atendidos
+              100% remotamente em todo o Brasil.
+              Manutenção física em bancada ocorre no Rio de Janeiro.
+            </p>
+          </details>
+          <details class="exec-faq-item">
+            <summary>O código e a infraestrutura ficam comigo?</summary>
+            <p>
+              Sim. Todo repositório GitHub, domínio, conta Vercel/Cloudflare e VPS pertence integralmente a você, com
+              instruções claras de manutenção.
+            </p>
+          </details>
+        </div>
 
-            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
-                <a href="/contato" class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
-                    Entrar em Contato
-                </a>
-                <a href="/sobre" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px;">
-                    Sobre Mim &amp; Habilidades
-                </a>
-                <a href="/projetos" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 8px;">
-                    Ver Projetos
-                </a>
+        <div>
+          <span class="glass-kicker">Contato Direto</span>
+          <h3 style="font-size: 20px; font-weight: 300; margin: 6px 0 12px;">Vamos conversar sobre a sua demanda</h3>
+          <div class="channel-row" style="padding-top: 4px;">
+            <div>
+              <h3>WhatsApp</h3>
+              <p id="exec-wpp">(21) 97947-5834</p>
             </div>
-        </section>
-    </div>
+            <div class="channel-actions">
+              <button type="button" class="glass-pill glass-pill--mini" data-copy="#exec-wpp">
+                <svg class="ui-icon" aria-hidden="true">
+                  <use href="#ui-copy"></use>
+                </svg>
+                <span data-copy-label>Copiar</span>
+              </button>
+              <a href="https://wa.me/5521979475834" target="_blank" rel="noopener noreferrer"
+                class="glass-pill glass-pill--mini glass-pill--accent">Abrir</a>
+            </div>
+          </div>
 
-    <script defer src="/layout.js"></script>
-    <script defer src="/script.js"></script>
+          <div class="channel-row">
+            <div>
+              <h3>E-mail (Proton)</h3>
+              <p id="exec-email">webglossdev@proton.me</p>
+            </div>
+            <div class="channel-actions">
+              <button type="button" class="glass-pill glass-pill--mini" data-copy="#exec-email">
+                <svg class="ui-icon" aria-hidden="true">
+                  <use href="#ui-copy"></use>
+                </svg>
+                <span data-copy-label>Copiar</span>
+              </button>
+              <a href="mailto:webglossdev@proton.me?subject=Proposta%20Profissional%20via%20webglossdev.tech"
+                class="glass-pill glass-pill--mini">Enviar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
 </body>
 
 </html>

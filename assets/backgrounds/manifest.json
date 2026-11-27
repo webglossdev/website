@@ -1,16 +1,56 @@
-﻿{
+{
     "landing":  {
                     "desktop":  [
-                                    "bg-chuunibyou-bk.jpg",
-                                    "bg-chuunibyou-bk1.jpg",
-                                    "bg-chuunibyou-bk2.jpg",
-                                    "bg-chuunibyou-bk3.jpg",
-                                    "bg-chuunibyou-bk4.jpg",
-                                    "bg-chuunibyou-bk5.jpg",
-                                    "bg-chuunibyou-bk6.jpg",
-                                    "bg-chuunibyou.jpg",
-                                    "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.jpg",
-                                    "wp2357759-chuniby-demo-koi-ga-shitai-wallpapers.jpg"
+                                    {
+                                        "orig":  "bg-chuunibyou.jpg",
+                                        "avif":  "bg-chuunibyou.avif",
+                                        "webp":  "bg-chuunibyou.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk.jpg",
+                                        "avif":  "bg-chuunibyou-bk.avif",
+                                        "webp":  "bg-chuunibyou-bk.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk1.jpg",
+                                        "avif":  "bg-chuunibyou-bk1.avif",
+                                        "webp":  "bg-chuunibyou-bk1.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk2.jpg",
+                                        "avif":  "bg-chuunibyou-bk2.avif",
+                                        "webp":  "bg-chuunibyou-bk2.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk3.jpg",
+                                        "avif":  "bg-chuunibyou-bk3.avif",
+                                        "webp":  "bg-chuunibyou-bk3.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk4.jpg",
+                                        "avif":  "bg-chuunibyou-bk4.avif",
+                                        "webp":  "bg-chuunibyou-bk4.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk5.jpg",
+                                        "avif":  "bg-chuunibyou-bk5.avif",
+                                        "webp":  "bg-chuunibyou-bk5.webp"
+                                    },
+                                    {
+                                        "orig":  "bg-chuunibyou-bk6.jpg",
+                                        "avif":  "bg-chuunibyou-bk6.avif",
+                                        "webp":  "bg-chuunibyou-bk6.webp"
+                                    },
+                                    {
+                                        "orig":  "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.jpg",
+                                        "avif":  "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.avif",
+                                        "webp":  "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.webp"
+                                    },
+                                    {
+                                        "orig":  "wp2357759-chuniby-demo-koi-ga-shitai-wallpapers.jpg",
+                                        "avif":  "wp2357759-chuniby-demo-koi-ga-shitai-wallpapers.avif",
+                                        "webp":  "wp2357759-chuniby-demo-koi-ga-shitai-wallpapers.webp"
+                                    }
                                 ],
                     "mobile":  [
 
@@ -18,17 +58,61 @@
                 },
     "projetos":  {
                      "desktop":  [
-                                     "bg-gosick.jpg",
-                                     "thumb-1920-194139.jpg",
-                                     "thumb-1920-738208.png",
-                                     "thumb-1920-781199.jpg",
-                                     "thumb-1920-781206.jpg",
-                                     "thumb-1920-781215.png",
-                                     "wp3124985-gosick-wallpapers.jpg",
-                                     "wp3125002-gosick-wallpapers.png",
-                                     "wp3125046-gosick-wallpapers.jpg",
-                                     "wp3125051-gosick-wallpapers.jpg",
-                                     "wp3125138-gosick-wallpapers.png"
+                                     {
+                                         "orig":  "bg-gosick.jpg",
+                                         "avif":  "bg-gosick.avif",
+                                         "webp":  "bg-gosick.webp"
+                                     },
+                                     {
+                                         "orig":  "thumb-1920-194139.jpg",
+                                         "avif":  "thumb-1920-194139.avif",
+                                         "webp":  "thumb-1920-194139.webp"
+                                     },
+                                     {
+                                         "orig":  "thumb-1920-738208.png",
+                                         "avif":  "thumb-1920-738208.avif",
+                                         "webp":  "thumb-1920-738208.webp"
+                                     },
+                                     {
+                                         "orig":  "thumb-1920-781199.jpg",
+                                         "avif":  "thumb-1920-781199.avif",
+                                         "webp":  "thumb-1920-781199.webp"
+                                     },
+                                     {
+                                         "orig":  "thumb-1920-781206.jpg",
+                                         "avif":  "thumb-1920-781206.avif",
+                                         "webp":  "thumb-1920-781206.webp"
+                                     },
+                                     {
+                                         "orig":  "thumb-1920-781215.png",
+                                         "avif":  "thumb-1920-781215.avif",
+                                         "webp":  "thumb-1920-781215.webp"
+                                     },
+                                     {
+                                         "orig":  "wp3124985-gosick-wallpapers.jpg",
+                                         "avif":  "wp3124985-gosick-wallpapers.avif",
+                                         "webp":  "wp3124985-gosick-wallpapers.webp"
+                                     },
+                                     {
+                                         "orig":  "wp3125002-gosick-wallpapers.png",
+                                         "avif":  "wp3125002-gosick-wallpapers.avif",
+                                         "webp":  "wp3125002-gosick-wallpapers.webp"
+                                     },
+                                     {
+                                         "orig":  "wp3125046-gosick-wallpapers.jpg",
+                                         "avif":  "wp3125046-gosick-wallpapers.avif",
+                                         "webp":  "wp3125046-gosick-wallpapers.webp"
+                                     },
+                                     {
+                                         "orig":  "wp3125051-gosick-wallpapers.jpg",
+                                         "avif":  "wp3125051-gosick-wallpapers.avif",
+                                         "webp":  "wp3125051-gosick-wallpapers.webp"
+                                     },
+                                     {
+                                         "orig":  "wp3125138-gosick-wallpapers.png",
+                                         "avif":  "wp3125138-gosick-wallpapers.avif",
+                                         "webp":  "wp3125138-gosick-wallpapers.webp"
+                                     }
                                  ],
                      "mobile":  [
 
@@ -36,8 +120,16 @@
                  },
     "contato":  {
                     "desktop":  [
-                                    "thumb-1920-1140155.jpg",
-                                    "thumb-1920-127894.jpg"
+                                    {
+                                        "orig":  "thumb-1920-1140155.jpg",
+                                        "avif":  "thumb-1920-1140155.avif",
+                                        "webp":  "thumb-1920-1140155.webp"
+                                    },
+                                    {
+                                        "orig":  "thumb-1920-127894.jpg",
+                                        "avif":  "thumb-1920-127894.avif",
+                                        "webp":  "thumb-1920-127894.webp"
+                                    }
                                 ],
                     "mobile":  [
 
@@ -45,39 +137,171 @@
                 },
     "sobre":  {
                   "desktop":  [
-                                  "1221991.jpg",
-                                  "1229372.jpg",
-                                  "1301944.jpg",
-                                  "135570.jpg",
-                                  "149998.jpg",
-                                  "294443.jpg",
-                                  "320785.jpg",
-                                  "321547.jpg",
-                                  "331293.jpg",
-                                  "360261.png",
-                                  "387020.jpg",
-                                  "418453.jpg",
-                                  "593783.jpg",
-                                  "657398.jpg",
-                                  "693285.png",
-                                  "745593.png",
-                                  "746677.jpg",
-                                  "839974.jpg",
-                                  "915945.jpg",
-                                  "919294.jpg",
-                                  "thumb-1920-1290062.jpg",
-                                  "thumb-1920-1312358.jpg",
-                                  "thumb-1920-143512.jpg",
-                                  "thumb-1920-301556.jpg",
-                                  "thumb-1920-321548.png",
-                                  "thumb-1920-326099.jpg",
-                                  "thumb-1920-330955.jpg",
-                                  "thumb-1920-360195.jpg",
-                                  "thumb-1920-746685.jpg",
-                                  "thumb-1920-789181.jpg",
-                                  "thumb-1920-789183.jpg",
-                                  "thumb-1920-810971.png",
-                                  "thumb-1920-843662.png"
+                                  {
+                                      "orig":  "1221991.jpg",
+                                      "avif":  "1221991.avif",
+                                      "webp":  "1221991.webp"
+                                  },
+                                  {
+                                      "orig":  "1229372.jpg",
+                                      "avif":  "1229372.avif",
+                                      "webp":  "1229372.webp"
+                                  },
+                                  {
+                                      "orig":  "1301944.jpg",
+                                      "avif":  "1301944.avif",
+                                      "webp":  "1301944.webp"
+                                  },
+                                  {
+                                      "orig":  "135570.jpg",
+                                      "avif":  "135570.avif",
+                                      "webp":  "135570.webp"
+                                  },
+                                  {
+                                      "orig":  "149998.jpg",
+                                      "avif":  "149998.avif",
+                                      "webp":  "149998.webp"
+                                  },
+                                  {
+                                      "orig":  "294443.jpg",
+                                      "avif":  "294443.avif",
+                                      "webp":  "294443.webp"
+                                  },
+                                  {
+                                      "orig":  "320785.jpg",
+                                      "avif":  "320785.avif",
+                                      "webp":  "320785.webp"
+                                  },
+                                  {
+                                      "orig":  "321547.jpg",
+                                      "avif":  "321547.avif",
+                                      "webp":  "321547.webp"
+                                  },
+                                  {
+                                      "orig":  "331293.jpg",
+                                      "avif":  "331293.avif",
+                                      "webp":  "331293.webp"
+                                  },
+                                  {
+                                      "orig":  "360261.png",
+                                      "avif":  "360261.avif",
+                                      "webp":  "360261.webp"
+                                  },
+                                  {
+                                      "orig":  "387020.jpg",
+                                      "avif":  "387020.avif",
+                                      "webp":  "387020.webp"
+                                  },
+                                  {
+                                      "orig":  "418453.jpg",
+                                      "avif":  "418453.avif",
+                                      "webp":  "418453.webp"
+                                  },
+                                  {
+                                      "orig":  "593783.jpg",
+                                      "avif":  "593783.avif",
+                                      "webp":  "593783.webp"
+                                  },
+                                  {
+                                      "orig":  "657398.jpg",
+                                      "avif":  "657398.avif",
+                                      "webp":  "657398.webp"
+                                  },
+                                  {
+                                      "orig":  "693285.png",
+                                      "avif":  "693285.avif",
+                                      "webp":  "693285.webp"
+                                  },
+                                  {
+                                      "orig":  "745593.png",
+                                      "avif":  "745593.avif",
+                                      "webp":  "745593.webp"
+                                  },
+                                  {
+                                      "orig":  "746677.jpg",
+                                      "avif":  "746677.avif",
+                                      "webp":  "746677.webp"
+                                  },
+                                  {
+                                      "orig":  "839974.jpg",
+                                      "avif":  "839974.avif",
+                                      "webp":  "839974.webp"
+                                  },
+                                  {
+                                      "orig":  "915945.jpg",
+                                      "avif":  "915945.avif",
+                                      "webp":  "915945.webp"
+                                  },
+                                  {
+                                      "orig":  "919294.jpg",
+                                      "avif":  "919294.avif",
+                                      "webp":  "919294.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-1290062.jpg",
+                                      "avif":  "thumb-1920-1290062.avif",
+                                      "webp":  "thumb-1920-1290062.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-1312358.jpg",
+                                      "avif":  "thumb-1920-1312358.avif",
+                                      "webp":  "thumb-1920-1312358.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-143512.jpg",
+                                      "avif":  "thumb-1920-143512.avif",
+                                      "webp":  "thumb-1920-143512.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-301556.jpg",
+                                      "avif":  "thumb-1920-301556.avif",
+                                      "webp":  "thumb-1920-301556.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-321548.png",
+                                      "avif":  "thumb-1920-321548.avif",
+                                      "webp":  "thumb-1920-321548.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-326099.jpg",
+                                      "avif":  "thumb-1920-326099.avif",
+                                      "webp":  "thumb-1920-326099.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-330955.jpg",
+                                      "avif":  "thumb-1920-330955.avif",
+                                      "webp":  "thumb-1920-330955.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-360195.jpg",
+                                      "avif":  "thumb-1920-360195.avif",
+                                      "webp":  "thumb-1920-360195.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-746685.jpg",
+                                      "avif":  "thumb-1920-746685.avif",
+                                      "webp":  "thumb-1920-746685.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-789181.jpg",
+                                      "avif":  "thumb-1920-789181.avif",
+                                      "webp":  "thumb-1920-789181.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-789183.jpg",
+                                      "avif":  "thumb-1920-789183.avif",
+                                      "webp":  "thumb-1920-789183.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-810971.png",
+                                      "avif":  "thumb-1920-810971.avif",
+                                      "webp":  "thumb-1920-810971.webp"
+                                  },
+                                  {
+                                      "orig":  "thumb-1920-843662.png",
+                                      "avif":  "thumb-1920-843662.avif",
+                                      "webp":  "thumb-1920-843662.webp"
+                                  }
                               ],
                   "mobile":  [
 
@@ -85,24 +309,96 @@
               },
     "blog":  {
                  "desktop":  [
-                                 "1085821.jpg",
-                                 "1085838.jpg",
-                                 "1085840.png",
-                                 "1085852.jpg",
-                                 "bg-abyss.jpg",
-                                 "thumb-1920-1000342.jpg",
-                                 "thumb-1920-1105138.jpg",
-                                 "thumb-1920-1240016.jpg",
-                                 "thumb-1920-1269274.jpg",
-                                 "thumb-1920-1275452.png",
-                                 "thumb-1920-1307367.jpeg",
-                                 "thumb-1920-856712.jpg",
-                                 "thumb-1920-860635.jpg",
-                                 "thumb-1920-874398.png",
-                                 "thumb-1920-901912.jpg",
-                                 "thumb-1920-952135.png",
-                                 "thumb-1920-952227.jpg",
-                                 "thumb-1920-967277.png"
+                                 {
+                                     "orig":  "1085821.jpg",
+                                     "avif":  "1085821.avif",
+                                     "webp":  "1085821.webp"
+                                 },
+                                 {
+                                     "orig":  "1085838.jpg",
+                                     "avif":  "1085838.avif",
+                                     "webp":  "1085838.webp"
+                                 },
+                                 {
+                                     "orig":  "1085840.png",
+                                     "avif":  "1085840.avif",
+                                     "webp":  "1085840.webp"
+                                 },
+                                 {
+                                     "orig":  "1085852.jpg",
+                                     "avif":  "1085852.avif",
+                                     "webp":  "1085852.webp"
+                                 },
+                                 {
+                                     "orig":  "bg-abyss.jpg",
+                                     "avif":  "bg-abyss.avif",
+                                     "webp":  "bg-abyss.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-1000342.jpg",
+                                     "avif":  "thumb-1920-1000342.avif",
+                                     "webp":  "thumb-1920-1000342.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-1105138.jpg",
+                                     "avif":  "thumb-1920-1105138.avif",
+                                     "webp":  "thumb-1920-1105138.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-1240016.jpg",
+                                     "avif":  "thumb-1920-1240016.avif",
+                                     "webp":  "thumb-1920-1240016.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-1269274.jpg",
+                                     "avif":  "thumb-1920-1269274.avif",
+                                     "webp":  "thumb-1920-1269274.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-1275452.png",
+                                     "avif":  "thumb-1920-1275452.avif",
+                                     "webp":  "thumb-1920-1275452.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-1307367.jpeg",
+                                     "avif":  "thumb-1920-1307367.avif",
+                                     "webp":  "thumb-1920-1307367.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-856712.jpg",
+                                     "avif":  "thumb-1920-856712.avif",
+                                     "webp":  "thumb-1920-856712.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-860635.jpg",
+                                     "avif":  "thumb-1920-860635.avif",
+                                     "webp":  "thumb-1920-860635.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-874398.png",
+                                     "avif":  "thumb-1920-874398.avif",
+                                     "webp":  "thumb-1920-874398.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-901912.jpg",
+                                     "avif":  "thumb-1920-901912.avif",
+                                     "webp":  "thumb-1920-901912.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-952135.png",
+                                     "avif":  "thumb-1920-952135.avif",
+                                     "webp":  "thumb-1920-952135.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-952227.jpg",
+                                     "avif":  "thumb-1920-952227.avif",
+                                     "webp":  "thumb-1920-952227.webp"
+                                 },
+                                 {
+                                     "orig":  "thumb-1920-967277.png",
+                                     "avif":  "thumb-1920-967277.avif",
+                                     "webp":  "thumb-1920-967277.webp"
+                                 }
                              ],
                  "mobile":  [
 
@@ -110,13 +406,41 @@
              },
     "contrate-me":  {
                         "desktop":  [
-                                        "702657.png",
-                                        "811607.jpg",
-                                        "thumb-1920-1137027.png",
-                                        "thumb-1920-718319.png",
-                                        "thumb-1920-737387.png",
-                                        "wp9159425-beatrice-re-zero-wallpapers.jpg",
-                                        "wp9159523-beatrice-re-zero-wallpapers.jpg"
+                                        {
+                                            "orig":  "702657.png",
+                                            "avif":  "702657.avif",
+                                            "webp":  "702657.webp"
+                                        },
+                                        {
+                                            "orig":  "811607.jpg",
+                                            "avif":  "811607.avif",
+                                            "webp":  "811607.webp"
+                                        },
+                                        {
+                                            "orig":  "thumb-1920-1137027.png",
+                                            "avif":  "thumb-1920-1137027.avif",
+                                            "webp":  "thumb-1920-1137027.webp"
+                                        },
+                                        {
+                                            "orig":  "thumb-1920-718319.png",
+                                            "avif":  "thumb-1920-718319.avif",
+                                            "webp":  "thumb-1920-718319.webp"
+                                        },
+                                        {
+                                            "orig":  "thumb-1920-737387.png",
+                                            "avif":  "thumb-1920-737387.avif",
+                                            "webp":  "thumb-1920-737387.webp"
+                                        },
+                                        {
+                                            "orig":  "wp9159425-beatrice-re-zero-wallpapers.jpg",
+                                            "avif":  "wp9159425-beatrice-re-zero-wallpapers.avif",
+                                            "webp":  "wp9159425-beatrice-re-zero-wallpapers.webp"
+                                        },
+                                        {
+                                            "orig":  "wp9159523-beatrice-re-zero-wallpapers.jpg",
+                                            "avif":  "wp9159523-beatrice-re-zero-wallpapers.avif",
+                                            "webp":  "wp9159523-beatrice-re-zero-wallpapers.webp"
+                                        }
                                     ],
                         "mobile":  [
 

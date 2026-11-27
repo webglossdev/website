@@ -7,7 +7,15 @@
     <title>Diagnóstico Técnico | webglossdev</title>
     <meta name="description"
         content="Descreva seu problema técnico e receba uma estimativa instantânea de custo e prazo. Hardware, redes, IA local — sem precisar me contatar primeiro.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <script>
+        (function () {
+            var path = window.location.pathname || '';
+            if (window.location.protocol !== 'file:' && !path.endsWith('/') && !/\.html?$/i.test(path)) {
+                window.location.replace(path + '/' + window.location.search + window.location.hash);
+            }
+        })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -30,9 +38,80 @@
             --faint: #475569;
             --font: 'Inter', system-ui, sans-serif;
             --mono: 'JetBrains Mono', monospace;
-            --radius: 14px;
-            --radius-sm: 8px;
+            --radius: 24px;
+            --radius-sm: 14px;
             --radius-pill: 9999px;
+
+            /* Liquid Glass Optics (/links — Figma Group 29 + expo-glass-effect) */
+            --figma-angular-stroke: conic-gradient(
+                from 90deg,
+                rgba(255, 255, 255, 0.26) 0deg,
+                rgba(255, 255, 255, 0.54) 43deg,
+                rgba(255, 255, 255, 0.04) 133deg,
+                rgba(255, 255, 255, 0.52) 223deg,
+                rgba(255, 255, 255, 0.04) 313deg,
+                rgba(255, 255, 255, 0.26) 360deg
+            );
+            --figma-angular-stroke-hover: conic-gradient(
+                from 90deg,
+                rgba(255, 255, 255, 0.40) 0deg,
+                rgba(255, 255, 255, 0.74) 43deg,
+                rgba(255, 255, 255, 0.08) 133deg,
+                rgba(255, 255, 255, 0.72) 223deg,
+                rgba(255, 255, 255, 0.08) 313deg,
+                rgba(255, 255, 255, 0.40) 360deg
+            );
+            --glass-light-surface: rgba(255, 255, 255, 0.08);
+            --glass-dark-pill: rgba(0, 0, 0, 0.28);
+            --glass-overlay-surface: rgba(16, 13, 28, 0.44);
+            --glass-hover-surface: rgba(255, 255, 255, 0.14);
+            --figma-glass-shadows:
+                -1.86px -1.73px 12px -8px rgba(0, 0, 0, 0.18),
+                -11.15px -10.39px 48px -12px rgba(0, 0, 0, 0.18),
+                inset 1.22px 1.13px 4.62px rgba(255, 255, 255, 0.16),
+                inset 2.15px 2px 9.24px rgba(255, 255, 255, 0.14);
+            --figma-box-shadows:
+                -2.18px -2.03px 14.05px -9.37px rgba(0, 0, 0, 0.20),
+                -13.05px -12.17px 56.2px -14.05px rgba(0, 0, 0, 0.22),
+                inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.18),
+                inset 2.51px 2.34px 10.82px rgba(255, 255, 255, 0.14);
+            --figma-hover-shadows:
+                0 10px 28px -6px rgba(0, 0, 0, 0.42),
+                inset 1.5px 1.5px 6px rgba(255, 255, 255, 0.28),
+                inset 2.5px 2.3px 12px rgba(255, 255, 255, 0.20);
+            --glass-blur-light: blur(10px) saturate(150%) brightness(1.07);
+            --glass-blur-dark: blur(9px) saturate(135%);
+            --glass-blur-elevated: blur(32px) saturate(165%) brightness(1.06);
+        }
+
+        :where(
+            .aero-nav,
+            .trust-pill,
+            .quiz-container,
+            .btn-back,
+            .option-btn,
+            .result-desc,
+            .meta-card,
+            .btn-restart,
+            .feature-card,
+            .nav-link:hover,
+            .nav-link.active,
+            .dev-popup-glass
+        )::before {
+            content: '';
+            position: absolute;
+            inset: -0.6px;
+            border-radius: inherit;
+            padding: 1.3px;
+            background: var(--glass-rim-stroke, var(--figma-angular-stroke));
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            mix-blend-mode: plus-lighter;
+            pointer-events: none;
+            z-index: 3;
         }
 
         /* ─── Reset ──────────────────────────────────── */
@@ -65,33 +144,34 @@
             align-items: center;
         }
 
-        /* Dark photo overlay */
+        /* Soft luminosity veil */
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: linear-gradient(160deg,
-                    rgba(2, 8, 23, 0.82) 0%,
-                    rgba(2, 8, 23, 0.88) 50%,
-                    rgba(2, 8, 23, 0.94) 100%);
+            background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.08) 0%, rgba(2, 8, 23, 0.56) 100%);
+            backdrop-filter: blur(1.5px);
+            -webkit-backdrop-filter: blur(1.5px);
             z-index: 0;
             pointer-events: none;
         }
 
-        /* ─── Nav ────────────────────────────────────── */
+        /* ─── Nav (Floating Apple Capsule) ──────────── */
         .aero-nav {
-            width: 100%;
-            padding: 14px 32px;
-            background: var(--glass-bg-strong);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--glass-border-top);
-            box-shadow: 0 1px 0 var(--glass-shine), 0 8px 32px rgba(0, 0, 0, 0.5);
+            width: min(820px, calc(100% - 24px));
+            margin-top: 14px;
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            background: var(--glass-overlay-surface);
+            backdrop-filter: var(--glass-blur-elevated);
+            -webkit-backdrop-filter: var(--glass-blur-elevated);
+            border: none;
+            box-shadow: var(--figma-box-shadows);
             display: flex;
             align-items: center;
             justify-content: space-between;
             box-sizing: border-box;
             position: sticky;
-            top: 0;
+            top: 14px;
             z-index: 200;
         }
 
@@ -104,6 +184,48 @@
         .aero-nav img:hover {
             transform: scale(1.06);
             filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.45));
+        }
+
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            border: none;
+            transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: var(--glass-dark-pill);
+            box-shadow: var(--figma-glass-shadows);
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+            background: var(--accent-dim);
+            --glass-rim-stroke: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(255, 255, 255, 0.2), rgba(56, 189, 248, 0.45));
+            box-shadow: var(--figma-glass-shadows);
+        }
+
+        .dev-popup-glass {
+            position: relative;
+            overflow: hidden;
+            background: var(--glass-overlay-surface);
+            backdrop-filter: var(--glass-blur-elevated);
+            -webkit-backdrop-filter: var(--glass-blur-elevated);
+            border: none;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--figma-box-shadows);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
         }
 
         .nav-badge {
@@ -216,11 +338,16 @@
         }
 
         .trust-pill {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             border-radius: var(--radius-pill);
             padding: 6px 14px;
             font-size: 12.5px;
@@ -265,39 +392,17 @@
 
         /* ─── Quiz Container ─────────────────────────── */
         .quiz-container {
-            background: var(--glass-bg);
-            background-image: linear-gradient(180deg,
-                    rgba(255, 255, 255, 0.07) 0%,
-                    rgba(255, 255, 255, 0.02) 35%,
-                    rgba(0, 0, 0, 0.15) 100%);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-top);
+            background: var(--glass-light-surface);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border: none;
             border-radius: var(--radius);
             padding: 36px;
             width: 100%;
-            box-shadow:
-                0 0 0 0.5px rgba(255, 255, 255, 0.05) inset,
-                0 1px 0 rgba(255, 255, 255, 0.08) inset,
-                0 32px 64px -12px rgba(0, 0, 0, 0.7),
-                0 0 0 1px rgba(0, 0, 0, 0.4);
+            box-shadow: var(--figma-box-shadows);
             position: relative;
             overflow: hidden;
             transition: box-shadow 0.3s ease;
-        }
-
-        /* Top gloss shine */
-        .quiz-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 40%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, transparent 100%);
-            border-radius: var(--radius) var(--radius) 0 0;
-            pointer-events: none;
         }
 
         /* Progress bar */
@@ -338,8 +443,11 @@
             display: none;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             color: var(--muted);
             cursor: pointer;
             margin-bottom: 20px;
@@ -347,15 +455,17 @@
             font-family: var(--font);
             padding: 5px 12px;
             border-radius: var(--radius-pill);
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s, color 0.2s;
             position: relative;
+            overflow: hidden;
             z-index: 2;
         }
 
         .btn-back:hover {
             color: var(--text);
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
+            --glass-rim-stroke: var(--figma-angular-stroke-hover);
+            background: var(--glass-hover-surface);
+            box-shadow: var(--figma-hover-shadows);
         }
 
         /* Question */
@@ -390,15 +500,16 @@
         }
 
         .option-btn {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(180deg,
-                    rgba(255, 255, 255, 0.07) 0%,
-                    rgba(255, 255, 255, 0.025) 50%,
-                    rgba(0, 0, 0, 0.08) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 6px rgba(0, 0, 0, 0.25);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             color: var(--text);
             padding: 14px 18px;
             border-radius: var(--radius-sm);
@@ -406,7 +517,7 @@
             font-family: var(--font);
             text-align: left;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
         }
 
         .option-btn::after {
@@ -419,12 +530,9 @@
         }
 
         .option-btn:hover {
-            background: linear-gradient(180deg,
-                    rgba(56, 189, 248, 0.12) 0%,
-                    rgba(56, 189, 248, 0.05) 50%,
-                    rgba(0, 0, 0, 0.1) 100%);
-            border-color: rgba(56, 189, 248, 0.35);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 20px rgba(56, 189, 248, 0.12);
+            --glass-rim-stroke: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(255, 255, 255, 0.35), rgba(56, 189, 248, 0.45));
+            background: var(--glass-hover-surface);
+            box-shadow: var(--figma-hover-shadows), 0 0 20px rgba(56, 189, 248, 0.14);
             transform: translateX(3px);
             color: #e0f2fe;
         }
@@ -475,13 +583,18 @@
         }
 
         .result-desc {
+            position: relative;
+            overflow: hidden;
             font-size: 0.92rem;
             color: var(--muted);
             line-height: 1.65;
             margin-bottom: 20px;
             padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             border-radius: var(--radius-sm);
         }
 
@@ -493,8 +606,13 @@
         }
 
         .meta-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             border-radius: var(--radius-sm);
             padding: 12px 16px;
         }
@@ -544,25 +662,32 @@
         }
 
         .btn-restart {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
             width: 100%;
-            background: none;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             color: var(--muted);
             padding: 10px;
             border-radius: var(--radius-sm);
             font-family: var(--font);
             font-size: 13px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s, color 0.2s;
             margin-top: 10px;
         }
 
         .btn-restart:hover {
-            background: rgba(255, 255, 255, 0.05);
+            --glass-rim-stroke: var(--figma-angular-stroke-hover);
+            background: var(--glass-hover-surface);
+            box-shadow: var(--figma-hover-shadows);
             color: var(--text);
         }
 
@@ -579,26 +704,16 @@
         }
 
         .feature-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-top);
+            background: var(--glass-light-surface);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border: none;
+            box-shadow: var(--figma-box-shadows);
             border-radius: var(--radius-sm);
             padding: 18px 16px;
             position: relative;
             overflow: hidden;
             animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 40%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
-            pointer-events: none;
         }
 
         .feature-icon {
@@ -710,18 +825,11 @@
     <!-- Navigation -->
     <nav class="aero-nav">
         <div style="display:flex;align-items:center;gap:20px;">
-            <a href="index.html"><img src="/assets/logo.svg" alt="webglossdev"></a>
+            <a href="index.html"><img src="/assets/svg/logo.svg" alt="webglossdev"></a>
             <div style="display:flex;gap:8px;">
-                <a href="/ajuda/"
-                    style="font-size:12.5px;font-weight:500;color:var(--accent);text-decoration:none;padding:5px 12px;border-radius:9999px;background:var(--accent-dim);border:1px solid rgba(56,189,248,0.2);">Diagnóstico</a>
-                <a href="/ajuda/avaliacoes.html"
-                    style="font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 12px;border-radius:9999px;border:1px solid transparent;transition:all 0.2s;"
-                    onmouseover="this.style.color='var(--text)';this.style.background='rgba(255,255,255,0.05)'"
-                    onmouseout="this.style.color='var(--muted)';this.style.background='none'">Avaliações</a>
-                <a href="/ajuda/trabalhos.html"
-                    style="font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 12px;border-radius:9999px;border:1px solid transparent;transition:all 0.2s;"
-                    onmouseover="this.style.color='var(--text)';this.style.background='rgba(255,255,255,0.05)'"
-                    onmouseout="this.style.color='var(--muted)';this.style.background='none'">Trabalhos</a>
+                <a href="/ajuda/" class="nav-link active">Diagnóstico</a>
+                <a href="/ajuda/avaliacoes.html" class="nav-link">Avaliações</a>
+                <a href="/ajuda/trabalhos.html" class="nav-link">Trabalhos</a>
             </div>
         </div>
 
@@ -826,34 +934,53 @@
         let historyStack = [];
         const MAX_STEPS = 4;
 
-        // ─── Background Loader ───────────────────────────
-        function loadBackground() {
-            const photos = [
-                'asadal_stock_103.jpg', 'asadal_stock_28.jpg', 'asadal_stock_29.jpg',
-                'asadal_stock_49.jpg', 'asadal_stock_56.jpg', 'asadal_stock_59.jpg',
-                'asadal_stock_6.jpg', 'asadal_stock_69.jpg', 'asadal_stock_7.jpg',
-                'asadal_stock_71.jpg', 'asadal_stock_75.jpg', 'asadal_stock_78.jpg',
-                'asadal_stock_79.jpg', 'asadal_stock_80.jpg', 'saadsd.jpg'
-            ];
-            // Also try generic names in multiple formats
-            const genericFormats = ['jpg', 'png', 'webp', 'jpeg', 'avif'];
-            const genericNames = ['bg1', 'bg2', 'bg3', 'background', 'fundo', 'photo'];
-            for (const n of genericNames) for (const ext of genericFormats) photos.push(`${n}.${ext}`);
-
-            // Shuffle
-            const shuffled = photos.sort(() => 0.5 - Math.random());
-            let idx = 0;
-
-            function tryNext() {
-                if (idx >= shuffled.length) return;
-                const img = new Image();
-                img.src = `photos/${shuffled[idx]}`;
-                img.onload = () => {
-                    document.body.style.backgroundImage = `url('photos/${shuffled[idx]}')`;
+        // ─── Background Loader (AVIF -> WebP -> Original) ────────
+        function detectAjudaImageFormat() {
+            return new Promise((resolve) => {
+                const probe = new Image();
+                probe.onload = () => resolve(probe.width > 0 ? 'avif' : 'webp');
+                probe.onerror = () => {
+                    try {
+                        const c = document.createElement('canvas');
+                        if (c.getContext && c.toDataURL('image/webp').indexOf('data:image/webp') === 0) {
+                            resolve('webp');
+                            return;
+                        }
+                    } catch (e) {}
+                    resolve('original');
                 };
-                img.onerror = () => { idx++; tryNext(); };
-            }
-            tryNext();
+                probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfBJ5+';
+            });
+        }
+
+        function loadBackground() {
+            const stems = [
+                'asadal_stock_6', 'asadal_stock_7', 'asadal_stock_28',
+                'asadal_stock_29', 'asadal_stock_49', 'asadal_stock_69',
+                'asadal_stock_70', 'asadal_stock_78', 'asadal_stock_79',
+                'asadal_stock_150', 'asadal_stock_169'
+            ];
+            const stem = stems[Math.floor(Math.random() * stems.length)];
+            detectAjudaImageFormat().then((preferred) => {
+                const order = preferred === 'avif'
+                    ? [`photos/avif/${stem}.avif`, `photos/webp/${stem}.webp`, `photos/original/${stem}.jpg`]
+                    : preferred === 'webp'
+                        ? [`photos/webp/${stem}.webp`, `photos/original/${stem}.jpg`]
+                        : [`photos/original/${stem}.jpg`];
+
+                let tierIdx = 0;
+                function tryTier() {
+                    if (tierIdx >= order.length) return;
+                    const candidate = order[tierIdx];
+                    const img = new Image();
+                    img.onload = () => {
+                        document.body.style.backgroundImage = `url('${candidate}')`;
+                    };
+                    img.onerror = () => { tierIdx++; tryTier(); };
+                    img.src = candidate;
+                }
+                tryTier();
+            });
         }
 
         // ─── Quiz Loader ────────────────────────────────
@@ -991,15 +1118,14 @@
 
     <!-- Development Popup -->
     <div id="dev-popup"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">
-        <div style="background: #0f172a; border: 1px solid #38bdf8; border-radius: 16px; padding: 32px; max-width: 400px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.9); transform: translateY(20px); transition: transform 0.3s ease;"
-            id="dev-popup-content">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4, 2, 10, 0.62); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">
+        <div class="dev-popup-glass" id="dev-popup-content">
             <h2 style="color: #fff; margin-bottom: 16px; font-size: 1.5rem;">🚧 Em Desenvolvimento</h2>
             <p style="color: #94a3b8; line-height: 1.5; margin-bottom: 24px; font-size: 1rem;">Esta seção da plataforma
                 ainda está em construção e não está pronta para uso do público geral. Algumas opções podem estar
                 incompletas.</p>
             <button onclick="closeDevPopup()"
-                style="background: #38bdf8; color: #000; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Entendi</button>
+                style="background: #f8fafc; color: #090d16; border: none; padding: 12px 26px; border-radius: 9999px; font-weight: 600; cursor: pointer; transition: transform 0.2s, opacity 0.2s;">Entendi</button>
         </div>
     </div>
     <script>

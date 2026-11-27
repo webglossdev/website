@@ -7,7 +7,7 @@
     <title>Avaliações de Clientes | webglossdev</title>
     <meta name="description"
         content="Veja o que clientes dizem sobre os serviços de assistência técnica da webglossdev.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -29,9 +29,74 @@
             --faint: #475569;
             --font: 'Inter', system-ui, sans-serif;
             --mono: 'JetBrains Mono', monospace;
-            --radius: 14px;
-            --radius-sm: 8px;
+            --radius: 24px;
+            --radius-sm: 14px;
             --radius-pill: 9999px;
+
+            /* Liquid Glass Optics (/links — Figma Group 29 + expo-glass-effect) */
+            --figma-angular-stroke: conic-gradient(
+                from 90deg,
+                rgba(255, 255, 255, 0.26) 0deg,
+                rgba(255, 255, 255, 0.54) 43deg,
+                rgba(255, 255, 255, 0.04) 133deg,
+                rgba(255, 255, 255, 0.52) 223deg,
+                rgba(255, 255, 255, 0.04) 313deg,
+                rgba(255, 255, 255, 0.26) 360deg
+            );
+            --figma-angular-stroke-hover: conic-gradient(
+                from 90deg,
+                rgba(255, 255, 255, 0.40) 0deg,
+                rgba(255, 255, 255, 0.74) 43deg,
+                rgba(255, 255, 255, 0.08) 133deg,
+                rgba(255, 255, 255, 0.72) 223deg,
+                rgba(255, 255, 255, 0.08) 313deg,
+                rgba(255, 255, 255, 0.40) 360deg
+            );
+            --glass-light-surface: rgba(255, 255, 255, 0.08);
+            --glass-dark-pill: rgba(0, 0, 0, 0.28);
+            --glass-overlay-surface: rgba(16, 13, 28, 0.44);
+            --glass-hover-surface: rgba(255, 255, 255, 0.14);
+            --figma-glass-shadows:
+                -1.86px -1.73px 12px -8px rgba(0, 0, 0, 0.18),
+                -11.15px -10.39px 48px -12px rgba(0, 0, 0, 0.18),
+                inset 1.22px 1.13px 4.62px rgba(255, 255, 255, 0.16),
+                inset 2.15px 2px 9.24px rgba(255, 255, 255, 0.14);
+            --figma-box-shadows:
+                -2.18px -2.03px 14.05px -9.37px rgba(0, 0, 0, 0.20),
+                -13.05px -12.17px 56.2px -14.05px rgba(0, 0, 0, 0.22),
+                inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.18),
+                inset 2.51px 2.34px 10.82px rgba(255, 255, 255, 0.14);
+            --figma-hover-shadows:
+                0 10px 28px -6px rgba(0, 0, 0, 0.42),
+                inset 1.5px 1.5px 6px rgba(255, 255, 255, 0.28),
+                inset 2.5px 2.3px 12px rgba(255, 255, 255, 0.20);
+            --glass-blur-light: blur(10px) saturate(150%) brightness(1.07);
+            --glass-blur-dark: blur(9px) saturate(135%);
+            --glass-blur-elevated: blur(32px) saturate(165%) brightness(1.06);
+        }
+
+        :where(
+            .aero-nav,
+            .stat-chip,
+            .review-card,
+            .nav-link:hover,
+            .nav-link.active,
+            .dev-popup-glass
+        )::before {
+            content: '';
+            position: absolute;
+            inset: -0.6px;
+            border-radius: inherit;
+            padding: 1.3px;
+            background: var(--glass-rim-stroke, var(--figma-angular-stroke));
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            mix-blend-mode: plus-lighter;
+            pointer-events: none;
+            z-index: 3;
         }
 
         *,
@@ -72,18 +137,20 @@
 
         /* ─── Nav ────────────────────────────────── */
         .aero-nav {
-            width: 100%;
-            padding: 14px 32px;
-            background: var(--glass-bg-strong);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid var(--glass-border-top);
-            box-shadow: 0 1px 0 var(--glass-shine), 0 8px 32px rgba(0, 0, 0, 0.5);
+            width: min(820px, calc(100% - 24px));
+            margin-top: 14px;
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            background: var(--glass-overlay-surface);
+            backdrop-filter: var(--glass-blur-elevated);
+            -webkit-backdrop-filter: var(--glass-blur-elevated);
+            border: none;
+            box-shadow: var(--figma-box-shadows);
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
-            top: 0;
+            top: 14px;
             z-index: 200;
         }
 
@@ -110,25 +177,45 @@
         }
 
         .nav-link {
+            position: relative;
+            overflow: hidden;
             font-size: 12.5px;
             font-weight: 500;
             color: var(--muted);
             text-decoration: none;
             padding: 5px 12px;
             border-radius: var(--radius-pill);
-            border: 1px solid transparent;
-            transition: all 0.2s;
+            border: none;
+            transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
         }
 
         .nav-link:hover {
             color: var(--text);
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--glass-dark-pill);
+            box-shadow: var(--figma-glass-shadows);
         }
 
         .nav-link.active {
             color: var(--accent);
             background: var(--accent-dim);
-            border-color: rgba(56, 189, 248, 0.2);
+            --glass-rim-stroke: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(255, 255, 255, 0.2), rgba(56, 189, 248, 0.45));
+            box-shadow: var(--figma-glass-shadows);
+        }
+
+        .dev-popup-glass {
+            position: relative;
+            overflow: hidden;
+            background: var(--glass-overlay-surface);
+            backdrop-filter: var(--glass-blur-elevated);
+            -webkit-backdrop-filter: var(--glass-blur-elevated);
+            border: none;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--figma-box-shadows);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
         }
 
         /* ─── Hero ───────────────────────────────── */
@@ -210,25 +297,15 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-top);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             border-radius: var(--radius-sm);
             padding: 12px 18px;
             position: relative;
             overflow: hidden;
-        }
-
-        .stat-chip::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 40%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
-            pointer-events: none;
         }
 
         .stat-number {
@@ -259,35 +336,24 @@
         }
 
         .review-card {
-            background: var(--glass-bg);
-            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 40%, rgba(0, 0, 0, 0.12) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-top: 1px solid var(--glass-border-top);
+            background: var(--glass-light-surface);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            border: none;
+            box-shadow: var(--figma-box-shadows);
             border-radius: var(--radius);
             padding: 24px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease;
             animation: heroIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         .review-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
-        }
-
-        .review-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 40%;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
-            border-radius: var(--radius) var(--radius) 0 0;
-            pointer-events: none;
+            --glass-rim-stroke: var(--figma-angular-stroke-hover);
+            background: var(--glass-hover-surface);
+            box-shadow: var(--figma-hover-shadows);
         }
 
         .review-top {
@@ -440,7 +506,7 @@
     <!-- Navigation -->
     <nav class="aero-nav">
         <div class="nav-left">
-            <a href="index.html"><img src="/assets/logo.svg" alt="webglossdev"></a>
+            <a href="index.html"><img src="/assets/svg/logo.svg" alt="webglossdev"></a>
             <div class="nav-links">
                 <a href="index.html" class="nav-link">Diagnóstico</a>
                 <a href="avaliacoes.html" class="nav-link active">Avaliações</a>
@@ -565,15 +631,14 @@
 
     <!-- Development Popup -->
     <div id="dev-popup"
-        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">
-        <div style="background: #0f172a; border: 1px solid #38bdf8; border-radius: 16px; padding: 32px; max-width: 400px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.9); transform: translateY(20px); transition: transform 0.3s ease;"
-            id="dev-popup-content">
+        style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4, 2, 10, 0.62); z-index: 9999; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">
+        <div class="dev-popup-glass" id="dev-popup-content">
             <h2 style="color: #fff; margin-bottom: 16px; font-size: 1.5rem;">🚧 Em Desenvolvimento</h2>
             <p style="color: #94a3b8; line-height: 1.5; margin-bottom: 24px; font-size: 1rem;">Esta página ainda está em
                 construção e não está pronta para uso de clientes. Funções e conteúdos são apenas testes provisórios.
             </p>
             <button onclick="closeDevPopup()"
-                style="background: #38bdf8; color: #000; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: background 0.2s;">Entendi</button>
+                style="background: #f8fafc; color: #090d16; border: none; padding: 12px 26px; border-radius: 9999px; font-weight: 600; cursor: pointer; transition: transform 0.2s, opacity 0.2s;">Entendi</button>
         </div>
     </div>
     <script>

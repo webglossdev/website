@@ -2,22 +2,60 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manutenção</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Em Manutenção | Leonardo P. Soares</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
+
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body>
-    <div class="content-wrapper">
-        <header class="hero">
-            <h1 class="glossy-text" style="font-size: 3rem;">Manutenção</h1>
-            <p class="subtitle">Essa página está em manutenção ou ainda não está pronta, informações no projeto do site.</p>
-        </header>
-    </div>
+<body data-theme="chuunibyou" data-bg-key="landing">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-    <script defer src="layout.js"></script>
-    <script defer src="script.js"></script>
+  <main id="main-content" class="page-stage">
+    <section class="glass-sheet glass-sheet--hero" aria-labelledby="maintenance-title" style="max-width: 760px; margin-inline: auto; position: relative;">
+      <img src="/assets/svg/estrelas.svg" alt="" width="34" height="34" aria-hidden="true" decoding="async" style="position: absolute; top: 22px; right: 24px; pointer-events: none;" />
+
+      <h1 id="maintenance-title" class="glass-title" style="font-size: clamp(28px, 3.8vw, 42px); margin: 0 0 14px; padding-right: 42px;">Página em Manutenção</h1>
+      <p class="glass-copy">
+        Esta rota está na bancada agora mesmo — estou mexendo no código, ajustando o layout ou organizando o conteúdo com calma antes de publicar. Assim que tudo estiver alinhado por aqui, ela volta ao ar.
+      </p>
+
+      <ul class="spec-inline-list" style="margin-top: 20px;">
+        <li><span>Motivo</span><strong>Ajustes de layout, código ou conteúdo na bancada</strong></li>
+        <li><span>Progresso</span><strong>Acompanhe as atualizações em /projetos/</strong></li>
+        <li><span>Contato</span><strong>Dúvidas rápidas pelo WhatsApp ou Discord em /contato/</strong></li>
+      </ul>
+
+      <div class="home-hero-actions">
+        <a href="/" class="glass-pill glass-pill--accent">Voltar ao Início</a>
+        <a href="/projetos/" class="glass-pill">Ver Projetos</a>
+        <a href="/contato/" class="glass-pill">Ir para Contato</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
 </body>
 
 </html>

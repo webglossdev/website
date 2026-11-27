@@ -2,949 +2,160 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Pessoal | Leonardo P. Soares</title>
-    <meta name="description"
-        content="Blog pessoal do webglossdev — Relic records, anotações de engenharia e ideias inspiradas em Made in Abyss.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Pessoal · Camadas do Abismo | Leonardo P. Soares</title>
+  <meta name="description" content="Blog pessoal do @webglossdev — da 1ª Camada com notas rápidas e opiniões até tutoriais profundos de hardware e software." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
 
-    <!-- Script síncrono anti-FOUC (Prevenção de flash de tema) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light', 'light-theme');
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
         }
-    </script>
+      } catch (e) {}
+    })();
+  </script>
 
-    <!-- Fontes Google Otimizadas (display=swap, zero CLS) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body data-theme="abyss">
+<body data-theme="abyss" data-bg-key="blog">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-    <!-- Altímetro Lateral HUD (Desktop >= 769px) -->
-    <aside class="depth-gauge" id="depth-gauge" aria-label="Indicador de Profundidade do Abismo">
-        <div class="gauge-origin" id="gauge-origin">Orth</div>
-        <div class="gauge-track" id="gauge-track">
-            <div class="gauge-marker" id="gauge-marker"></div>
+  <!-- Altímetro Fino Lateral (Made in Abyss: 0m -> 20.000m) -->
+  <aside class="abyss-altimeter" id="depth-gauge" aria-label="Altímetro de profundidade do blog">
+    <div class="abyss-altimeter__readout glass-pill">
+      <span class="abyss-altimeter__meters" id="abyss-meters">0m</span>
+      <span class="abyss-altimeter__whistle" id="abyss-whistle">Apito Vermelho · 1ª Camada</span>
+    </div>
+    <div class="abyss-altimeter__tube glass-pill">
+      <div class="abyss-altimeter__rail" id="gauge-track">
+        <span class="abyss-altimeter__needle" id="gauge-marker"></span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="page-stage">
+    <header id="blog-hero" class="glass-sheet room-hero abyss-cartography-hero">
+      <div class="theme-ornament abyss-compass-crest" aria-hidden="true">
+        <span class="abyss-compass-ring"></span>
+        <span class="abyss-compass-star"></span>
+      </div>
+      <h1 class="glass-title">Blog Pessoal do @webglossdev</h1>
+      <p class="glass-copy" style="max-width: 66ch;">
+        Organizado pelas camadas do Abismo: a <strong>1ª Camada (Superfície)</strong> guarda notas rápidas, pensamentos do dia e opiniões pessoais;
+        quanto mais fundo você desce, mais técnicos ou arriscados ficam os experimentos — direto de arquivos Markdown em <code>/posts/</code>.
+      </p>
+    </header>
+
+    <!-- Controles de Busca e Filtro -->
+    <section id="blog-controls" class="glass-sheet glass-sheet--compact" aria-label="Filtrar postagens" style="margin-bottom: 24px;">
+      <div class="blog-controls-grid">
+        <div class="blog-search-box">
+          <label for="search-input" class="sr-only">Buscar artigos</label>
+          <input type="search" id="search-input" class="glass-input" placeholder="Buscar título, tag ou palavra…" autocomplete="off" />
+          <button type="button" id="search-clear" class="glass-pill blog-search-clear" aria-label="Limpar busca">
+            <svg class="ui-icon" aria-hidden="true"><use href="#ui-close"></use></svg>
+          </button>
         </div>
-        <div class="gauge-readout" id="gauge-readout">0m</div>
-        <div class="gauge-layer-badge" id="gauge-layer-badge">Orth // 0m</div>
-    </aside>
 
-    <!-- Altímetro Mobile Flutuante (Diretriz 2: Seguro sob o header, z-index 40) -->
-    <div class="mobile-depth-pill" id="mobile-depth-pill" aria-live="polite">
-        <span class="pill-dot"></span>
-        <span class="pill-depth" id="mobile-depth-readout">0m</span>
-        <span class="pill-layer" id="mobile-layer-readout">Orth</span>
-    </div>
-
-    <div class="content-wrapper">
-        <!-- Hero Section -->
-        <header class="hero glass-panel" id="blog-hero">
-            <h1>Blog Pessoal</h1>
-            <p class="subtitle">Um abismo de notas técnicas, explorações de hardware e ideias em constante descida. <svg class="anime-icon" style="color: var(--accent-amber);" aria-hidden="true"><use href="#icon-white-whistle"></use></svg>
-            </p>
-        </header>
-
-        <!-- Controles de Busca e Filtros -->
-        <section class="blog-controls" id="blog-controls" aria-label="Controles de busca e filtragem">
-            <div class="search-glass-wrapper">
-                <span class="search-glass-icon" aria-hidden="true"><svg class="anime-icon" style="color: var(--accent-amber);"><use href="#icon-white-whistle"></use></svg></span>
-                <input type="text" id="search-input" class="search-glass-input"
-                    placeholder="Pesquisar publicações por título, assunto, tag..." autocomplete="off"
-                    aria-label="Pesquisar publicações">
-                <button type="button" id="search-clear" class="search-glass-clear" title="Limpar busca"
-                    aria-label="Limpar pesquisa">✕</button>
-            </div>
-
-            <div class="filter-glass-row">
-                <select id="filter-layer" class="filter-glass-select" aria-label="Filtrar por camada">
-                    <option value="all">Todas as Camadas</option>
-                    <option value="1">1ª Camada (Borda)</option>
-                    <option value="2">2ª Camada (Floresta)</option>
-                    <option value="3">3ª Camada (Falha)</option>
-                    <option value="4">4ª Camada (Taças)</option>
-                    <option value="5">5ª Camada (Mar)</option>
-                    <option value="6">6ª Camada (Capital)</option>
-                    <option value="7">7ª Camada (Anel Final)</option>
-                </select>
-
-                <select id="filter-date" class="filter-glass-select" aria-label="Filtrar por data">
-                    <option value="all">Todas as datas</option>
-                </select>
-
-                <select id="filter-tag" class="filter-glass-select" aria-label="Filtrar por tag">
-                    <option value="all">Todas as tags</option>
-                </select>
-
-                <select id="sort-by" class="filter-glass-select" aria-label="Ordenar publicações">
-                    <option value="date-desc">Data: Mais recentes</option>
-                    <option value="date-asc">Data: Mais antigos</option>
-                    <option value="layer-asc">Camada: Mais rasa (1ª→7ª)</option>
-                    <option value="layer-desc">Camada: Mais profunda (7ª→1ª)</option>
-                    <option value="title-asc">Título: A → Z</option>
-                    <option value="title-desc">Título: Z → A</option>
-                </select>
-            </div>
-        </section>
-
-        <!-- Lista de Relic Cards -->
-        <section class="posts-section" id="posts-section">
-            <div class="posts-grid" id="posts-container"></div>
-
-            <div id="loading-state"
-                style="text-align: center; padding: 48px 0; color: var(--text-muted); font-family: var(--font-mono); font-size: 13px;">
-                <p>Sondando as profundezas do Abismo...</p>
-            </div>
-
-            <div id="empty-state" class="glass-card"
-                style="display: none; text-align: center; padding: 48px 24px; max-width: 580px; margin: 0 auto;">
-                <div style="margin-bottom: 16px;"><svg class="anime-icon" style="width: 44px; height: 44px; color: var(--accent-amber);" aria-hidden="true"><use href="#icon-white-whistle"></use></svg></div>
-                <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 8px;">Nenhum registro
-                    recuperado</h3>
-                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 20px;">Nenhum artefato
-                    corresponde aos filtros atuais. Tente redefinir a busca.</p>
-                <button type="button" id="btn-reset-filters" class="btn-secondary">Limpar Filtros</button>
-            </div>
-        </section>
-
-        <!-- Post Viewer (Artigo Individual) -->
-        <section class="post-viewer-container" id="post-viewer" style="display: none;">
-            <button type="button" class="viewer-back-btn" id="viewer-back">← Voltar às Relíquias</button>
-            <article class="glass-card viewer-content">
-                <div class="relic-badge-row">
-                    <span class="relic-grade" id="viewer-grade"><svg class="anime-icon" style="width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px;" aria-hidden="true"><use href="#icon-white-whistle"></use></svg>Camada 1</span>
-                    <span class="relic-depth-coord" id="viewer-depth">0m</span>
-                </div>
-                <h1 id="viewer-title"
-                    style="font-family: var(--font-display); font-size: 2.1rem; line-height: 1.25; margin-bottom: 12px; color: var(--text-primary);">
-                </h1>
-                <div id="viewer-meta"
-                    style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 24px;">
-                </div>
-                <div class="viewer-body" id="viewer-body"></div>
-                <div class="viewer-footer-actions" style="margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--liquid-border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                    <button type="button" class="viewer-back-btn" id="viewer-back-bottom" style="margin: 0;">← Voltar às Relíquias</button>
-                    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);">Fim do Registro • Profundidade Máxima Alcançada</span>
-                </div>
-            </article>
-        </section>
-    </div>
-
-    <script defer src="/layout.js"></script>
-    <script defer src="/script.js"></script>
-
-    <!-- Lógica Exclusiva do Blog: Telemetria, Markdown e Relic Cards -->
-    <script>
-        (() => {
-            const MAX_DEPTH = 20000;
-            const MONTH_NAMES = [
-                'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
-            ];
-
-            let allPosts = [];
-            let currentFilteredPosts = [];
-            let depthObserver = null;
-            let currentDepthIndex = 0;
-            let currentViewingPost = null;
-
-            const filterState = {
-                search: '',
-                layer: 'all',
-                date: 'all',
-                tag: 'all',
-                sortBy: 'date-desc'
-            };
-
-            // Guia Canônico de Profundidade e Apitos (Made in Abyss)
-            const LAYER_GUIDE = {
-                1: {
-                    layerNum: 1,
-                    name: '1ª Camada',
-                    title: 'Borda do Abismo',
-                    min: 0,
-                    max: 1350,
-                    whistleColor: '#ef4444', // Apito Vermelho
-                    whistleBg: 'rgba(239, 68, 68, 0.14)',
-                    whistleBorder: 'rgba(239, 68, 68, 0.4)',
-                    whistleGlow: 'rgba(239, 68, 68, 0.35)'
-                },
-                2: {
-                    layerNum: 2,
-                    name: '2ª Camada',
-                    title: 'Floresta dos Tentáculos',
-                    min: 1350,
-                    max: 2600,
-                    whistleColor: '#38bdf8', // Apito Azul
-                    whistleBg: 'rgba(56, 189, 248, 0.14)',
-                    whistleBorder: 'rgba(56, 189, 248, 0.4)',
-                    whistleGlow: 'rgba(56, 189, 248, 0.35)'
-                },
-                3: {
-                    layerNum: 3,
-                    name: '3ª Camada',
-                    title: 'Grande Falha',
-                    min: 2600,
-                    max: 7000,
-                    whistleColor: '#c084fc', // Apito da Lua (Roxo / Ametista)
-                    whistleBg: 'rgba(192, 132, 252, 0.14)',
-                    whistleBorder: 'rgba(192, 132, 252, 0.4)',
-                    whistleGlow: 'rgba(192, 132, 252, 0.35)'
-                },
-                4: {
-                    layerNum: 4,
-                    name: '4ª Camada',
-                    title: 'Taças Gigantes',
-                    min: 7000,
-                    max: 12000,
-                    whistleColor: '#cbd5e1', // Apito Preto (Grafite / Slate)
-                    whistleBg: 'rgba(30, 41, 59, 0.85)',
-                    whistleBorder: 'rgba(148, 163, 184, 0.55)',
-                    whistleGlow: 'rgba(148, 163, 184, 0.3)'
-                },
-                5: {
-                    layerNum: 5,
-                    name: '5ª Camada',
-                    title: 'Mar de Cadáveres',
-                    min: 12000,
-                    max: 13000,
-                    whistleColor: '#ffffff', // Apito Branco (Perolado)
-                    whistleBg: 'rgba(255, 255, 255, 0.16)',
-                    whistleBorder: 'rgba(255, 255, 255, 0.55)',
-                    whistleGlow: 'rgba(255, 255, 255, 0.45)'
-                },
-                6: {
-                    layerNum: 6,
-                    name: '6ª Camada',
-                    title: 'Capital dos Não-Retornáveis',
-                    min: 13000,
-                    max: 15500,
-                    whistleColor: '#fef08a', // Apito Branco Dourado / Iridescente
-                    whistleBg: 'rgba(254, 240, 138, 0.14)',
-                    whistleBorder: 'rgba(254, 240, 138, 0.5)',
-                    whistleGlow: 'rgba(254, 240, 138, 0.4)'
-                },
-                7: {
-                    layerNum: 7,
-                    name: '7ª Camada',
-                    title: 'O Vórtice Final',
-                    min: 15500,
-                    max: 20000,
-                    whistleColor: '#fb7185', // Apito Branco Carmesim Final
-                    whistleBg: 'rgba(251, 113, 133, 0.14)',
-                    whistleBorder: 'rgba(251, 113, 133, 0.5)',
-                    whistleGlow: 'rgba(251, 113, 133, 0.4)'
-                }
-            };
-
-            function getLayerData(layerNum) {
-                const l = parseInt(layerNum, 10) || 1;
-                return LAYER_GUIDE[l] || LAYER_GUIDE[1];
-            }
-
-            function getOriginLabel(layerNum) {
-                const l = parseInt(layerNum, 10) || 1;
-                if (l <= 1) return 'Orth';
-                return `${l - 1}ª Camada`;
-            }
-
-            function formatDepthRange(layerNum) {
-                const d = getLayerData(layerNum);
-                if (d.layerNum === 7) return '15.500m+';
-                return `${d.min.toLocaleString('pt-BR')}m – ${d.max.toLocaleString('pt-BR')}m`;
-            }
-
-            function getLayerFromDepth(depth) {
-                if (depth < 50) return { name: 'Orth (Superfície)', layerNum: 0, title: 'Superfície', whistleColor: '#f8fafc' };
-                if (depth <= 1350) return LAYER_GUIDE[1];
-                if (depth <= 2600) return LAYER_GUIDE[2];
-                if (depth <= 7000) return LAYER_GUIDE[3];
-                if (depth <= 12000) return LAYER_GUIDE[4];
-                if (depth <= 13000) return LAYER_GUIDE[5];
-                if (depth <= 15500) return LAYER_GUIDE[6];
-                return LAYER_GUIDE[7];
-            }
-
-            function escapeHtml(str) {
-                return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            }
-
-            function parseFrontmatter(content) {
-                const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-                if (!match) return { meta: {}, body: content };
-
-                const meta = {};
-                const lines = match[1].split(/\r?\n/);
-                for (const line of lines) {
-                    const colonIdx = line.indexOf(':');
-                    if (colonIdx === -1) continue;
-                    const key = line.slice(0, colonIdx).trim();
-                    let value = line.slice(colonIdx + 1).trim();
-
-                    if (value.startsWith('[') && value.endsWith(']')) {
-                        value = value.slice(1, -1).split(',').map(s => s.trim().replace(/^["']|["']$/g, ''));
-                    }
-                    meta[key] = value;
-                }
-                return { meta, body: match[2] };
-            }
-
-            function parseMarkdown(md) {
-                const codeBlocks = [];
-                md = md.replace(/```(\w*)\r?\n([\s\S]*?)```/g, (_, lang, code) => {
-                    codeBlocks.push({ lang, code: escapeHtml(code.replace(/\n$/, '')) });
-                    return `\n\n%%CB${codeBlocks.length - 1}%%\n\n`;
-                });
-
-                const inlineCodes = [];
-                md = md.replace(/`([^`\n]+)`/g, (_, code) => {
-                    inlineCodes.push(escapeHtml(code));
-                    return `%%IC${inlineCodes.length - 1}%%`;
-                });
-
-                // Cabeçalhos proporcionais em escala harmônica
-                md = md.replace(/^###\s+(.*)/gm, '<h4 class="post-h4">$1</h4>');
-                md = md.replace(/^##\s+(.*)/gm, '<h3 class="post-h3">$1</h3>');
-                md = md.replace(/^#\s+(.*)/gm, '<h2 class="post-h2">$1</h2>');
-                md = md.replace(/^(?:---|\*\*\*|___)\s*$/gm, '<hr class="post-divider">');
-                md = md.replace(/^>\s+(.*)/gm, '<blockquote class="post-quote"><p>$1</p></blockquote>');
-                md = md.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-                md = md.replace(/\*(.*?)\*/g, '<em>$1</em>');
-                md = md.replace(/!\[(.*?)\]\((.*?)\)/g, '<img alt="$1" src="$2" loading="lazy" class="post-image">');
-                md = md.replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener" class="post-link">$1</a>');
-
-                md = md.replace(/((?:^[\-\*]\s+.*\n?)+)/gm, (block) => {
-                    const items = block.trim().split(/\n/).map(line =>
-                        '<li>' + line.replace(/^[\-\*]\s+/, '') + '</li>'
-                    ).join('\n');
-                    return '\n<ul class="post-list">' + items + '</ul>\n';
-                });
-
-                const blocks = md.split(/\n{2,}/);
-                md = blocks.map(block => {
-                    block = block.trim();
-                    if (!block) return '';
-                    if (/^<(h[1-6]|ul|ol|blockquote|pre|hr|div|table|img|%%CB)/.test(block)) return block;
-                    return '<p class="post-p">' + block.replace(/\n/g, ' ') + '</p>';
-                }).join('\n');
-
-                md = md.replace(/<p class="post-p">%%CB(\d+)%%<\/p>|%%CB(\d+)%%/g, (_, i1, i2) => {
-                    const idx = parseInt(i1 ?? i2, 10);
-                    const { lang, code } = codeBlocks[idx];
-                    const displayLang = (lang || 'TEXT').toUpperCase();
-                    return `
-                        <div class="code-terminal">
-                            <div class="terminal-bar">
-                                <span class="terminal-dots"><i></i><i></i><i></i></span>
-                                <span class="terminal-lang">${displayLang}</span>
-                            </div>
-                            <pre><code class="lang-${lang || 'text'}">${code}</code></pre>
-                        </div>
-                    `;
-                });
-
-                md = md.replace(/%%IC(\d+)%%/g, (_, i) => `<code class="post-inline-code">${inlineCodes[parseInt(i, 10)]}</code>`);
-                return md;
-            }
-
-            function formatDate(dateStr) {
-                if (!dateStr) return '';
-                const parts = dateStr.split('-');
-                if (parts.length < 3) return dateStr;
-                const day = parseInt(parts[2], 10);
-                const month = MONTH_NAMES[parseInt(parts[1], 10) - 1] || '';
-                const year = parts[0];
-                return `${day} de ${month} de ${year}`;
-            }
-
-            function normalizeText(str) {
-                return (str || '')
-                    .normalize('NFD')
-                    .replace(/[\u0300-\u036f]/g, '')
-                    .toLowerCase();
-            }
-
-            function applyDepthTelemetry(depth, progressPct, layerData) {
-                const marker = document.getElementById('gauge-marker');
-                const track = document.getElementById('gauge-track');
-                const readout = document.getElementById('gauge-readout');
-                const layerBadge = document.getElementById('gauge-layer-badge');
-
-                const mobileReadout = document.getElementById('mobile-depth-readout');
-                const mobileLayer = document.getElementById('mobile-layer-readout');
-                const mobilePill = document.getElementById('mobile-depth-pill');
-                const mobileDot = mobilePill ? mobilePill.querySelector('.pill-dot') : null;
-
-                const layer = layerData || getLayerFromDepth(depth);
-                const formattedMeters = depth.toLocaleString('pt-BR') + 'm';
-
-                // Desktop HUD
-                if (track && marker) {
-                    const trackHeight = track.clientHeight || 180;
-                    const translateY = Math.round(progressPct * trackHeight);
-                    marker.style.transform = `translateY(${translateY}px)`;
-                    marker.style.backgroundColor = layer.whistleColor;
-                    marker.style.boxShadow = `0 0 10px ${layer.whistleGlow || layer.whistleColor}`;
-                }
-
-                if (readout) {
-                    readout.textContent = formattedMeters;
-                    readout.style.color = layer.whistleColor;
-                    readout.style.textShadow = `0 0 8px ${layer.whistleGlow || layer.whistleColor}`;
-                }
-
-                if (layerBadge) {
-                    layerBadge.textContent = `${layer.name || 'Camada ' + layer.layerNum} // ${formattedMeters}`;
-                    layerBadge.style.color = layer.whistleColor;
-                    layerBadge.style.borderColor = layer.whistleBorder || 'rgba(255,255,255,0.2)';
-                }
-
-                // Mobile Pill
-                if (mobileReadout) {
-                    mobileReadout.textContent = formattedMeters;
-                    mobileReadout.style.color = layer.whistleColor;
-                }
-                if (mobileLayer) {
-                    mobileLayer.textContent = layer.name || 'Camada ' + layer.layerNum;
-                    mobileLayer.style.color = layer.whistleColor;
-                }
-                if (mobileDot) {
-                    mobileDot.style.backgroundColor = layer.whistleColor;
-                    mobileDot.style.boxShadow = `0 0 8px ${layer.whistleColor}`;
-                }
-
-                // Atualiza o contador de profundidade do post viewer caso esteja aberto
-                const viewerDepth = document.getElementById('viewer-depth');
-                if (viewerDepth && currentViewingPost) {
-                    viewerDepth.textContent = formattedMeters;
-                }
-            }
-
-            function setupDepthObserver(postsCount) {
-                if (depthObserver) {
-                    depthObserver.disconnect();
-                }
-
-                depthObserver = new IntersectionObserver((entries) => {
-                    if (currentViewingPost) return;
-
-                    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-                    if (scrollY < 120) {
-                        applyDepthTelemetry(0, 0);
-                        return;
-                    }
-
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            const depthIndex = Number(entry.target.dataset.depthIndex || 0);
-                            currentDepthIndex = depthIndex;
-
-                            const denominator = Math.max(postsCount - 1, 1);
-                            const progressPct = Math.min(1, Math.max(0, depthIndex / denominator));
-                            const depth = Math.round(progressPct * MAX_DEPTH);
-
-                            applyDepthTelemetry(depth, progressPct);
-                        }
-                    });
-                }, { rootMargin: '-30% 0px -30% 0px' });
-
-                document.querySelectorAll('.relic-card').forEach(card => {
-                    depthObserver.observe(card);
-                });
-
-                // Inicia rigorosamente em 0m se estiver no topo
-                const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-                if (scrollY < 120) {
-                    applyDepthTelemetry(0, 0);
-                }
-            }
-
-            function handleScroll() {
-                const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-                const mobilePill = document.getElementById('mobile-depth-pill');
-
-                // Se estiver dentro de um post aberto
-                if (currentViewingPost) {
-                    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-                    const currentProgress = Math.min(1, Math.max(0, scrollY / maxScroll));
-
-                    const layerData = getLayerData(currentViewingPost.meta.layer);
-                    const depth = Math.round(layerData.min + currentProgress * (layerData.max - layerData.min));
-
-                    applyDepthTelemetry(depth, currentProgress, layerData);
-
-                    if (mobilePill) {
-                        if (scrollY > 60) mobilePill.classList.add('visible');
-                        else mobilePill.classList.remove('visible');
-                    }
-                    return;
-                }
-
-                // Modo feed
-                if (scrollY < 120) {
-                    applyDepthTelemetry(0, 0);
-                    if (mobilePill) mobilePill.classList.remove('visible');
-                } else {
-                    if (mobilePill) mobilePill.classList.add('visible');
-                }
-            }
-
-            function renderFilteredResults(posts) {
-                const container = document.getElementById('posts-container');
-                const empty = document.getElementById('empty-state');
-                if (!container || !empty) return;
-
-                currentFilteredPosts = posts;
-
-                if (posts.length === 0) {
-                    container.innerHTML = '';
-                    empty.style.display = 'block';
-                    applyDepthTelemetry(0, 0);
-                    return;
-                }
-
-                empty.style.display = 'none';
-
-                container.innerHTML = posts.map((post, index) => {
-                    const layerData = getLayerData(post.meta.layer);
-                    const depthCoordStr = formatDepthRange(layerData.layerNum);
-                    const tags = Array.isArray(post.meta.tags) ? post.meta.tags : [];
-                    const tagsHtml = tags.map(t => {
-                        const lower = (t || '').toLowerCase();
-                        let charClass = '';
-                        if (lower.includes('riko')) charClass = 'tag-riko';
-                        else if (lower.includes('reg')) charClass = 'tag-reg';
-                        else if (lower.includes('nanachi')) charClass = 'tag-nanachi';
-                        else if (lower.includes('prushka')) charClass = 'tag-prushka';
-                        else if (lower.includes('faputa')) charClass = 'tag-faputa';
-                        return `<span class="relic-tag ${charClass}">${escapeHtml(t)}</span>`;
-                    }).join('');
-                    const excerpt = post.body.replace(/^#+.*$/gm, '').replace(/\[\[.*?\]\]/g, '').trim().slice(0, 160) + '...';
-
-                    return `
-                        <article class="relic-card glass-card" data-depth-index="${index}" data-slug="${encodeURIComponent(post.filename)}">
-                            <div>
-                                <div class="relic-badge-row">
-                                    <span class="relic-grade" style="color: ${layerData.whistleColor}; background: ${layerData.whistleBg}; border-color: ${layerData.whistleBorder}; box-shadow: 0 0 10px ${layerData.whistleGlow};">
-                                        <svg class="anime-icon" style="width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; color: ${layerData.whistleColor};" aria-hidden="true"><use href="#icon-white-whistle"></use></svg>
-                                        Camada ${layerData.layerNum}
-                                    </span>
-                                    <span class="relic-depth-coord" style="color: ${layerData.whistleColor}; background: ${layerData.whistleBg}; border: 1px solid ${layerData.whistleBorder}; padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 600; box-shadow: 0 0 8px ${layerData.whistleGlow};">
-                                        ${depthCoordStr}
-                                    </span>
-                                </div>
-                                <h3>${post.meta.icon ? `<span class="post-card-icon" style="margin-right: 6px;">${escapeHtml(post.meta.icon)}</span>` : ''}${escapeHtml(post.meta.title || post.filename.replace('.md', ''))}</h3>
-                                <p>${escapeHtml(excerpt)}</p>
-                            </div>
-                            <div class="relic-footer">
-                                <span class="relic-date">${formatDate(post.meta.date)}</span>
-                                <div class="relic-tags">${tagsHtml}</div>
-                            </div>
-                        </article>
-                    `;
-                }).join('');
-
-                // Adiciona cliques para abrir o viewer
-                container.querySelectorAll('.relic-card').forEach(card => {
-                    card.addEventListener('click', () => {
-                        const slug = decodeURIComponent(card.dataset.slug);
-                        showPost(slug);
-                    });
-                });
-
-                // Ativa o observer de profundidade
-                setupDepthObserver(posts.length);
-            }
-
-            function applyFiltersAndSort() {
-                let filtered = allPosts.slice();
-
-                const searchNorm = normalizeText(filterState.search);
-                if (searchNorm) {
-                    filtered = filtered.filter(post => {
-                        const title = normalizeText(post.meta.title || '');
-                        const body = normalizeText(post.body || '');
-                        const tags = Array.isArray(post.meta.tags) ? post.meta.tags.map(normalizeText).join(' ') : '';
-                        return title.includes(searchNorm) || tags.includes(searchNorm) || body.includes(searchNorm);
-                    });
-                }
-
-                if (filterState.layer !== 'all') {
-                    filtered = filtered.filter(post => String(post.meta.layer || 1) === String(filterState.layer));
-                }
-
-                if (filterState.date !== 'all') {
-                    filtered = filtered.filter(post => post.meta.date && post.meta.date.startsWith(filterState.date));
-                }
-
-                if (filterState.tag !== 'all') {
-                    const targetTag = normalizeText(filterState.tag);
-                    filtered = filtered.filter(post => {
-                        const tags = Array.isArray(post.meta.tags) ? post.meta.tags : [];
-                        return tags.some(t => normalizeText(t) === targetTag);
-                    });
-                }
-
-                filtered.sort((a, b) => {
-                    const dateA = a.meta.date || '0000-00-00';
-                    const dateB = b.meta.date || '0000-00-00';
-                    const layerA = parseInt(a.meta.layer, 10) || 1;
-                    const layerB = parseInt(b.meta.layer, 10) || 1;
-                    const titleA = a.meta.title || a.filename;
-                    const titleB = b.meta.title || b.filename;
-
-                    switch (filterState.sortBy) {
-                        case 'date-asc': return dateA.localeCompare(dateB);
-                        case 'date-desc': return dateB.localeCompare(dateA);
-                        case 'layer-asc': return layerA - layerB;
-                        case 'layer-desc': return layerB - layerA;
-                        case 'title-asc': return titleA.localeCompare(titleB, 'pt-BR', { sensitivity: 'base' });
-                        case 'title-desc': return titleB.localeCompare(titleA, 'pt-BR', { sensitivity: 'base' });
-                        default: return dateB.localeCompare(dateA);
-                    }
-                });
-
-                renderFilteredResults(filtered);
-            }
-
-            function populateFilterDropdowns() {
-                const dateSelect = document.getElementById('filter-date');
-                if (dateSelect) {
-                    const yearMonths = new Map();
-                    allPosts.forEach(post => {
-                        if (post.meta.date && typeof post.meta.date === 'string') {
-                            const parts = post.meta.date.split('-');
-                            if (parts.length >= 2) {
-                                const key = `${parts[0]}-${parts[1]}`;
-                                const monthIdx = parseInt(parts[1], 10) - 1;
-                                const monthName = MONTH_NAMES[monthIdx] || parts[1];
-                                yearMonths.set(key, `${monthName} de ${parts[0]}`);
-                            }
-                        }
-                    });
-
-                    const sortedDates = Array.from(yearMonths.entries()).sort((a, b) => b[0].localeCompare(a[0]));
-                    dateSelect.innerHTML = '<option value="all">Todas as datas</option>';
-                    sortedDates.forEach(([key, label]) => {
-                        const opt = document.createElement('option');
-                        opt.value = key;
-                        opt.textContent = label;
-                        dateSelect.appendChild(opt);
-                    });
-                }
-
-                const tagSelect = document.getElementById('filter-tag');
-                if (tagSelect) {
-                    const tagCounts = new Map();
-                    allPosts.forEach(post => {
-                        const tags = Array.isArray(post.meta.tags) ? post.meta.tags : [];
-                        tags.forEach(tag => {
-                            const trimmed = tag.trim();
-                            if (trimmed) {
-                                tagCounts.set(trimmed, (tagCounts.get(trimmed) || 0) + 1);
-                            }
-                        });
-                    });
-
-                    const sortedTags = Array.from(tagCounts.entries()).sort((a, b) => a[0].localeCompare(b[0]));
-                    tagSelect.innerHTML = '<option value="all">Todas as tags</option>';
-                    sortedTags.forEach(([tag, count]) => {
-                        const opt = document.createElement('option');
-                        opt.value = tag;
-                        opt.textContent = `${tag} (${count})`;
-                        tagSelect.appendChild(opt);
-                    });
-                }
-            }
-
-            function initControls() {
-                const searchInput = document.getElementById('search-input');
-                const searchClear = document.getElementById('search-clear');
-                const filterLayer = document.getElementById('filter-layer');
-                const filterDate = document.getElementById('filter-date');
-                const filterTag = document.getElementById('filter-tag');
-                const sortBy = document.getElementById('sort-by');
-                const resetBtn = document.getElementById('btn-reset-filters');
-
-                if (searchInput) {
-                    searchInput.addEventListener('input', (e) => {
-                        filterState.search = e.target.value;
-                        if (searchClear) searchClear.style.display = filterState.search ? 'block' : 'none';
-                        applyFiltersAndSort();
-                    });
-                }
-
-                if (searchClear) {
-                    searchClear.addEventListener('click', () => {
-                        if (searchInput) searchInput.value = '';
-                        filterState.search = '';
-                        searchClear.style.display = 'none';
-                        applyFiltersAndSort();
-                    });
-                }
-
-                if (filterLayer) {
-                    filterLayer.addEventListener('change', (e) => {
-                        filterState.layer = e.target.value;
-                        applyFiltersAndSort();
-                    });
-                }
-
-                if (filterDate) {
-                    filterDate.addEventListener('change', (e) => {
-                        filterState.date = e.target.value;
-                        applyFiltersAndSort();
-                    });
-                }
-
-                if (filterTag) {
-                    filterTag.addEventListener('change', (e) => {
-                        filterState.tag = e.target.value;
-                        applyFiltersAndSort();
-                    });
-                }
-
-                if (sortBy) {
-                    sortBy.addEventListener('change', (e) => {
-                        filterState.sortBy = e.target.value;
-                        applyFiltersAndSort();
-                    });
-                }
-
-                if (resetBtn) {
-                    resetBtn.addEventListener('click', () => {
-                        filterState.search = '';
-                        filterState.layer = 'all';
-                        filterState.date = 'all';
-                        filterState.tag = 'all';
-                        filterState.sortBy = 'date-desc';
-
-                        if (searchInput) searchInput.value = '';
-                        if (searchClear) searchClear.style.display = 'none';
-                        if (filterLayer) filterLayer.value = 'all';
-                        if (filterDate) filterDate.value = 'all';
-                        if (filterTag) filterTag.value = 'all';
-                        if (sortBy) sortBy.value = 'date-desc';
-
-                        applyFiltersAndSort();
-                    });
-                }
-            }
-
-            function showPost(filename) {
-                const cleanTarget = (filename || '').replace(/\.md$/, '');
-                const post = allPosts.find(p => p.filename.replace(/\.md$/, '') === cleanTarget);
-                if (!post) return;
-
-                currentViewingPost = post;
-
-                const hero = document.getElementById('blog-hero');
-                const controls = document.getElementById('blog-controls');
-                const postsSection = document.getElementById('posts-section');
-                const viewer = document.getElementById('post-viewer');
-
-                if (hero) hero.style.display = 'none';
-                if (controls) controls.style.display = 'none';
-                if (postsSection) postsSection.style.display = 'none';
-                if (viewer) {
-                    viewer.style.display = 'block';
-                    if (post.meta.accent) {
-                        viewer.style.setProperty('--accent', post.meta.accent);
-                        viewer.style.setProperty('--accent-glow', `${post.meta.accent}66`);
-                    } else {
-                        viewer.style.removeProperty('--accent');
-                        viewer.style.removeProperty('--accent-glow');
-                    }
-                    if (post.meta.bg) {
-                        viewer.style.background = `radial-gradient(ellipse at top, ${post.meta.bg} 0%, rgba(10, 15, 30, 0.95) 100%)`;
-                    } else {
-                        viewer.style.background = '';
-                    }
-                }
-
-                const titleEl = document.getElementById('viewer-title');
-                const metaEl = document.getElementById('viewer-meta');
-                const bodyEl = document.getElementById('viewer-body');
-                const gradeEl = document.getElementById('viewer-grade');
-                const depthEl = document.getElementById('viewer-depth');
-
-                const layerData = getLayerData(post.meta.layer);
-
-                if (titleEl) {
-                    const iconHtml = post.meta.icon ? `<span class="viewer-post-icon" style="margin-right: 8px;">${escapeHtml(post.meta.icon)}</span>` : '';
-                    titleEl.innerHTML = `${iconHtml}${escapeHtml(post.meta.title || post.filename.replace('.md', ''))}`;
-                }
-
-                // Tag indicando a Camada com a cor do apito correspondente (sem citar nome do apito no texto)
-                if (gradeEl) {
-                    gradeEl.innerHTML = `<svg class="anime-icon" style="width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; color: ${layerData.whistleColor};" aria-hidden="true"><use href="#icon-white-whistle"></use></svg>Camada ${layerData.layerNum}`;
-                    gradeEl.style.color = layerData.whistleColor;
-                    gradeEl.style.background = layerData.whistleBg;
-                    gradeEl.style.borderColor = layerData.whistleBorder;
-                    gradeEl.style.boxShadow = `0 0 12px ${layerData.whistleGlow}`;
-                }
-
-                // Indicador de profundidade com a cor do apito
-                if (depthEl) {
-                    depthEl.textContent = `${layerData.min.toLocaleString('pt-BR')}m`;
-                    depthEl.style.color = layerData.whistleColor;
-                    depthEl.style.borderColor = layerData.whistleBorder;
-                    depthEl.style.background = layerData.whistleBg;
-                    depthEl.style.boxShadow = `0 0 10px ${layerData.whistleGlow}`;
-                    depthEl.style.padding = '3px 10px';
-                    depthEl.style.borderRadius = 'var(--radius-pill)';
-                    depthEl.style.border = `1px solid ${layerData.whistleBorder}`;
-                }
-
-                const tagsHtml = (post.meta.tags || []).map(t => `<span class="relic-tag tag-post">${escapeHtml(t)}</span>`).join('');
-                const dateFormatted = formatDate(post.meta.date);
-                const wordCount = post.body.trim().split(/\s+/).length;
-                const readTime = Math.max(1, Math.ceil(wordCount / 180));
-
-                if (metaEl) {
-                    metaEl.innerHTML = `
-                        <div class="post-meta-bar">
-                            <span class="meta-item"><svg class="anime-icon"><use href="#icon-star-badge"></use></svg> ${dateFormatted}</span>
-                            <span class="meta-item-separator">&bull;</span>
-                            <span class="meta-item"><svg class="anime-icon" style="color: ${layerData.whistleColor};"><use href="#icon-white-whistle"></use></svg> ${readTime} min de leitura</span>
-                            <span class="meta-item-separator">&bull;</span>
-                            <span class="meta-item" style="color: ${layerData.whistleColor}; font-weight: 600;">Camada ${layerData.layerNum} (${layerData.title})</span>
-                        </div>
-                        ${tagsHtml ? `<div class="post-meta-tags-row">${tagsHtml}</div>` : ''}
-                    `;
-                }
-
-                if (bodyEl) bodyEl.innerHTML = parseMarkdown(post.body);
-
-                // Atualiza a origem no altímetro (Camada imediatamente acima, ou Orth se for Camada 1)
-                const originEl = document.getElementById('gauge-origin');
-                if (originEl) {
-                    originEl.textContent = getOriginLabel(layerData.layerNum);
-                }
-
-                window.scrollTo({ top: 0, behavior: 'instant' });
-                // Inicia imediatamente no topo da página (progresso 0) na profundidade inicial da camada
-                applyDepthTelemetry(layerData.min, 0, layerData);
-
-                history.pushState({ post: filename }, '', `?post=${encodeURIComponent(filename)}`);
-            }
-
-            function showGrid() {
-                currentViewingPost = null;
-
-                const hero = document.getElementById('blog-hero');
-                const controls = document.getElementById('blog-controls');
-                const postsSection = document.getElementById('posts-section');
-                const viewer = document.getElementById('post-viewer');
-                const originEl = document.getElementById('gauge-origin');
-
-                if (hero) hero.style.display = '';
-                if (controls) controls.style.display = '';
-                if (postsSection) postsSection.style.display = '';
-                if (viewer) {
-                    viewer.style.display = 'none';
-                    viewer.style.removeProperty('--accent');
-                    viewer.style.removeProperty('--accent-glow');
-                    viewer.style.background = '';
-                }
-
-                if (originEl) originEl.textContent = 'Orth';
-
-                const gradeEl = document.getElementById('viewer-grade');
-                const depthEl = document.getElementById('viewer-depth');
-                if (gradeEl) gradeEl.removeAttribute('style');
-                if (depthEl) depthEl.removeAttribute('style');
-
-                history.pushState({}, '', window.location.pathname);
-                applyDepthTelemetry(0, 0);
-                setupDepthObserver(currentFilteredPosts.length);
-            }
-
-            async function loadPosts() {
-                const loading = document.getElementById('loading-state');
-                const empty = document.getElementById('empty-state');
-
-                try {
-                    const res = await fetch('/posts/index.json');
-                    if (!res.ok) throw new Error('Não foi possível carregar posts/index.json');
-                    const files = await res.json();
-
-                    if (!Array.isArray(files) || files.length === 0) {
-                        if (loading) loading.style.display = 'none';
-                        if (empty) empty.style.display = 'block';
-                        return;
-                    }
-
-                    const posts = await Promise.all(files.map(async (filename) => {
-                        try {
-                            const postRes = await fetch(`/posts/${filename}`);
-                            if (!postRes.ok) return null;
-                            const text = await postRes.text();
-                            const { meta, body } = parseFrontmatter(text);
-                            return { filename, meta, body };
-                        } catch {
-                            return null;
-                        }
-                    }));
-
-                    allPosts = posts.filter(Boolean);
-                    if (loading) loading.style.display = 'none';
-
-                    if (allPosts.length === 0) {
-                        if (empty) empty.style.display = 'block';
-                        return;
-                    }
-
-                    populateFilterDropdowns();
-                    applyFiltersAndSort();
-
-                    // Verifica se há parâmetro ?post= na URL
-                    const params = new URLSearchParams(window.location.search);
-                    const postParam = params.get('post');
-                    if (postParam) {
-                        showPost(postParam);
-                    }
-                } catch (err) {
-                    console.error('Erro ao carregar posts:', err);
-                    if (loading) loading.style.display = 'none';
-                    if (empty) empty.style.display = 'block';
-                }
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                initControls();
-                loadPosts();
-
-                window.addEventListener('scroll', handleScroll, { passive: true });
-
-                const backBtn = document.getElementById('viewer-back');
-                if (backBtn) {
-                    backBtn.addEventListener('click', showGrid);
-                }
-
-                const backBtnBottom = document.getElementById('viewer-back-bottom');
-                if (backBtnBottom) {
-                    backBtnBottom.addEventListener('click', showGrid);
-                }
-
-                window.addEventListener('popstate', (e) => {
-                    if (e.state && e.state.post) {
-                        showPost(e.state.post);
-                    } else {
-                        showGrid();
-                    }
-                });
-            });
-        })();
-    </script>
+        <div>
+          <label for="filter-layer" class="sr-only">Camada</label>
+          <select id="filter-layer" class="glass-select">
+            <option value="all">Todas as Camadas</option>
+            <option value="1">1ª Camada · Superfície / Notas</option>
+            <option value="2">2ª Camada · Floresta</option>
+            <option value="3">3ª Camada · Grande Falha</option>
+            <option value="4">4ª Camada · Taças Gigantes</option>
+            <option value="5">5ª Camada · Mar de Cadáveres</option>
+            <option value="6">6ª Camada · Não-Retornáveis</option>
+            <option value="7">7ª Camada · Vórtice Final</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-date" class="sr-only">Data</label>
+          <select id="filter-date" class="glass-select">
+            <option value="all">Todas as datas</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filter-tag" class="sr-only">Tag</label>
+          <select id="filter-tag" class="glass-select">
+            <option value="all">Todas as tags</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="sort-by" class="sr-only">Ordenar por</label>
+          <select id="sort-by" class="glass-select">
+            <option value="date-desc">Mais recentes</option>
+            <option value="layer-desc">Mais profundos</option>
+            <option value="layer-asc">Mais superficiais</option>
+            <option value="date-asc">Mais antigos</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-reset-filters" class="glass-pill glass-pill--mini">Limpar</button>
+      </div>
+    </section>
+
+    <!-- Feed de Postagens -->
+    <section id="posts-section" aria-label="Lista de postagens">
+      <div id="loading-state" class="glass-sheet glass-sheet--compact">
+        <p class="glass-copy">Sincronizando registros de <code>/posts/index.json</code>…</p>
+      </div>
+
+      <div id="empty-state" class="glass-sheet glass-sheet--compact" hidden>
+        <p class="glass-copy">Nenhum registro encontrado para os filtros selecionados.</p>
+      </div>
+
+      <div id="posts-container" class="abyss-posts-grid"></div>
+    </section>
+
+    <!-- Leitor Completo do Post -->
+    <article id="post-viewer" class="glass-sheet post-viewer" hidden aria-labelledby="viewer-title">
+      <div class="viewer-topbar">
+        <button type="button" id="viewer-back" class="glass-pill glass-pill--mini">← Voltar para a Superfície</button>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span id="viewer-grade" class="relic-grade"></span>
+          <span id="viewer-depth" class="relic-depth-coord"></span>
+        </div>
+      </div>
+
+      <header>
+        <h2 id="viewer-title" class="glass-title viewer-title"></h2>
+        <div id="viewer-meta" class="viewer-meta"></div>
+      </header>
+
+      <hr class="glass-divider" />
+
+      <div id="viewer-body" class="viewer-body"></div>
+
+      <hr class="glass-divider" />
+
+      <div class="viewer-topbar" style="margin-bottom: 0;">
+        <button type="button" id="viewer-back-bottom" class="glass-pill glass-pill--mini">← Todas as postagens</button>
+        <a href="#main-content" class="glass-pill glass-pill--mini">Subir ao topo ↑</a>
+      </div>
+    </article>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/blog-engine.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
 </body>
 
 </html>

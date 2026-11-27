@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T05:38:10.000Z",
+  "items": [
+    {
+      "id": "recado-inicial-webglossdev",
+      "nome": "Leonardo (@webglossdev)",
+      "mensagem": "E aí, seja bem-vindo(a) ao meu cantinho na internet! Criei este mural para qualquer internauta que passar por aqui deixar um salve, uma indicação de anime, música, jogo ou só mandar um oi mesmo. Pode escrever à vontade — depois que eu aprovar, seu recado aparece aqui!",
+      "createdAt": "2026-11-27T05:38:10.000Z",
+      "approvedAt": "2026-11-27T05:38:10.000Z",
+      "visibilidade": "publico",
+      "pinned": true,
+      "badge": "Autor",
+      "reply": null
+    }
+  ]
+}

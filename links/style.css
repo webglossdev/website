@@ -1,0 +1,1256 @@
+/* ==========================================================================
+   DESIGN FIGMA (Group 29) RECRIADO + ADAPTADO AO DISPLAY — /links
+   100% Autocontido na pasta links/ (zero referências externas ao diretório)
+   ========================================================================== */
+
+:root {
+  /* Borda especular cônica do Figma */
+  --figma-angular-stroke: conic-gradient(
+    from 90deg,
+    rgba(255, 255, 255, 0.19) 0deg,
+    rgba(255, 255, 255, 0.36) 43deg,
+    rgba(255, 255, 255, 0.02) 133deg,
+    rgba(255, 255, 255, 0.36) 223deg,
+    rgba(255, 255, 255, 0.02) 313deg,
+    rgba(255, 255, 255, 0.19) 360deg
+  );
+
+  /* Sombras de vidro dos filtros do Figma */
+  --figma-glass-shadows:
+    -1.86px -1.73px 12px -8px rgba(0, 0, 0, 0.18),
+    -11.15px -10.39px 48px -12px rgba(0, 0, 0, 0.18),
+    inset 1.22px 1.13px 4.62px rgba(255, 255, 255, 0.14),
+    inset 2.15px 2px 9.24px rgba(255, 255, 255, 0.14);
+
+  --figma-box-shadows:
+    -2.18px -2.03px 14.05px -9.37px rgba(0, 0, 0, 0.18),
+    -13.05px -12.17px 56.2px -14.05px rgba(0, 0, 0, 0.2),
+    inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.14),
+    inset 2.51px 2.34px 10.82px rgba(255, 255, 255, 0.14);
+
+  --font-figma: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: #fff;
+  font-family: var(--font-figma);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  user-select: none;
+}
+
+picture {
+  display: contents;
+}
+
+/* Foco acessível visível para navegação via teclado */
+:where(a:any-link, button, [role='slider']):focus-visible {
+  outline: 2.5px solid rgba(255, 255, 255, 0.92);
+  outline-offset: 3px;
+}
+
+.figma-viewport:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+   0. TELA DE ENTRADA ESTILO GUNS.LOL (desbloqueia áudio + entrada suave)
+   ========================================================================== */
+.entry-splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 4, 10, 0.8);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  opacity: 1;
+  transition: opacity 0.36s ease;
+}
+
+.entry-splash-overlay:where([hidden], [data-closing]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.entry-splash-overlay[hidden] {
+  display: none;
+}
+
+.entry-splash-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 24px;
+  margin: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-figma);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry-splash-btn {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .entry-splash-overlay[data-closing] .entry-splash-btn {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-splash-overlay {
+    transition-duration: 0.12s;
+  }
+}
+
+.entry-splash-btn:focus-visible {
+  outline: 2.5px solid rgba(255, 255, 255, 0.92);
+  outline-offset: -10px;
+}
+
+.entry-splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.entry-splash-text {
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow:
+    0 0 22px rgba(255, 255, 255, 0.32),
+    0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.entry-splash-sub {
+  font-size: 13.5px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.54);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+.figma-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.yt-hidden-host {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 200px;
+  height: 200px;
+  opacity: 0.001;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   1. BACKGROUND CHUUNIBYOU COM BLUR + VINHETA LAVANDA
+   ========================================================================== */
+.figma-wallpaper-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  background: #000;
+  pointer-events: none;
+}
+
+.figma-wallpaper-base {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.figma-wallpaper-img {
+  position: absolute;
+  left: 0;
+  top: -5.5%;
+  width: 100%;
+  height: 111%;
+  object-fit: cover;
+  object-position: center center;
+  filter: url(#figma-bg-filter);
+  transform: scale(1.015);
+  display: block;
+}
+
+.figma-wallpaper-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 4px 100px 140px rgba(174, 161, 235, 0.32);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. PALCO CENTRALIZADO E PROPORCIONAL (972 x 824 do Group 29.svg)
+   ========================================================================== */
+.figma-viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+
+.figma-stage {
+  position: relative;
+  width: 972px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  transform-origin: center center;
+}
+
+.figma-hero-area {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ==========================================================================
+   3. SISTEMA DE VIDRO (Borda especular cônica + Blur + Sombras do Figma)
+   ========================================================================== */
+.glass-surface {
+  position: relative;
+  box-shadow: var(--figma-glass-shadows);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.glass-surface::before {
+  content: '';
+  position: absolute;
+  inset: -0.6px;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: var(--figma-angular-stroke);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  mix-blend-mode: plus-lighter;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-light-surface {
+  background: rgba(255, 255, 255, 0.068);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--figma-box-shadows);
+}
+
+.glass-name-pill {
+  background: rgba(255, 255, 255, 0.085);
+  backdrop-filter: blur(36px);
+  -webkit-backdrop-filter: blur(36px);
+}
+
+.glass-dark-pill {
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+/* ==========================================================================
+   4. AVATAR FLUTUANTE + CABEÇALHO (Lemas + Nome + Handles)
+   ========================================================================== */
+.profile-avatar-float {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 6;
+  box-shadow:
+    8px 8px 16px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.figma-header-cluster {
+  margin-inline-start: 126px;
+  margin-block-end: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 126px);
+}
+
+.figma-pill-row-1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.mini-pill {
+  width: auto;
+  min-width: 120px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 16.5px;
+  font-weight: 200;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.figma-pill-row-2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.identity-pill {
+  width: auto;
+  height: 41px;
+  padding: 0 18px;
+  border-radius: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.identity-pill h1 {
+  font-size: 22px;
+  font-weight: 200;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.pill-handles {
+  font-size: 21.5px;
+  font-weight: 200;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   5. CONTAINER CENTRAL DE VIDRO (Banners Largos + Grid 3x3)
+   ========================================================================== */
+.main-links-box {
+  margin-inline-start: 58px;
+  width: 821px;
+  border-radius: 57.37px;
+  padding: 25px 19.5px 21px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Banners largos superior e inferior */
+.wide-banner-pill {
+  width: 682px;
+  max-width: 100%;
+  height: 54px;
+  border-radius: 17.56px;
+  padding: 3.5px 7px 3.5px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.wide-banner-website {
+  margin-block-end: 33px;
+}
+
+.wide-banner-devclub {
+  margin-block-start: 35px;
+}
+
+.wide-banner-icon {
+  width: 47px;
+  height: 47px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+  pointer-events: none;
+  display: block;
+}
+
+.wide-banner-text {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 200;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.wide-banner-website .wide-banner-text {
+  font-size: 22.5px;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+}
+
+.wide-banner-devclub .wide-banner-text {
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+
+/* Grid 3x3 de Pílulas Sociais */
+.links-columns-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 13.3px;
+  row-gap: 24px;
+}
+
+.social-pill {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  border-radius: 17.56px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2.5px 12px 2.5px 2.5px;
+  text-decoration: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.wide-banner-pill:hover,
+.wide-banner-pill:focus-visible,
+.social-pill:hover,
+.social-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1.5px) scale(1.012);
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.38),
+    inset 1.5px 1.5px 6px rgba(255, 255, 255, 0.24),
+    inset 2.5px 2.3px 12px rgba(255, 255, 255, 0.18);
+}
+
+.wide-banner-pill:active,
+.social-pill:active {
+  transform: translateY(0) scale(0.995);
+}
+
+.social-pill-icon {
+  width: 49px;
+  height: 49px;
+  border-radius: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.social-pill-handle {
+  min-width: 0;
+  font-size: 19.5px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   6. BLOCO INFERIOR ASSIMÉTRICO (Music Player + Lyrics Card)
+   ========================================================================== */
+.figma-bottom-row {
+  margin-inline-start: 28px;
+  width: calc(100% - 28px);
+  margin-block-start: 11px;
+  display: flex;
+  align-items: flex-start;
+  gap: 49px;
+}
+
+/* CARD ESQUERDO: MUSIC PLAYER + POP-UP DE PLATAFORMAS */
+.music-player-slot {
+  position: relative;
+  width: 410px;
+  flex-shrink: 0;
+  margin-block-start: 10px;
+}
+
+.music-player-card {
+  position: relative;
+  width: 100%;
+  height: 136px;
+  border-radius: 49px;
+}
+
+.music-cover-wrap {
+  position: absolute;
+  left: 22.5px;
+  top: 18.8px;
+  width: 99px;
+  height: 99px;
+  border-radius: 17px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  opacity: 0.92;
+  box-shadow: 4px 3px 6px 4px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  z-index: 4;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.music-cover-wrap:hover,
+.music-cover-wrap:focus-visible {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.music-cover-wrap:active {
+  transform: scale(0.97);
+}
+
+.music-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.music-meta {
+  position: absolute;
+  left: 138px;
+  top: 22px;
+  right: 72px;
+  z-index: 2;
+}
+
+.music-title {
+  font-size: 26px;
+  font-weight: 200;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.music-artist {
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 200;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+.audio-unlock-pill {
+  position: absolute;
+  right: 26px;
+  top: -12px;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: none;
+  color: #fff;
+  font-family: var(--font-figma);
+  font-size: 11.5px;
+  font-weight: 300;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 4;
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+.audio-unlock-pill[hidden] {
+  display: none;
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+.music-play-btn {
+  position: absolute;
+  right: 26px;
+  top: 41px;
+  width: 44px;
+  height: 48px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  filter: drop-shadow(-1.86px -1.73px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.music-play-btn:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.38));
+}
+
+.music-play-btn:active {
+  transform: scale(0.95);
+}
+
+.music-play-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.music-progress-row {
+  position: absolute;
+  left: 138px;
+  top: 106px;
+  right: 24px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  z-index: 4;
+}
+
+.music-progress-track {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.music-progress-line {
+  width: 100%;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+
+.music-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1.8px;
+  width: 0%;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.music-progress-knob {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.15s ease;
+}
+
+.music-progress-track:hover .music-progress-knob {
+  transform: translate(-50%, -50%) scale(1.25);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.music-timestamp {
+  margin-left: 11px;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+
+/* POP-UP DE PLATAFORMAS DE MÚSICA (Apple Music / YouTube Music / Spotify) */
+.music-platforms-popup {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 13px);
+  width: 393px;
+  height: 136px;
+  border-radius: 68px;
+  padding: 15px 26px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20.6px;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--figma-box-shadows);
+  z-index: 12;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.97);
+}
+
+/* Ponte invisível apenas abaixo da capa da música para não fechar ao mover o cursor até o pop-up */
+.music-platforms-popup::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  width: 100px;
+  top: -34px;
+  height: 36px;
+  background: transparent;
+}
+
+.music-platforms-popup.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .music-platforms-popup {
+    transition:
+      opacity 0.22s ease,
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.22s linear;
+  }
+}
+
+.music-platform-link {
+  position: relative;
+  display: block;
+  width: 99.4px;
+  height: 99.4px;
+  flex-shrink: 0;
+  overflow: hidden;
+  opacity: 0.88;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+
+.music-platform-apple,
+.music-platform-spotify {
+  border-radius: 17px;
+}
+
+.music-platform-ytm {
+  border-radius: 26px;
+}
+
+.music-platform-link:hover,
+.music-platform-link:focus-visible {
+  opacity: 1;
+  transform: translateY(-3px) scale(1.05);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+
+.music-platform-link:active {
+  transform: scale(0.96);
+}
+
+.music-platform-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   7. CARD DIREITO: LYRICS SINCRONIZADAS COM MÁSCARA DE SCROLL
+   ========================================================================== */
+.lyrics-card {
+  position: relative;
+  width: 485px;
+  height: 293px;
+  border-radius: 60.5px;
+  padding: 24px 34px 26px 40px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.lyrics-heading {
+  font-size: 25px;
+  font-weight: 200;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.9);
+  flex-shrink: 0;
+  margin-bottom: 10px;
+}
+
+.lyrics-viewport {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 4%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 4%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+  padding: 10px 0 42px 6px;
+}
+
+.lyrics-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.lyrics-track {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lyric-line {
+  font-size: 20.5px;
+  font-weight: 200;
+  letter-spacing: -0.012em;
+  line-height: 1.28;
+  color: #ffffff;
+  text-shadow: 0 4.94px 4.94px rgba(0, 0, 0, 0.8);
+  opacity: 0.42;
+  cursor: pointer;
+  transform-origin: left center;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+.lyric-line:hover {
+  opacity: 0.92 !important;
+}
+
+.lyric-line.is-active {
+  opacity: 1;
+  font-weight: 300;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.92),
+    0 1px 3px rgba(0, 0, 0, 0.95);
+  transform: scale(1.018);
+  filter: brightness(1.08);
+}
+
+.lyric-line.is-next {
+  opacity: 0.78;
+}
+
+.lyric-line.is-near {
+  opacity: 0.58;
+}
+
+.lyric-line.is-past {
+  opacity: 0.32;
+}
+
+/* ==========================================================================
+   8. MODO COMPACTO PARA CELULARES E JANELAS MUITO PEQUENAS
+   ========================================================================== */
+html.is-compact-layout,
+body.is-compact-layout {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100%;
+}
+
+body.is-compact-layout {
+  position: relative;
+}
+
+html.is-compact-layout .figma-wallpaper-wrap {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+html.is-compact-layout .figma-viewport {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 14px 40px;
+  overflow: visible;
+}
+
+html.is-compact-layout .figma-stage {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  margin: 0 auto;
+  align-items: center;
+  gap: 14px;
+  transform: none !important;
+}
+
+html.is-compact-layout .figma-hero-area {
+  align-items: center;
+  gap: 12px;
+}
+
+html.is-compact-layout .profile-avatar-float {
+  position: static;
+  width: 86px;
+  height: 86px;
+}
+
+html.is-compact-layout .figma-header-cluster {
+  margin-inline-start: 0;
+  margin-block-end: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+html.is-compact-layout .figma-pill-row-1,
+html.is-compact-layout .figma-pill-row-2 {
+  width: 100%;
+  max-width: 100%;
+  gap: 8px;
+}
+
+html.is-compact-layout .mini-pill {
+  min-width: 0;
+  font-size: 14px;
+  height: 31px;
+  padding: 0 13px;
+}
+
+html.is-compact-layout .identity-pill {
+  height: 38px;
+  padding: 0 15px;
+  max-width: 100%;
+}
+
+html.is-compact-layout .identity-pill h1,
+html.is-compact-layout .pill-handles {
+  font-size: 17px;
+}
+
+html.is-compact-layout .main-links-box {
+  margin-inline-start: 0;
+  width: 100%;
+  min-width: 0;
+  border-radius: 32px;
+  padding: 16px 13px;
+}
+
+html.is-compact-layout .wide-banner-pill {
+  width: 100%;
+  height: 48px;
+  border-radius: 15px;
+  padding: 3px 6px;
+  gap: 8px;
+}
+
+html.is-compact-layout .wide-banner-website {
+  margin-block-end: 14px;
+}
+
+html.is-compact-layout .wide-banner-devclub {
+  margin-block-start: 14px;
+}
+
+html.is-compact-layout .wide-banner-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+
+html.is-compact-layout .wide-banner-website .wide-banner-text {
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+
+html.is-compact-layout .wide-banner-devclub .wide-banner-text {
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  text-indent: 0.04em;
+}
+
+html.is-compact-layout .links-columns-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+html.is-compact-layout .social-pill {
+  height: 49px;
+  border-radius: 15px;
+  padding: 2.5px 12px 2.5px 2.5px;
+  gap: 9px;
+}
+
+html.is-compact-layout .social-pill-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+html.is-compact-layout .social-pill-handle {
+  font-size: 18px;
+}
+
+@media (max-width: 520px) {
+  html.is-compact-layout .links-columns-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 521px) and (max-width: 719px) {
+  html.is-compact-layout .social-pill:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 4px);
+    justify-self: center;
+  }
+}
+
+@media (min-width: 720px) {
+  html.is-compact-layout .figma-stage {
+    max-width: 720px;
+  }
+
+  html.is-compact-layout .links-columns-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  html.is-compact-layout .social-pill-handle {
+    font-size: 16.5px;
+  }
+}
+
+html.is-compact-layout .figma-bottom-row {
+  margin-inline-start: 0;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-block-start: 2px;
+}
+
+html.is-compact-layout .music-player-slot {
+  width: 100%;
+  max-width: 430px;
+  margin-block-start: 0;
+  z-index: 10;
+}
+
+html.is-compact-layout .music-player-card {
+  width: 100%;
+  height: 120px;
+  border-radius: 36px;
+}
+
+html.is-compact-layout .music-platforms-popup {
+  left: 50%;
+  top: calc(100% + 10px);
+  width: min(100%, 340px);
+  height: 104px;
+  border-radius: 52px;
+  padding: 12px 18px;
+  gap: 16px;
+  background: rgba(24, 20, 38, 0.68);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  transform: translate(-50%, -8px) scale(0.97);
+}
+
+html.is-compact-layout .music-platforms-popup.is-open {
+  transform: translate(-50%, 0) scale(1);
+}
+
+html.is-compact-layout .music-platforms-popup::after {
+  display: none;
+}
+
+html.is-compact-layout .music-platform-link {
+  width: 74px;
+  height: 74px;
+}
+
+html.is-compact-layout .music-platform-apple,
+html.is-compact-layout .music-platform-spotify {
+  border-radius: 14px;
+}
+
+html.is-compact-layout .music-platform-ytm {
+  border-radius: 20px;
+}
+
+@media (max-width: 360px) {
+  html.is-compact-layout .music-platforms-popup {
+    height: 92px;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+
+  html.is-compact-layout .music-platform-link {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+html.is-compact-layout .music-cover-wrap {
+  left: 16px;
+  top: 16px;
+  width: 86px;
+  height: 86px;
+}
+
+html.is-compact-layout .music-meta {
+  left: 116px;
+  top: 18px;
+  right: 60px;
+}
+
+html.is-compact-layout .music-title {
+  font-size: 21px;
+}
+
+html.is-compact-layout .music-artist {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+html.is-compact-layout .music-play-btn {
+  right: 16px;
+  top: 34px;
+  width: 36px;
+  height: 40px;
+}
+
+html.is-compact-layout .music-progress-row {
+  left: 116px;
+  top: 90px;
+  right: 18px;
+}
+
+html.is-compact-layout .music-timestamp {
+  font-size: 12px;
+}
+
+html.is-compact-layout .lyrics-card {
+  width: 100%;
+  max-width: 486px;
+  height: 235px;
+  border-radius: 34px;
+  padding: 18px 20px 20px;
+}
+
+html.is-compact-layout .lyrics-heading {
+  font-size: 21px;
+}
+
+html.is-compact-layout .lyric-line {
+  font-size: 16.5px;
+}

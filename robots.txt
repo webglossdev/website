@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /ajuda/admin.html
+Disallow: /man.html
+Disallow: /api/

@@ -1,0 +1,1063 @@
+/* ==========================================================================
+   css/liquid-glass.css
+   Sistema Óptico Apple Liquid Glass — Baseado fielmente em links/style.css
+   Hierarquia estrita de 2 camadas (.glass-sheet + .glass-pill) + .glass-identity
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sheet-hero: 57.37px;
+  --radius-sheet-lg: 49px;
+  --radius-sheet-md: 44px;
+  --radius-sheet-sm: 32px;
+  --radius-pill: 17.56px;
+  --radius-pill-identity: 17px;
+  --radius-pill-mini: 9px;
+  --radius-media: 17px;
+  --radius-full: 9999px;
+
+  --stage-max-width: 1180px;
+  --stage-gutter: clamp(16px, 4vw, 56px);
+  --sheet-pad-lg: clamp(22px, 3vw, 34px) clamp(20px, 3.2vw, 38px);
+  --sheet-pad-md: clamp(18px, 2.5vw, 26px) clamp(18px, 2.8vw, 30px);
+  --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --glass-angular-stroke: conic-gradient(
+    from 90deg,
+    rgba(255, 255, 255, 0.19) 0deg,
+    rgba(255, 255, 255, 0.36) 43deg,
+    rgba(255, 255, 255, 0.02) 133deg,
+    rgba(255, 255, 255, 0.36) 223deg,
+    rgba(255, 255, 255, 0.02) 313deg,
+    rgba(255, 255, 255, 0.19) 360deg
+  );
+  --glass-angular-stroke-hover: conic-gradient(
+    from 90deg,
+    rgba(255, 255, 255, 0.34) 0deg,
+    rgba(255, 255, 255, 0.58) 43deg,
+    rgba(255, 255, 255, 0.06) 133deg,
+    rgba(255, 255, 255, 0.56) 223deg,
+    rgba(255, 255, 255, 0.06) 313deg,
+    rgba(255, 255, 255, 0.34) 360deg
+  );
+
+  --glass-rim-blend: plus-lighter;
+  --glass-rim-opacity: 1;
+
+  --glass-sheet-bg: rgba(255, 255, 255, 0.068);
+  --glass-sheet-blur: blur(12px) saturate(140%);
+  --glass-sheet-shadow:
+    -2.18px -2.03px 14.05px -9.37px rgba(0, 0, 0, 0.18),
+    -13.05px -12.17px 56.2px -14.05px rgba(0, 0, 0, 0.20),
+    inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.14),
+    inset 2.51px 2.34px 10.82px rgba(255, 255, 255, 0.14);
+
+  --glass-pill-bg: rgba(0, 0, 0, 0.28);
+  --glass-pill-bg-hover: rgba(255, 255, 255, 0.12);
+  --glass-pill-blur: blur(9px) saturate(130%);
+  --glass-pill-shadow:
+    -1.86px -1.73px 12px -8px rgba(0, 0, 0, 0.18),
+    -11.15px -10.39px 48px -12px rgba(0, 0, 0, 0.18),
+    inset 1.22px 1.13px 4.62px rgba(255, 255, 255, 0.14),
+    inset 2.15px 2px 9.24px rgba(255, 255, 255, 0.14);
+  --glass-pill-shadow-hover:
+    0 8px 24px -6px rgba(0, 0, 0, 0.38),
+    inset 1.5px 1.5px 6px rgba(255, 255, 255, 0.24),
+    inset 2.5px 2.3px 12px rgba(255, 255, 255, 0.18);
+
+  --glass-identity-bg: rgba(255, 255, 255, 0.085);
+  --glass-identity-blur: blur(36px) saturate(150%);
+  --glass-drawer-bg: rgba(12, 11, 20, 0.86);
+
+  --wallpaper-scrim: rgba(6, 5, 12, 0.38);
+  --wallpaper-vignette: inset 0 4px 100px 140px rgba(0, 0, 0, 0.28);
+  --glass-hairline: rgba(255, 255, 255, 0.13);
+
+  --ink-primary: rgba(255, 255, 255, 0.96);
+  --ink-secondary: rgba(255, 255, 255, 0.82);
+  --ink-muted: rgba(255, 255, 255, 0.62);
+  --ink-shadow-title: 0 2px 10px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
+  --ink-shadow-body: 0 1px 6px rgba(0, 0, 0, 0.58);
+
+  --world-accent: #aea1eb;
+  --world-accent-alt: #5eead4;
+  --world-glow: rgba(174, 161, 235, 0.32);
+}
+
+/* ==========================================================================
+   3 MODOS DE LUMINÂNCIA AUTOMÁTICA (Canvas 16x16 + Override)
+   ========================================================================== */
+
+html[data-glass-tone="dark"] {
+  --glass-rim-blend: plus-lighter;
+  --glass-sheet-bg: rgba(255, 255, 255, 0.068);
+  --glass-sheet-blur: blur(12px) saturate(140%);
+  --glass-pill-bg: rgba(0, 0, 0, 0.28);
+  --glass-pill-bg-hover: rgba(255, 255, 255, 0.12);
+  --glass-identity-bg: rgba(255, 255, 255, 0.085);
+  --wallpaper-scrim: rgba(6, 5, 12, 0.34);
+  --glass-hairline: rgba(255, 255, 255, 0.13);
+  --ink-primary: #ffffff;
+  --ink-secondary: rgba(255, 255, 255, 0.84);
+  --ink-muted: rgba(255, 255, 255, 0.64);
+}
+
+html[data-glass-tone="balanced"] {
+  --glass-rim-blend: plus-lighter;
+  --glass-angular-stroke: conic-gradient(
+    from 90deg,
+    rgba(255, 255, 255, 0.24) 0deg,
+    rgba(255, 255, 255, 0.44) 43deg,
+    rgba(255, 255, 255, 0.04) 133deg,
+    rgba(255, 255, 255, 0.42) 223deg,
+    rgba(255, 255, 255, 0.04) 313deg,
+    rgba(255, 255, 255, 0.24) 360deg
+  );
+  --glass-sheet-bg: rgba(12, 11, 22, 0.36);
+  --glass-sheet-blur: blur(15px) saturate(145%) brightness(0.94);
+  --glass-sheet-shadow:
+    -2.18px -2.03px 16px -8px rgba(0, 0, 0, 0.28),
+    -13.05px -12.17px 56.2px -14px rgba(0, 0, 0, 0.32),
+    inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.16),
+    inset 2.51px 2.34px 10.82px rgba(255, 255, 255, 0.10);
+  --glass-pill-bg: rgba(10, 9, 18, 0.48);
+  --glass-pill-bg-hover: rgba(24, 22, 38, 0.60);
+  --glass-identity-bg: rgba(16, 14, 26, 0.44);
+  --wallpaper-scrim: rgba(8, 7, 14, 0.40);
+  --glass-hairline: rgba(255, 255, 255, 0.15);
+  --ink-primary: rgba(255, 255, 255, 0.97);
+  --ink-secondary: rgba(255, 255, 255, 0.86);
+  --ink-muted: rgba(255, 255, 255, 0.68);
+  --ink-shadow-title: 0 2px 12px rgba(0, 0, 0, 0.8), 0 1px 2px rgba(0, 0, 0, 0.9);
+  --ink-shadow-body: 0 1px 7px rgba(0, 0, 0, 0.68);
+}
+
+html[data-glass-tone="daylight"] {
+  --glass-rim-blend: normal;
+  --glass-angular-stroke: conic-gradient(
+    from 90deg,
+    rgba(255, 255, 255, 0.34) 0deg,
+    rgba(255, 255, 255, 0.62) 43deg,
+    rgba(15, 23, 42, 0.18) 133deg,
+    rgba(255, 255, 255, 0.58) 223deg,
+    rgba(15, 23, 42, 0.18) 313deg,
+    rgba(255, 255, 255, 0.34) 360deg
+  );
+  --glass-sheet-bg: rgba(11, 13, 24, 0.56);
+  --glass-sheet-blur: blur(18px) saturate(155%) brightness(0.86);
+  --glass-sheet-shadow:
+    0 12px 44px -10px rgba(0, 0, 0, 0.36),
+    inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 12px rgba(0, 0, 0, 0.22);
+  --glass-pill-bg: rgba(8, 10, 18, 0.64);
+  --glass-pill-bg-hover: rgba(18, 22, 36, 0.76);
+  --glass-pill-blur: blur(12px) saturate(140%);
+  --glass-identity-bg: rgba(12, 14, 24, 0.60);
+  --wallpaper-scrim: rgba(10, 12, 20, 0.26);
+  --glass-hairline: rgba(255, 255, 255, 0.17);
+  --ink-primary: #ffffff;
+  --ink-secondary: rgba(255, 255, 255, 0.90);
+  --ink-muted: rgba(255, 255, 255, 0.74);
+  --ink-shadow-title: 0 2px 10px rgba(0, 0, 0, 0.82), 0 1px 2px rgba(0, 0, 0, 0.92);
+  --ink-shadow-body: 0 1px 5px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   RESET BASE & TIPOGRAFIA
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-height: 100dvh;
+  background: #06050a;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+picture {
+  display: block;
+}
+
+picture > img {
+  width: 100%;
+  height: auto;
+}
+
+.home-avatar picture,
+.cert-card__thumb picture,
+.irs-flip-face picture,
+.polaroid-cutout picture,
+.proj-carousel__slide picture,
+.gosto-cover picture {
+  width: 100%;
+  height: 100%;
+}
+
+.home-avatar picture > img,
+.cert-card__thumb picture > img,
+.irs-flip-face picture > img,
+.polaroid-cutout picture > img,
+.proj-carousel__slide picture > img,
+.gosto-cover picture > img {
+  height: 100%;
+  object-fit: cover;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--world-accent-alt);
+}
+
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2.5px solid rgba(255, 255, 255, 0.94);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  background: #0b0d18;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.ui-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ==========================================================================
+   HIERARQUIA ESTRITA DE 2 CAMADAS + IDENTIDADE
+   ========================================================================== */
+
+.glass-sheet,
+.glass-pill,
+.glass-identity,
+.glass-panel {
+  position: relative;
+  color: var(--ink-primary);
+  isolation: isolate;
+  transition:
+    transform 0.22s var(--spring-ease),
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.glass-sheet::before,
+.glass-pill::before,
+.glass-identity::before,
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: -0.6px;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: var(--glass-angular-stroke);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  mix-blend-mode: var(--glass-rim-blend);
+  opacity: var(--glass-rim-opacity);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Camada 1: Lâmina Principal Translúcida */
+.glass-sheet {
+  border-radius: var(--radius-sheet-md);
+  padding: var(--sheet-pad-lg);
+  background: var(--glass-sheet-bg);
+  backdrop-filter: var(--glass-sheet-blur);
+  -webkit-backdrop-filter: var(--glass-sheet-blur);
+  box-shadow: var(--glass-sheet-shadow);
+}
+
+.glass-sheet--hero {
+  border-radius: var(--radius-sheet-hero);
+}
+
+.glass-sheet--compact {
+  border-radius: var(--radius-sheet-sm);
+  padding: var(--sheet-pad-md);
+}
+
+/* Alias .glass-card usado em cards gerados por JS (blog-engine, gostos-shelf, guestbook) */
+.glass-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 26px;
+  background: var(--glass-sheet-bg);
+  backdrop-filter: var(--glass-sheet-blur);
+  -webkit-backdrop-filter: var(--glass-sheet-blur);
+  box-shadow: var(--glass-sheet-shadow);
+  transition:
+    transform 0.22s var(--spring-ease),
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -0.6px;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: var(--glass-angular-stroke);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  mix-blend-mode: var(--glass-rim-blend);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-divider {
+  border: 0;
+  height: 1px;
+  width: 100%;
+  margin-block: clamp(18px, 2.4vw, 26px);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--glass-hairline) 12%,
+    var(--glass-hairline) 88%,
+    transparent 100%
+  );
+}
+
+/* Camada 2: Pílula Fumê Tátil */
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--glass-pill-bg);
+  backdrop-filter: var(--glass-pill-blur);
+  -webkit-backdrop-filter: var(--glass-pill-blur);
+  box-shadow: var(--glass-pill-shadow);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 300;
+  text-decoration: none;
+  text-shadow: var(--ink-shadow-body);
+  cursor: pointer;
+}
+
+.glass-pill--mini {
+  min-height: 32px;
+  padding: 4px 13px;
+  border-radius: var(--radius-pill-mini);
+  font-size: 14px;
+  font-weight: 200;
+  letter-spacing: -0.01em;
+}
+
+.glass-pill--accent {
+  background: color-mix(in srgb, var(--world-accent) 20%, rgba(0, 0, 0, 0.34));
+  font-weight: 400;
+}
+
+.glass-pill--round {
+  border-radius: var(--radius-full);
+}
+
+.glass-pill--frame {
+  display: block;
+  padding: 4px;
+  border-radius: var(--radius-media);
+  overflow: hidden;
+  cursor: default;
+}
+
+a.glass-pill:hover,
+a.glass-pill:focus-visible,
+button.glass-pill:hover,
+button.glass-pill:focus-visible,
+.glass-pill--interactive:hover,
+.glass-pill--interactive:focus-visible {
+  background: var(--glass-pill-bg-hover);
+  transform: translateY(-1.5px) scale(1.012);
+  box-shadow: var(--glass-pill-shadow-hover);
+}
+
+a.glass-pill:hover::before,
+button.glass-pill:hover::before,
+.glass-pill--interactive:hover::before {
+  background: var(--glass-angular-stroke-hover);
+}
+
+a.glass-pill:active,
+button.glass-pill:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.glass-pill[aria-pressed="true"],
+.glass-pill.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 0 1px var(--world-accent),
+    var(--glass-pill-shadow-hover);
+}
+
+/* Identidade Fosca */
+.glass-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 41px;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill-identity);
+  background: var(--glass-identity-bg);
+  backdrop-filter: var(--glass-identity-blur);
+  -webkit-backdrop-filter: var(--glass-identity-blur);
+  box-shadow: var(--glass-pill-shadow);
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.glass-title {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  color: var(--ink-primary);
+  text-shadow: var(--ink-shadow-title);
+}
+
+.glass-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--world-accent);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.78);
+}
+
+.glass-copy {
+  font-weight: 300;
+  font-size: clamp(15px, 1.1vw, 16.5px);
+  color: var(--ink-secondary);
+  text-shadow: var(--ink-shadow-body);
+}
+
+/* ==========================================================================
+   CAMADA DO WALLPAPER ROTATIVO
+   ========================================================================== */
+
+.wallpaper-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  background: #06050a;
+  pointer-events: none;
+}
+
+.wallpaper-layer__img {
+  position: absolute;
+  inset: -4% 0;
+  width: 100%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(4px) saturate(1.08);
+  transform: scale(1.02);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.wallpaper-layer__img.is-loaded {
+  opacity: 1;
+}
+
+.wallpaper-layer__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--wallpaper-scrim);
+  box-shadow: var(--wallpaper-vignette);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ==========================================================================
+   HEADER FLUTUANTE + DRAWER MOBILE + SUB-NAV /sobre/ + FOOTER
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
+  width: min(100% - (var(--stage-gutter) * 2), var(--stage-max-width));
+  margin: 14px auto 0;
+}
+
+.floating-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.floating-nav__brand {
+  flex-shrink: 0;
+  font-weight: 300;
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  border-radius: var(--radius-full);
+  padding: 6px 15px;
+}
+
+.floating-nav__brand img {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+
+.floating-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.floating-nav__link {
+  min-height: 38px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+}
+
+.floating-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.floating-nav__action {
+  min-height: 38px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+}
+
+.floating-nav__menu-btn {
+  display: none;
+  min-height: 38px;
+  min-width: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* Backdrop & Mobile Drawer */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(4, 3, 10, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  max-width: 420px;
+  margin-left: auto;
+  z-index: 60;
+  padding: 20px;
+  border-radius: 30px;
+  background: var(--glass-drawer-bg);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mobile-nav-drawer[hidden],
+.mobile-nav-backdrop[hidden] {
+  display: none;
+}
+
+.mobile-nav-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-nav-drawer__title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--world-accent);
+}
+
+.mobile-nav-drawer__close {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 6px;
+  border-radius: var(--radius-full);
+}
+
+.mobile-nav-drawer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-nav-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  font-size: 14.5px;
+}
+
+.mobile-nav-drawer__link.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px var(--world-accent);
+}
+
+.mobile-nav-drawer__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.mobile-nav-drawer__sublinks {
+  display: grid;
+  gap: 6px;
+}
+
+.mobile-nav-drawer__sublink {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+
+.mobile-nav-drawer__sublink.is-active {
+  box-shadow: inset 0 0 0 1px var(--world-accent);
+}
+
+.mobile-nav-drawer__footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-hairline);
+}
+
+.mobile-nav-drawer__pro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  font-size: 13.5px;
+}
+
+.mobile-nav-drawer__pro strong {
+  color: var(--world-accent);
+  font-weight: 400;
+}
+
+/* Sub-nav das 4 salas de /sobre/ */
+.sobre-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.sobre-subnav__link {
+  min-height: 38px;
+  padding: 6px 15px;
+  border-radius: var(--radius-full);
+  font-size: 13.5px;
+}
+
+/* Footer unificado */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  width: min(100% - (var(--stage-gutter) * 2), var(--stage-max-width));
+  margin: 0 auto clamp(32px, 5vw, 56px);
+  padding-top: 24px;
+  border-top: 1px solid var(--glass-hairline);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-footer__pill {
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 13.5px;
+}
+
+.site-footer__pill--pro {
+  color: var(--world-accent);
+}
+
+.site-footer__legal {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-shadow: var(--ink-shadow-body);
+  line-height: 1.55;
+}
+
+.site-footer__legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__anime {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   MODAIS / DIALOGS (<dialog>) & FLIP 3D
+   ========================================================================== */
+
+dialog.glass-sheet,
+dialog.glass-dialog {
+  margin: auto;
+  max-width: min(92vw, 760px);
+  width: 100%;
+  max-height: 90dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) rgba(0, 0, 0, 0.22);
+  border: 0;
+  color: var(--ink-primary);
+  background: rgba(12, 11, 22, 0.90);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-radius: 32px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+}
+
+dialog.glass-sheet::before,
+dialog.glass-dialog::before {
+  inset: 0;
+}
+
+dialog::backdrop {
+  background: rgba(3, 3, 10, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dialog-close {
+  min-height: 38px;
+  min-width: 38px;
+  padding: 6px;
+  border-radius: var(--radius-full);
+}
+
+.dialog-media {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+/* Flip 3D do Diploma IRS */
+.irs-flip-stage {
+  perspective: 1400px;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+.irs-flip-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 726;
+  transform-style: preserve-3d;
+  transition: transform 0.72s var(--spring-ease);
+}
+
+.irs-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.irs-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.irs-flip-face--back {
+  transform: rotateY(180deg);
+}
+
+.irs-flip-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   CONTROLES DE FORMULÁRIO & TERMINAIS DE CÓDIGO
+   ========================================================================== */
+
+.glass-input,
+.glass-textarea,
+.glass-select {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 300;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.glass-input::placeholder,
+.glass-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.glass-input:focus,
+.glass-textarea:focus,
+.glass-select:focus {
+  border-color: var(--world-accent);
+  background: rgba(0, 0, 0, 0.48);
+  outline: none;
+}
+
+.glass-select option {
+  background: #10121e;
+  color: #fff;
+}
+
+.glass-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Code terminal no Blog */
+.code-terminal {
+  margin-block: 18px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(5, 7, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.terminal-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.terminal-lang {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.terminal-copy-btn {
+  min-height: 30px;
+  padding: 3px 11px;
+  font-size: 12px;
+  border-radius: var(--radius-full);
+}
+
+.code-terminal pre {
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #e2e8f0;
+}
+
+.code-terminal pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* ==========================================================================
+   RESPONSIVO DO HEADER
+   ========================================================================== */
+
+@media (max-width: 920px) {
+  .floating-nav__links {
+    display: none;
+  }
+
+  .floating-nav__menu-btn {
+    display: inline-flex;
+  }
+
+  .floating-nav__action-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-sheet,
+  .glass-pill,
+  .glass-identity,
+  .glass-card,
+  .irs-flip-card,
+  .wallpaper-layer__img {
+    transition-duration: 0.05s !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  html[data-glass-tone] {
+    --glass-sheet-bg: rgba(14, 14, 22, 0.94);
+    --glass-pill-bg: rgba(24, 24, 36, 0.96);
+    --glass-identity-bg: rgba(20, 20, 30, 0.96);
+    --glass-sheet-blur: none;
+    --glass-pill-blur: none;
+    --glass-identity-blur: none;
+  }
+}

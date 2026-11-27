@@ -1,0 +1,1027 @@
+/* ==========================================================================
+   css/themes.css
+   Direção de Arte Temática Visível por Mundo — Geometria CSS Pura + Ativos Reais
+   ========================================================================== */
+
+.world-ambience {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: clip;
+}
+
+main,
+.page-stage {
+  position: relative;
+  z-index: 2;
+}
+
+.theme-ornament {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ==========================================================================
+   1. CHUUNIBYOU (/) — Círculo Mabinogion Visível + Estrelas Figma + Rikka Chibi
+   ========================================================================== */
+
+body[data-theme="chuunibyou"] {
+  --world-accent: #cbc2ff;
+  --world-accent-alt: #5eead4;
+  --world-glow: rgba(174, 161, 235, 0.36);
+  --wallpaper-vignette:
+    inset 0 4px 100px 140px rgba(174, 161, 235, 0.28),
+    inset 0 -80px 140px -40px rgba(94, 234, 212, 0.16);
+}
+
+body[data-theme="chuunibyou"] .world-ambience::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: min(86vw, 980px);
+  height: min(86vw, 980px);
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 42% 45%, rgba(174, 161, 235, 0.26) 0%, transparent 56%),
+    radial-gradient(circle at 62% 55%, rgba(94, 234, 212, 0.18) 0%, transparent 52%);
+  filter: blur(26px);
+}
+
+.mabinogion-stage {
+  position: absolute;
+  left: 50%;
+  top: 310px;
+  width: clamp(560px, 68vw, 960px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+.mabinogion-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(203, 194, 255, 0.36);
+  box-shadow:
+    0 0 28px rgba(174, 161, 235, 0.22),
+    inset 0 0 22px rgba(94, 234, 212, 0.10);
+  animation: slowSpin 64s linear infinite;
+}
+
+.mabinogion-ring--outer::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  padding: 2px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(94, 234, 212, 0.68) 0deg 5deg,
+    transparent 5deg 13deg,
+    rgba(203, 194, 255, 0.56) 13deg 19deg,
+    transparent 19deg 30deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.mabinogion-ring--mid {
+  inset: 13%;
+  border: 1.5px dashed rgba(94, 234, 212, 0.44);
+  animation-duration: 92s;
+  animation-direction: reverse;
+}
+
+.mabinogion-ring--inner {
+  inset: 26%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  animation-duration: 48s;
+}
+
+.mabinogion-ring--inner::before,
+.mabinogion-ring--inner::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgba(203, 194, 255, 0.34);
+  transform: rotate(45deg);
+}
+
+.mabinogion-ring--inner::after {
+  transform: rotate(0deg);
+  border-color: rgba(94, 234, 212, 0.32);
+}
+
+/* Estrelas 4-pontas autorais (estrelas.svg) em torno do palco Chuunibyou */
+.chuunibyou-sparkle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 7;
+  filter: drop-shadow(0 0 12px rgba(249, 208, 101, 0.58));
+  animation: twinkleFloat 5.4s ease-in-out infinite;
+}
+
+.chuunibyou-sparkle--a {
+  top: -12px;
+  right: -18px;
+  width: 44px;
+  height: 44px;
+}
+
+.chuunibyou-sparkle--b {
+  top: 150px;
+  left: -26px;
+  width: 28px;
+  height: 28px;
+  animation-delay: -1.8s;
+}
+
+.chuunibyou-sparkle--c {
+  bottom: 18px;
+  right: -12px;
+  width: 24px;
+  height: 24px;
+  animation-delay: -3.2s;
+}
+
+/* Cantos luminosos "Wicked Eye" nos blocos do mosaico da Home */
+body[data-theme="chuunibyou"] .home-mosaic > .glass-sheet::after {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border-radius: calc(var(--radius-sheet-md) - 10px);
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(94, 234, 212, 0.65) 14px, transparent 14px) 0 0 / 24px 1.5px no-repeat,
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.65) 14px, transparent 14px) 0 0 / 1.5px 24px no-repeat,
+    linear-gradient(to left, rgba(203, 194, 255, 0.65) 14px, transparent 14px) 100% 100% / 24px 1.5px no-repeat,
+    linear-gradient(to top, rgba(203, 194, 255, 0.65) 14px, transparent 14px) 100% 100% / 1.5px 24px no-repeat;
+}
+
+/* Ponte divisória com convite + botão colado na ponta direita + Rikka no topo */
+.chuunibyou-bridge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 24px;
+  margin: clamp(32px, 4.5vw, 52px) auto clamp(26px, 3.6vw, 40px);
+  max-width: 972px;
+  border-radius: 26px;
+}
+
+.chuunibyou-bridge__copy {
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.chuunibyou-bridge > .glass-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.deco-rikka-slot {
+  position: absolute;
+  right: 22px;
+  bottom: calc(100% - 8px);
+  width: clamp(86px, 9vw, 112px);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.deco-rikka-slot img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.56));
+}
+
+[data-deco-slot]:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   2. MADOKA MAGICA (/sobre/*) — Gekidan Inu Curry + Soul Gems Facetadas + 4 Salas
+   ========================================================================== */
+
+body[data-theme="madoka"] .world-ambience::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.11;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 28px);
+  mix-blend-mode: overlay;
+}
+
+body[data-theme="madoka"] .inu-curry-collage {
+  position: relative;
+}
+
+/* Faixa decorativa xadrez/diamante estilo colagem Gekidan Inu Curry */
+.inu-ribbon-trim {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 7px;
+  pointer-events: none;
+  opacity: 0.68;
+  border-radius: 4px 4px 0 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--world-accent) 0 10px,
+      transparent 10px 16px,
+      var(--world-accent-alt) 16px 22px,
+      transparent 22px 32px
+    );
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Recorte de papel colado no canto (Inu Curry Collage) */
+body[data-theme="madoka"] .inu-curry-collage::after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 78px;
+  height: 78px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--world-accent) 34%, transparent) 0 8px,
+      transparent 8px 16px
+    );
+  opacity: 0.38;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 14px 0;
+}
+
+/* Divisória rendada gótica visível */
+.inu-lace-divider {
+  height: 14px;
+  margin-block: 24px;
+  border: 0;
+  opacity: 0.72;
+  background:
+    radial-gradient(circle at 9px 7px, color-mix(in srgb, var(--world-accent) 75%, #fff) 2.2px, transparent 3px) 0 0 / 18px 14px repeat-x,
+    linear-gradient(to right, transparent, var(--glass-hairline) 12%, var(--glass-hairline) 88%, transparent) center / 100% 1px no-repeat;
+}
+
+/* Soul Gem Facetada em Geometria CSS Pura (Zero clip-art de IA) */
+.soul-gem-crest {
+  display: inline-block;
+  position: relative;
+  width: 34px;
+  height: 46px;
+  border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.92) 0%, transparent 36%),
+    linear-gradient(155deg, #ffffff 0%, var(--gem-color, var(--world-accent)) 34%, var(--gem-deep, #1e1b4b) 100%);
+  clip-path: polygon(50% 0%, 86% 20%, 100% 54%, 82% 88%, 50% 100%, 18% 88%, 0% 54%, 14% 20%);
+  box-shadow:
+    0 0 22px color-mix(in srgb, var(--gem-color, var(--world-accent)) 75%, transparent),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.38);
+  filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--gem-color, var(--world-accent)) 55%, transparent));
+}
+
+.soul-gem-crest::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  clip-path: polygon(50% 4%, 80% 24%, 92% 54%, 76% 84%, 50% 95%, 24% 84%, 8% 54%, 20% 24%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 55%, rgba(255, 255, 255, 0.2));
+}
+
+.soul-gem-crest--madoka { --gem-color: #f9a8d4; --gem-deep: #be185d; }
+.soul-gem-crest--sayaka { --gem-color: #38bdf8; --gem-deep: #1d4ed8; }
+.soul-gem-crest--kyoko  { --gem-color: #fb7185; --gem-deep: #9f1239; }
+.soul-gem-crest--homura { --gem-color: #c084fc; --gem-deep: #4c1d95; }
+.soul-gem-crest--mami   { --gem-color: #fde047; --gem-deep: #b45309; }
+
+.polaroid-cutout {
+  position: relative;
+  padding: 10px 10px 22px;
+  background: rgba(255, 252, 246, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 8px;
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+  transform: rotate(var(--tilt, -1.1deg));
+  transition: transform 0.26s var(--spring-ease);
+}
+
+.polaroid-cutout::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 72px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 244, 214, 0.34);
+  border-inline: 1px dashed rgba(255, 255, 255, 0.42);
+  clip-path: polygon(4% 0%, 97% 4%, 100% 96%, 0% 92%);
+}
+
+.polaroid-cutout:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.polaroid-cutout img {
+  width: 100%;
+  border-radius: 4px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.polaroid-cutout figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+/* Subtema 2A: Madoka (/sobre/) — Soul Gem Rosa + Laço de Fita */
+body[data-theme="madoka"][data-subtheme="madoka"] {
+  --world-accent: #f9a8d4;
+  --world-accent-alt: #fde68a;
+  --world-glow: rgba(249, 168, 212, 0.32);
+  --wallpaper-vignette: inset 0 4px 110px 130px rgba(249, 168, 212, 0.22);
+}
+
+.madoka-hero-crest {
+  top: 22px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.madoka-bow-ribbon {
+  position: relative;
+  display: inline-block;
+  width: 58px;
+  height: 36px;
+}
+
+.madoka-bow-ribbon::before,
+.madoka-bow-ribbon::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  width: 28px;
+  height: 22px;
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.85), rgba(244, 114, 182, 0.32));
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: 0 4px 14px rgba(244, 114, 182, 0.35);
+}
+
+.madoka-bow-ribbon::before {
+  left: 0;
+  border-radius: 14px 4px 14px 4px;
+  transform: rotate(-10deg);
+}
+
+.madoka-bow-ribbon::after {
+  right: 0;
+  border-radius: 4px 14px 4px 14px;
+  transform: rotate(10deg);
+}
+
+/* Subtema 2B: Sayaka & Kyoko (/sobre/gostos/) — Vitral de Catedral + Dual Soul Gems */
+body[data-theme="madoka"][data-subtheme="sayaka-kyoko"] {
+  --world-accent: #38bdf8;
+  --world-accent-alt: #fb7185;
+  --world-glow: rgba(56, 189, 248, 0.28);
+  --wallpaper-vignette:
+    inset 110px 0 130px -40px rgba(56, 189, 248, 0.24),
+    inset -110px 0 130px -40px rgba(251, 113, 133, 0.24);
+}
+
+.dual-soulgem-crest {
+  top: 22px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stained-glass-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.stained-glass-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  background:
+    conic-gradient(
+      from 28deg at 90% 16%,
+      rgba(56, 189, 248, 0.58) 0deg 52deg,
+      rgba(255, 255, 255, 0.26) 52deg 54deg,
+      transparent 54deg 132deg,
+      rgba(251, 113, 133, 0.58) 132deg 192deg,
+      rgba(255, 255, 255, 0.26) 192deg 194deg,
+      transparent 194deg 360deg
+    ),
+    repeating-linear-gradient(
+      118deg,
+      transparent 0 46px,
+      rgba(255, 255, 255, 0.20) 46px 47.5px
+    );
+}
+
+/* Subtema 2C: Homura (/sobre/setup/) — Escudo Relógio + Engrenagens Giratórias */
+body[data-theme="madoka"][data-subtheme="homura"] {
+  --world-accent: #c084fc;
+  --world-accent-alt: #e2e8f0;
+  --world-glow: rgba(192, 132, 252, 0.30);
+  --wallpaper-vignette: inset 0 4px 120px 140px rgba(88, 28, 135, 0.28);
+}
+
+.homura-clock-crest {
+  top: 22px;
+  right: 28px;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(192, 132, 252, 0.56);
+  background:
+    repeating-conic-gradient(
+      from -3deg,
+      rgba(226, 232, 240, 0.65) 0deg 6deg,
+      transparent 6deg 30deg
+    );
+  box-shadow:
+    0 0 28px rgba(192, 132, 252, 0.32),
+    inset 0 0 0 8px rgba(14, 10, 26, 0.72);
+}
+
+.homura-gear-backdrop {
+  position: absolute;
+  right: -70px;
+  top: -40px;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.42;
+  background:
+    radial-gradient(circle, transparent 48%, rgba(192, 132, 252, 0.9) 49% 51%, transparent 52%),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(226, 232, 240, 0.75) 0deg 8deg,
+      transparent 8deg 22.5deg
+    );
+  -webkit-mask: radial-gradient(circle, transparent 34%, #000 35% 74%, transparent 75%);
+  mask: radial-gradient(circle, transparent 34%, #000 35% 74%, transparent 75%);
+  animation: slowSpin 78s linear infinite reverse;
+}
+
+/* Subtema 2D: Mami (/sobre/conquistas/) — Fitas Douradas Tiro Finale + Soul Gem */
+body[data-theme="madoka"][data-subtheme="mami"] {
+  --world-accent: #f5cf68;
+  --world-accent-alt: #fef08a;
+  --world-glow: rgba(245, 207, 104, 0.30);
+  --wallpaper-vignette: inset 0 4px 110px 130px rgba(245, 207, 104, 0.22);
+}
+
+.mami-tiro-crest {
+  top: 22px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mami-ribbon-band {
+  position: relative;
+  overflow: hidden;
+}
+
+.mami-ribbon-band::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: 78px;
+  width: 190px;
+  height: 22px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(254, 240, 138, 0.78), rgba(245, 207, 104, 0.44) 68%, transparent) top / 100% 8px no-repeat,
+    linear-gradient(90deg, transparent, rgba(245, 207, 104, 0.56) 35%, rgba(254, 240, 138, 0.24)) bottom / 85% 6px no-repeat;
+  clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 5% 50%);
+  filter: drop-shadow(0 0 10px rgba(245, 207, 104, 0.35));
+}
+
+/* ==========================================================================
+   3. GOSICK (/projetos/) — Biblioteca St. Marguerite: Selo de Cera + Filigranas
+   ========================================================================== */
+
+body[data-theme="gosick"] {
+  --world-accent: #e5b85c;
+  --world-accent-alt: #fde68a;
+  --world-glow: rgba(229, 184, 92, 0.28);
+  --wallpaper-vignette: inset 0 4px 120px 140px rgba(92, 58, 22, 0.34);
+}
+
+.gosick-library-hero {
+  overflow: hidden;
+}
+
+.gosick-wax-seal {
+  top: 22px;
+  right: 26px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 32% 28%, #b91c1c, #7f1d1d 68%, #450a0a 100%);
+  border: 2px dashed rgba(253, 230, 138, 0.68);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    inset 0 2px 6px rgba(254, 240, 138, 0.35),
+    0 0 0 4px rgba(127, 29, 29, 0.55);
+  font-family: var(--font-display);
+  color: #fde68a;
+  transform: rotate(-8deg);
+}
+
+.gosick-wax-seal span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.gosick-wax-seal small {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.gosick-dossier-grid {
+  counter-reset: gosick-case;
+}
+
+.gosick-case {
+  position: relative;
+  counter-increment: gosick-case;
+}
+
+.gosick-case-number::before {
+  content: "✦ CASO " counter(gosick-case, decimal-leading-zero) " ✦";
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--world-accent);
+}
+
+.gosick-case-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.gosick-filigree-corners::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: calc(var(--radius-sheet-md) - 10px);
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 0 0 / 34px 2px no-repeat,
+    linear-gradient(to bottom, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 0 0 / 2px 34px no-repeat,
+    linear-gradient(to left, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 100% 0 / 34px 2px no-repeat,
+    linear-gradient(to bottom, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 100% 0 / 2px 34px no-repeat,
+    linear-gradient(to right, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 0 100% / 34px 2px no-repeat,
+    linear-gradient(to top, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 0 100% / 2px 34px no-repeat,
+    linear-gradient(to left, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 100% 100% / 34px 2px no-repeat,
+    linear-gradient(to top, rgba(229, 184, 92, 0.88) 24px, transparent 24px) 100% 100% / 2px 34px no-repeat;
+}
+
+/* ==========================================================================
+   4. MADE IN ABYSS (/blog/) — Cartografia de Orth + Altímetro Fino & Preciso
+   ========================================================================== */
+
+body[data-theme="abyss"] {
+  --world-accent: #5eead4;
+  --world-accent-alt: #f59e0b;
+  --world-glow: rgba(94, 234, 212, 0.28);
+  --abyss-depth: 0;
+  --whistle-red: #ef4444;
+  --whistle-blue: #3b82f6;
+  --whistle-moon: #a855f7;
+  --whistle-black: #94a3b8;
+  --whistle-white: #f8fafc;
+}
+
+body[data-theme="abyss"] .world-ambience::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  opacity: 0.20;
+  background:
+    repeating-radial-gradient(
+      ellipse 72% 58% at 50% 42%,
+      transparent 0 42px,
+      rgba(94, 234, 212, 0.55) 42px 43.5px,
+      transparent 43.5px 90px
+    );
+}
+
+.abyss-cartography-hero {
+  overflow: hidden;
+}
+
+.abyss-compass-crest {
+  top: 20px;
+  right: 26px;
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+}
+
+.abyss-compass-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(94, 234, 212, 0.62);
+  box-shadow:
+    0 0 18px rgba(94, 234, 212, 0.24),
+    inset 0 0 0 7px rgba(245, 158, 11, 0.14);
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(245, 158, 11, 0.65) 0deg 3deg,
+      transparent 3deg 45deg
+    );
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 59%);
+  mask: radial-gradient(circle, transparent 58%, #000 59%);
+}
+
+.abyss-compass-star {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #5eead4, #f59e0b);
+  clip-path: polygon(
+    50% 0%, 60% 40%, 100% 50%, 60% 60%,
+    50% 100%, 40% 60%, 0% 50%, 40% 40%
+  );
+  filter: drop-shadow(0 0 10px rgba(94, 234, 212, 0.55));
+}
+
+/* Altímetro Fino Lateral (readout compacto acima do tubo de 24px, fora da área dos cards) */
+.abyss-altimeter {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.abyss-altimeter__readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 6px;
+  border-radius: 12px;
+  min-height: 0;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.abyss-altimeter__meters {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--world-accent);
+  white-space: nowrap;
+}
+
+.abyss-altimeter__whistle {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  line-height: 1.2;
+  color: var(--ink-muted);
+}
+
+.abyss-altimeter__tube {
+  width: 22px;
+  height: min(46vh, 290px);
+  padding: 12px 0;
+  border-radius: 999px;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.abyss-altimeter__rail {
+  position: relative;
+  width: 3px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--whistle-red) 0% 18%,
+    var(--whistle-blue) 18% 36%,
+    var(--whistle-moon) 36% 58%,
+    var(--whistle-black) 58% 80%,
+    var(--whistle-white) 80% 100%
+  );
+}
+
+.abyss-altimeter__rail::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.24) 0 1px,
+    transparent 1px 20px
+  );
+  pointer-events: none;
+}
+
+.abyss-altimeter__needle {
+  position: absolute;
+  left: 50%;
+  top: calc(6px + var(--abyss-depth, 0) * (100% - 12px));
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ef4444;
+  box-shadow:
+    0 0 12px var(--world-accent),
+    0 0 0 2px rgba(8, 10, 18, 0.85);
+  transition: top 0.08s linear, background-color 0.25s ease;
+}
+
+/* ==========================================================================
+   5. K-ON! (/contato/) — Houkago Tea Time: Pauta Musical + Fita Cassete C-60
+   ========================================================================== */
+
+body[data-theme="kon"] {
+  --world-accent: #fb923c;
+  --world-accent-alt: #fde68a;
+  --world-glow: rgba(251, 146, 60, 0.30);
+  --wallpaper-vignette:
+    inset 0 -100px 140px -20px rgba(251, 146, 60, 0.24),
+    inset 0 40px 120px rgba(244, 63, 94, 0.14);
+}
+
+.kon-tea-hero {
+  overflow: hidden;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 12px,
+      rgba(253, 230, 138, 0.09) 12px 13px
+    );
+  background-size: 100% 66px;
+  background-position: right top;
+  background-repeat: no-repeat;
+}
+
+.kon-music-ornament {
+  top: 24px;
+  right: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 44px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(12, 8, 6, 0.42);
+  border: 1px solid rgba(253, 230, 138, 0.36);
+}
+
+.kon-music-ornament span {
+  width: 5px;
+  border-radius: 99px;
+  background: linear-gradient(to top, #fb923c, #fde68a);
+  box-shadow: 0 0 8px rgba(251, 146, 60, 0.55);
+}
+
+.kon-music-ornament span:nth-child(1) { height: 14px; }
+.kon-music-ornament span:nth-child(2) { height: 28px; }
+.kon-music-ornament span:nth-child(3) { height: 20px; }
+.kon-music-ornament span:nth-child(4) { height: 32px; }
+.kon-music-ornament span:nth-child(5) { height: 16px; }
+
+.cassette-shell {
+  position: relative;
+  border-radius: 34px;
+  padding: clamp(22px, 3vw, 30px);
+}
+
+/* 4 parafusos nos cantos da fita cassete C-60 */
+.cassette-shell::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.52) 0 3px, rgba(0, 0, 0, 0.55) 3.5px 5.5px, transparent 6px) 0 0 / 14px 14px no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.52) 0 3px, rgba(0, 0, 0, 0.55) 3.5px 5.5px, transparent 6px) 100% 0 / 14px 14px no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.52) 0 3px, rgba(0, 0, 0, 0.55) 3.5px 5.5px, transparent 6px) 0 100% / 14px 14px no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.52) 0 3px, rgba(0, 0, 0, 0.55) 3.5px 5.5px, transparent 6px) 100% 100% / 14px 14px no-repeat;
+}
+
+.cassette-label {
+  border-radius: 20px;
+  padding: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 244, 224, 0.16) 0 44px,
+    rgba(251, 146, 60, 0.62) 44px 48px,
+    rgba(244, 63, 94, 0.48) 48px 52px,
+    rgba(253, 230, 138, 0.30) 52px 54px,
+    rgba(255, 255, 255, 0.04) 54px 100%
+  );
+  border: 1px solid rgba(255, 237, 213, 0.22);
+}
+
+.cassette-label__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.cassette-side-tag {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #fde68a;
+}
+
+.cassette-reels {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 280px;
+  margin: 20px auto 4px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background:
+    linear-gradient(to right, transparent 22%, rgba(120, 53, 15, 0.45) 26%, rgba(120, 53, 15, 0.45) 74%, transparent 78%),
+    rgba(8, 6, 12, 0.68);
+  border: 1px solid rgba(253, 230, 138, 0.26);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+.cassette-reel {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 20%, transparent 21%),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(253, 230, 138, 0.65) 0deg 22deg,
+      transparent 22deg 60deg
+    );
+  border: 2px solid rgba(253, 230, 138, 0.42);
+  box-shadow: 0 0 0 5px rgba(146, 64, 14, 0.34);
+}
+
+.cassette-shell:hover .cassette-reel {
+  animation: slowSpin 6s linear infinite;
+}
+
+.cassette-trap {
+  width: min(64%, 340px);
+  height: 20px;
+  margin: 18px auto -28px;
+  background:
+    radial-gradient(circle at 26% 58%, rgba(255, 255, 255, 0.35) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 74% 58%, rgba(255, 255, 255, 0.35) 0 3px, transparent 3.5px),
+    rgba(0, 0, 0, 0.42);
+  border-top: 1px solid rgba(255, 237, 213, 0.24);
+  clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+}
+
+/* ==========================================================================
+   6. EXECUTIVE (/contrate-me.html) — ZERO ANIME, Obsidiana & Safira
+   ========================================================================== */
+
+body[data-theme="executive"] {
+  --world-accent: #93c5fd;
+  --world-accent-alt: #e2e8f0;
+  --world-glow: rgba(56, 189, 248, 0.16);
+  --wallpaper-scrim: rgba(4, 7, 13, 0.84);
+  --wallpaper-vignette: inset 0 0 180px 40px rgba(2, 6, 14, 0.72);
+  --glass-sheet-bg: rgba(13, 18, 30, 0.62);
+  --glass-sheet-blur: blur(22px) saturate(125%);
+  --glass-pill-bg: rgba(15, 23, 42, 0.64);
+  --glass-pill-bg-hover: rgba(30, 41, 59, 0.78);
+  --glass-angular-stroke: conic-gradient(
+    from 90deg,
+    rgba(226, 232, 240, 0.22) 0deg,
+    rgba(147, 197, 253, 0.48) 43deg,
+    rgba(255, 255, 255, 0.03) 133deg,
+    rgba(226, 232, 240, 0.44) 223deg,
+    rgba(255, 255, 255, 0.03) 313deg,
+    rgba(226, 232, 240, 0.22) 360deg
+  );
+}
+
+body[data-theme="executive"] .world-ambience::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 34% at 18% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 30% at 84% 78%, rgba(148, 163, 184, 0.10) 0%, transparent 70%);
+}
+
+body[data-theme="executive"] .world-ambience::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(226, 232, 240, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes twinkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .abyss-altimeter {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .theme-ornament,
+  .chuunibyou-sparkle {
+    transform: scale(0.76);
+    transform-origin: top right;
+  }
+
+  .chuunibyou-sparkle--b {
+    display: none;
+  }
+
+  .mami-ribbon-band::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mabinogion-ring,
+  .homura-gear-backdrop,
+  .chuunibyou-sparkle,
+  .cassette-shell:hover .cassette-reel {
+    animation: none !important;
+  }
+}

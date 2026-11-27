@@ -7,7 +7,7 @@
     <title>Downloads — Desbloqueio Epson XP-241 | @webglossdev</title>
     <meta name="description"
         content="Página de downloads do tutorial para desbloquear a Epson XP-241 para usar cartuchos reutilizáveis. Firmware .bin, Driver XP-243, Neoprogrammer e mais.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -39,6 +39,69 @@
             --font-display: 'Cinzel', 'Georgia', serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+            /* Liquid Glass Optics (/links — Figma Group 29 + expo-glass-effect) */
+            --figma-angular-stroke: conic-gradient(
+                from 90deg,
+                rgba(255, 255, 255, 0.26) 0deg,
+                rgba(255, 255, 255, 0.54) 43deg,
+                rgba(255, 255, 255, 0.04) 133deg,
+                rgba(255, 255, 255, 0.52) 223deg,
+                rgba(255, 255, 255, 0.04) 313deg,
+                rgba(255, 255, 255, 0.26) 360deg
+            );
+            --figma-angular-stroke-hover: conic-gradient(
+                from 90deg,
+                rgba(255, 255, 255, 0.40) 0deg,
+                rgba(255, 255, 255, 0.74) 43deg,
+                rgba(255, 255, 255, 0.08) 133deg,
+                rgba(255, 255, 255, 0.72) 223deg,
+                rgba(255, 255, 255, 0.08) 313deg,
+                rgba(255, 255, 255, 0.40) 360deg
+            );
+            --glass-light-surface: rgba(255, 255, 255, 0.08);
+            --glass-dark-pill: rgba(0, 0, 0, 0.28);
+            --glass-overlay-surface: rgba(16, 13, 28, 0.44);
+            --glass-hover-surface: rgba(255, 255, 255, 0.14);
+            --figma-glass-shadows:
+                -1.86px -1.73px 12px -8px rgba(0, 0, 0, 0.18),
+                -11.15px -10.39px 48px -12px rgba(0, 0, 0, 0.18),
+                inset 1.22px 1.13px 4.62px rgba(255, 255, 255, 0.16),
+                inset 2.15px 2px 9.24px rgba(255, 255, 255, 0.14);
+            --figma-box-shadows:
+                -2.18px -2.03px 14.05px -9.37px rgba(0, 0, 0, 0.20),
+                -13.05px -12.17px 56.2px -14.05px rgba(0, 0, 0, 0.22),
+                inset 1.43px 1.33px 5.41px rgba(255, 255, 255, 0.18),
+                inset 2.51px 2.34px 10.82px rgba(255, 255, 255, 0.14);
+            --figma-hover-shadows:
+                0 10px 28px -6px rgba(0, 0, 0, 0.42),
+                inset 1.5px 1.5px 6px rgba(255, 255, 255, 0.28),
+                inset 2.5px 2.3px 12px rgba(255, 255, 255, 0.20);
+            --glass-blur-light: blur(10px) saturate(150%) brightness(1.07);
+            --glass-blur-dark: blur(9px) saturate(135%);
+            --glass-blur-elevated: blur(32px) saturate(165%) brightness(1.06);
+        }
+
+        :where(
+            .abyss-nav,
+            .dl-blog-link,
+            .dl-card,
+            .dl-source-link
+        )::before {
+            content: '';
+            position: absolute;
+            inset: -0.6px;
+            border-radius: inherit;
+            padding: 1.3px;
+            background: var(--glass-rim-stroke, var(--figma-angular-stroke));
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            mix-blend-mode: plus-lighter;
+            pointer-events: none;
+            z-index: 3;
         }
 
         *,
@@ -142,19 +205,22 @@
            ========================================== */
         .abyss-nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(820px, calc(100% - 24px));
             z-index: 1000;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 24px;
-            height: 52px;
-            background: rgba(10, 4, 24, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
+            padding: 0 22px;
+            height: 48px;
+            border-radius: 9999px;
+            background: var(--glass-overlay-surface);
+            backdrop-filter: var(--glass-blur-elevated);
+            -webkit-backdrop-filter: var(--glass-blur-elevated);
+            border: none;
+            box-shadow: var(--figma-box-shadows);
         }
 
         .nav-back {
@@ -278,6 +344,8 @@
            BLOG POST LINK BUTTON
            ========================================== */
         .dl-blog-link {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -285,21 +353,25 @@
             font-size: 0.88rem;
             font-weight: 500;
             color: var(--cyan-glow);
-            background: rgba(125, 211, 252, 0.06);
-            border: 1px solid rgba(125, 211, 252, 0.2);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            --glass-rim-stroke: linear-gradient(135deg, rgba(125, 211, 252, 0.55), rgba(255, 255, 255, 0.2), rgba(125, 211, 252, 0.35));
+            box-shadow: var(--figma-glass-shadows);
             border-radius: 12px;
             padding: 10px 22px;
             cursor: pointer;
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
             text-decoration: none;
         }
 
         .dl-blog-link:hover {
-            background: rgba(125, 211, 252, 0.12);
-            border-color: rgba(125, 211, 252, 0.4);
+            background: var(--glass-hover-surface);
+            --glass-rim-stroke: var(--figma-angular-stroke-hover);
             color: #a5e4ff;
             transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(125, 211, 252, 0.1);
+            box-shadow: var(--figma-hover-shadows), 0 4px 20px rgba(125, 211, 252, 0.14);
         }
 
         .dl-blog-link .link-icon {
@@ -310,8 +382,10 @@
            WARNING CARD
            ========================================== */
         .dl-warning {
-            background: rgba(251, 191, 36, 0.04);
-            border: 1px solid rgba(251, 191, 36, 0.2);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: 1px solid rgba(251, 191, 36, 0.22);
             border-left: 3px solid var(--amber-glow);
             border-radius: 0 12px 12px 0;
             padding: 16px 20px;
@@ -319,6 +393,7 @@
             font-size: 0.88rem;
             color: var(--text-secondary);
             line-height: 1.6;
+            box-shadow: var(--figma-glass-shadows);
         }
 
         .dl-warning strong {
@@ -355,14 +430,16 @@
            DOWNLOAD CARD — Collapsible
            ========================================== */
         .dl-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            position: relative;
+            background: var(--glass-light-surface);
+            border: none;
             border-radius: 16px;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.35s ease;
             animation: card-appear 0.5s ease-out both;
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: var(--glass-blur-light);
+            -webkit-backdrop-filter: var(--glass-blur-light);
+            box-shadow: var(--figma-box-shadows);
         }
 
         .dl-card:nth-child(1) {
@@ -394,7 +471,9 @@
         }
 
         .dl-card:hover {
-            border-color: var(--border-hover);
+            --glass-rim-stroke: var(--figma-angular-stroke-hover);
+            background: var(--glass-hover-surface);
+            box-shadow: var(--figma-hover-shadows);
         }
 
         .dl-card-btn {
@@ -503,26 +582,31 @@
         }
 
         .dl-source-link {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             gap: 10px;
             padding: 12px 16px;
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--border);
+            background: var(--glass-dark-pill);
+            backdrop-filter: var(--glass-blur-dark);
+            -webkit-backdrop-filter: var(--glass-blur-dark);
+            border: none;
+            box-shadow: var(--figma-glass-shadows);
             border-radius: 10px;
             color: var(--text-primary);
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 500;
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
         }
 
         .dl-source-link:hover {
-            background: rgba(212, 165, 116, 0.08);
-            border-color: var(--border-hover);
+            background: var(--glass-hover-surface);
+            --glass-rim-stroke: linear-gradient(135deg, rgba(212, 165, 116, 0.65), rgba(255, 255, 255, 0.25), rgba(240, 201, 135, 0.55));
             color: var(--gold-bright);
             transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--figma-hover-shadows);
         }
 
         .dl-source-link .source-icon {
@@ -959,7 +1043,7 @@
                         type: 'image',
                         options: {
                             image: {
-                                src: '/assets/estrelas.svg',
+                                src: '/assets/svg/estrelas.svg',
                                 width: 32,
                                 height: 32,
                                 replaceColor: false

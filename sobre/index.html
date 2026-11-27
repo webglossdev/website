@@ -2,1952 +2,336 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre Mim | Leonardo P. Soares</title>
-    <meta name="description"
-        content="Página 'Sobre Mim' de Leonardo. Quem sou eu, o que faço, hobbies e áreas de interesse.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Mim · Autobiografia &amp; Mural | Leonardo P. Soares</title>
+  <meta name="description" content="Quem eu sou, minha curiosidade teimosa e um mural aberto para deixar um recado." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
 
-    <!-- Script síncrono anti-FOUC (Prevenção de flash de tema) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light', 'light-theme');
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
         }
-    </script>
+      } catch (e) { }
+    })();
+  </script>
 
-    <!-- Fontes Google Otimizadas (display=swap, zero CLS) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body data-theme="madoka">
+<body data-theme="madoka" data-subtheme="madoka" data-bg-key="sobre">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-    <div class="content-wrapper">
-        <header class="hero glass-panel">
-            <h1>Sobre Mim</h1>
-            <p class="subtitle">Um pouco mais sobre quem eu sou, o que gosto de fazer e meus contratos com a tecnologia.
-                <svg class="anime-icon" style="color: var(--accent-rose);" aria-hidden="true">
-                    <use href="#icon-soulgem-madoka"></use>
-                </svg>
+  <main id="main-content" class="page-stage">
+    <!-- layout.js injeta automaticamente #sobre-subnav aqui com as 4 salas -->
+
+    <header class="glass-sheet room-hero inu-curry-collage madoka-bow-hero">
+      <div class="theme-ornament madoka-hero-crest" aria-hidden="true">
+
+      </div>
+      <h1 class="glass-title">Sobre Mim</h1>
+      <p class="glass-copy" style="max-width: 64ch;">
+        Quem eu sou além dos projetos: da curiosidade teimosa de criança ao meu jeito de estudar, pensar sistemas,
+        analisar histórias e desenhar ferramentas úteis no Rio de Janeiro.
+      </p>
+      <div class="inu-ribbon-trim" aria-hidden="true"></div>
+    </header>
+
+    <div class="sobre-editorial-grid">
+      <!-- COLUNA PRINCIPAL: Autobiografia Completa + Bússola Pessoal (Obsidian Vault + Voz Autoral) -->
+      <article class="glass-sheet inu-curry-collage">
+        <div class="interview-open-list">
+          <section class="interview-block">
+            <h2>Quem sou eu?</h2>
+            <p>
+              Eu sou o Leonardo, moro no RJ. A área da tecnologia me intriga muito, desejo aprender tudo sobre, mesmo
+              que seja difícil,
+              afinal, quem é curioso também é muito teimoso! Minha curiosidade é algo bom e ruim: é bom porque me faz
+              querer aprender coisas novas,
+              saber mais sobre algo e melhorar no geral; ruim porque me enche de interesses enquanto já estou cheio de
+              tarefas.
             </p>
-        </header>
+          </section>
 
-        <!-- Quem sou eu -->
-        <section class="about-section glass-card" style="max-width: 900px;">
-            <h2><svg class="anime-icon" style="color: var(--accent-rose);" aria-hidden="true">
-                    <use href="#icon-soulgem-madoka"></use>
-                </svg> Quem sou eu?</h2>
-            <p>Eu sou o Leonardo, moro no RJ e a área da tecnologia me intriga muito, desejo
-                aprender tudo sobre, mesmo que seja difícil, afinal, quem é curioso também é muito teimoso! <br> Minha
-                curiosidade é algo bom e ruim, é bom porque me faz querer aprender coisas novas, saber mais sobre algo e
-                melhorar no geral, ruim porque me enche de coisas que quero aprender e me aprofundar enquanto já estou
-                cheio de tarefas.</p>
+          <section class="interview-block">
+            <h2>Da Arquitetura de Casas à Arquitetura de Sistemas</h2>
+            <p>
+              Quando criança, meu sonho era ser arquiteto para projetar casas que fossem lugares mais felizes de se
+              viver.
+              Quando descobri a programação e a eletrônica, o instinto continuou idêntico — só mudou de material:
+              projetar estruturas úteis para resolver dores reais.
+              Sofri para achar datas de olimpíadas? Fiz o <strong>Calendário Olímpico</strong>. Queria organizar
+              estudos, ferramentas cívicas e serviços técnicos sem burocracia? Desenhei sistemas abertos e este próprio
+              site.
+            </p>
+            <blockquote class="quote-ribbon">
+              <p>“Anotar tudo — toda ideia, pensamento, frustração, alegria, absolutamente tudo — porque sempre será
+                útil.”</p>
+              <cite>Conselho do meu avô — motivo pelo qual mantenho meu cofre pessoal de notas.</cite>
+            </blockquote>
+          </section>
 
+          <section class="interview-block">
             <h2>O que me interessa em Tecnologia?</h2>
-            <p>No momento o meu foco é em Engenharia da Computação e Elétrica (sim, elétrica porque tem relação com tech
-                e eu achei interessante). </p>
+            <p>
+              No momento meu foco principal une Engenharia da Computação, Software e Eletrônica/Elétrica. Isso junta
+              tudo que mexo no dia a dia:
+              montagem e reparo físico em bancada com multímetro e gravadora EEPROM, sistemas Linux/Windows Server,
+              HomeLab 24/7, redes privadas com Zero Trust e tailscale, Machine Learning, etc.
+            </p>
+          </section>
 
-
+          <section class="interview-block">
             <h2>Interesse só nisso?</h2>
-            <p>Não, não é só isso que me interessa. Recentemente descobri que tenho muito interesse por histórias, saber
-                o que o autor queria passar pro espectador, como ele fez isso, dentre outras coisas desse tema. Também
-                me interesso por finanças e economia, Matemática e outras coisas parecidas.</p>
+            <p>
+              Nem perto disso. Achei <strong>narratologia e escrita</strong> intrigantes também — entender o que o
+              autor queria passar,
+              como a câmera, o <em>mise-en-scène</em> e as regras internas do mundo que constroem peso emocional. Também
+              estudo economia e finanças públicas, direito e urbanismo, política brasileira
+              , psicologia comportamental e Matemática; esse pois a pandemia me prejudicou muito, e é minha matéria
+              favorita.
+            </p>
+          </section>
 
+          <section class="interview-block">
             <h2>De onde vem sua criatividade?</h2>
-
-            <p>Sinceramente, eu não faço a mínima ideia. Nunca li um livro na minha vida (Ainda! Eu ainda não li, mas
-                quero achar algo que eu me interesse em ler.) Se eu tivesse que adivinhar eu diria que foi por causa de
-                desenhos na
-                televisão ou a criatividade só veio depois da puberdade quando comecei a assistir animes e ler
-                artigos e blogs na internet, mesmo que não seja algo tão frequente.</p>
-        </section>
-
-        <!-- O que eu faço offline -->
-        <section class="about-section" style="max-width: 900px; margin: 0 auto;">
-            <div class="section-header">
-                <h2 class="section-title" style="margin-top: 48px;"><svg class="anime-icon"
-                        style="color: var(--accent-rose);">
-                        <use href="#icon-ribbon-bow"></use>
-                    </svg> O que eu faço offline (ou quase)</h2>
-            </div>
-
-            <div class="hobby-grid">
-                <div class="hobby-card">
-                    <img src="/assets/elec.jpeg" alt="Consertando eletrônicos" class="hobby-card-img" loading="lazy">
-                    <div class="hobby-card-body">
-                        <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                                <use href="#icon-madoka-arrow"></use>
-                            </svg> Consertar e Modificar Eletrônicos</h3>
-                        <p>Nossa, só de pensar em abrir algo pra consertar e ficar horas medindo coisa com multímetro só
-                            pro problema ser algo banal me deixa ansioso pra começar. Se me pedem pra modificar algo
-                            então? Vixe, fico maluco pra fazer.</p>
-                    </div>
-                </div>
-
-                <div class="hobby-card">
-                    <img src="/assets/davinci-resolve.jpg" alt="DaVinci Resolve" class="hobby-card-img" loading="lazy">
-                    <div class="hobby-card-body">
-                        <h3><svg class="anime-icon" style="color: var(--accent-lilac);">
-                                <use href="#icon-musical-note"></use>
-                            </svg> Edição Audiovisual</h3>
-                        <p>Tenho alguns vídeos pra editar no Davinci Resolve 20 porque me interesso em edição e criação
-                            de roteiros, "Não começou por que? Teu canal tá Vazio.". <br>Bom, parte disso é porque minha
-                            GPU quebrou e sem ela não consigo usar o software de edição que estava acostumado a usar, a
-                            outra parte é preguiça de aprender outro software de edição pra usar (mas tenho vídeos pro
-                            youtube sendo produzidos no momento!).</p>
-                    </div>
-                </div>
-
-                <div class="hobby-card">
-                    <img src="/assets/osu.jpg" alt="Gaming" class="hobby-card-img" loading="lazy">
-                    <div class="hobby-card-body">
-                        <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                                <use href="#icon-soulgem-sayaka"></use>
-                            </svg> Jogatina</h3>
-                        <p>Gosto de jogar OSU! (não acredito que jogo isso há três anos e continuo viciado), e qualquer
-                            outro jogo se eu estiver com meus amigos. <br> 'Ninguém é de ferro né? Tem que deixar o mlk
-                            ter
-                            seu tempo de jogar.'</p>
-                    </div>
-                </div>
-
-                <div class="hobby-card">
-                    <img src="/assets/onia.webp"
-                        alt="ONIA" class="hobby-card-img" loading="lazy">
-                    <div class="hobby-card-body">
-                        <h3><svg class="anime-icon" style="color: var(--accent-gold);">
-                                <use href="#icon-soulgem-mami"></use>
-                            </svg> Estudar para Olimpíadas</h3>
-                        <p>SÓ depois de estudar o que precisar! (e jogar também né). Mas estudo para aquelas com temas
-                            relacionados à tecnologia, como: ONIA, OBI, OBICT, etc.</p>
-                    </div>
-                </div>
-
-                <div class="hobby-card">
-                    <img src="/assets/vscode-minimap.png" alt="Programação" class="hobby-card-img" loading="lazy">
-                    <div class="hobby-card-body">
-                        <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                                <use href="#icon-pocky-sticks"></use>
-                            </svg> Tempo ""Livre""</h3>
-                        <p>Tire os estudos escolares da minha rotina e você vai ver que ainda tô estudando algo só pela
-                            diversão mesmo, fazendo algum projeto pra guardar e nunca mais ver e também jogando (afinal,
-                            não posso perder minha classificação no jogo né kk).</p>
-                    </div>
-                </div>
-
-                <div class="hobby-card">
-                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600" alt="Aprender Sempre"
-                        class="hobby-card-img" loading="lazy">
-                    <div class="hobby-card-body">
-                        <h3><svg class="anime-icon" style="color: var(--accent-lilac);">
-                                <use href="#icon-soulgem-homura"></use>
-                            </svg> Consumindo conteúdo</h3>
-                        <p>Não podia faltar né? Obviamente no kit jovem do século XXI não podia faltar: Youtube,
-                            Instagram, etc. Não curto muito vídeos curtos, mas assisto de vez em quando. Também vejo
-                            animes, com baixa frequência, mas ainda vejo.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- O que eu sei fazer (Habilidades) -->
-        <section class="about-section glass-card" style="max-width: 900px; margin-top: 48px;">
-            <h2><svg class="anime-icon" style="color: var(--accent-rose);">
-                    <use href="#icon-soulgem-madoka"></use>
-                </svg> O que eu sei fazer</h2>
-            <div class="stack-grid">
-                <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                        <use href="#icon-madoka-arrow"></use>
-                    </svg> Hardware & Reparos</h3>
-                <div class="stack-bubble">
-                    <h3>Montagem e Manutenção de PCs</h3>
-                    <p>Sei montar desktops e fazer a manutenção dos mesmos, sei também fazer manutenção em outros
-                        eletrônicos em geral. Posso modificar eletrônicos pra adicionar ou remover funções e detalhes.
-                    </p>
-                </div>
-
-
-                <h3><svg class="anime-icon" style="color: var(--accent-lilac);">
-                        <use href="#icon-soulgem-homura"></use>
-                    </svg> Software & Sistemas</h3>
-                <div class="stack-bubble">
-                    <h3>Instalação e gerenciamento de sistemas operacionais</h3>
-                    <p>Posso instalar windows, linux, macos (hackintosh também), e sei fazer gerenciamento do windows,
-                        seja em firewall, antivírus, GPO ou virtualização (windows em vhdx). Em Linux eu sei gerenciar
-                        firewall via ufw e recursos por Webmin.</p>
-                </div>
-                <div class="stack-bubble">
-                    <h3>Windows Avançado</h3>
-                    <p>Configuração avançada do Windows, incluindo IoT Enterprise LTSC, Hyper-V para
-                        virtualização a nível de kernel, e otimizações de performance.</p>
-                </div>
-                <div class="stack-bubble">
-                    <h3>Docker e Virtualização</h3>
-                    <p>Tenho contêineres no Docker Desktop do Windows, gerencio via ele e as vezes algumas coisas
-                        menores com a CLI no WSL.</p>
-                </div>
-
-                <div class="collapsible-hidden-area">
-                    <h3><svg class="anime-icon" style="color: var(--accent-cyan);">
-                            <use href="#icon-soulgem-sayaka"></use>
-                        </svg> Redes & Infraestrutura</h3>
-                    <div class="stack-bubble">
-                        <h3>Redes Privadas & VPN</h3>
-                        <p>Sei configurar uma rede privada de computadores com Tailscale, tenho a minha própria pra
-                            acessar meus serviços remotamente sem abrir portas públicas.</p>
-                    </div>
-                    <div class="stack-bubble">
-                        <h3>Reverse Proxy, SSL & DNS</h3>
-                        <p>Configuração de Nginx Proxy Manager com SSL, gerenciamento de subdomínios via FreeDNS,
-                            gerenciamento de domínios e túneis via Cloudflare e seu serviço ZeroTrust,
-                            deploy de websites estáticos com Vercel e integração deles via repositório no GitHub.</p>
-                    </div>
-
-                    <h3><svg class="anime-icon" style="color: var(--accent-gold);">
-                            <use href="#icon-soulgem-mami"></use>
-                        </svg> IA & Machine Learning</h3>
-                    <div class="stack-bubble">
-                        <h3>LLMs Locais & APIs</h3>
-                        <p>Execução de modelos de linguagem locais com Ollama e LMStudio. Integração com
-                            APIs como OpenRouter, Pollinations e Google AI Studio. Uso de MCP Servers com Docker. Setup
-                            e
-                            configuração bem básica do OpenClaw.</p>
-                    </div>
-                    <div class="stack-bubble">
-                        <h3>Geração de Imagens & Voz</h3>
-                        <p>Com Stable Diffusion, chatterbox, LuxTTS, Applio (RVC), e outros, mas faz tempo que não mexo
-                            com eles já que estou sem GPU.</p>
-                    </div>
-
-                    <h3><svg class="anime-icon" style="color: var(--accent-rose);">
-                            <use href="#icon-musical-note"></use>
-                        </svg> Audiovisual</h3>
-                    <div class="stack-bubble">
-                        <h3>Edição de Vídeo & Áudio</h3>
-                        <p>Edição intermediária de vídeo e áudio no DaVinci Resolve
-                            Design básico no Figma e Canva.</p>
-                    </div>
-                </div>
-            </div>
-
-            <button class="toggle-collapse-btn" onclick="toggleCollapse(this)">Mostrar mais <i
-                    class="fas fa-chevron-down"></i></button>
-        </section>
-
-        <!-- Ferramentas que utilizo -->
-        <section class="about-section glass-card" style="max-width: 900px; margin-top: 48px;">
-            <h2><svg class="anime-icon" style="color: var(--accent-rose);">
-                    <use href="#icon-madoka-arrow"></use>
-                </svg> Ferramentas que utilizo</h2>
-            <div class="stack-grid">
-                <div class="stack-bubble">
-
-                    <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
-                            alt="HTML5" class="tech-icon"> Front-end Web dev | HTML | CSS | JS</h3>
-                    <p>Aprendendo no Devclub a trilha Fullstack pra aprender front-end e melhorar no back-end. Me
-                        considero iniciante e uso agentes LLM pra ajudar com JS e CSS.</p>
-
-                </div>
-
-                <div class="collapsible-hidden-area">
-                    <div class="stack-bubble">
-                        <h3><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                alt="Python" class="tech-icon"> Python</h3>
-                        <p>Consigo ler de certa maneira scripts em Python, mas não escreve-los já que decidi adiar meu
-                            aprendizado dessa linguagem pra depois.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-
-                        <h3><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/bash-unix-shell-icon.png"
-                                alt="Bash" class="tech-icon"> Bash</h3>
-                        <p>Linguagem usada no Linux, sei o suficiente pra poder usar o sistema mas não o suficiente
-                            para criar scripts em bash.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-
-                        <h3><img src="/assets/oracle.svg" alt="Oracle" class="tech-icon"> Oracle Cloud VPS / Servidor
-                            Linux</h3>
-                        <p>Eu consigo criar, gerenciar e manter uma VPS com Linux (Distros baseadas em Debian),
-                            configurar a firewall do servidor e do sistema. (Usado nesse site anteriormente.)</p>
-                    </div>
-
-                    <div class="stack-bubble">
-
-                        <h3><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nginx-proxy-manager.svg"
-                                alt="Nginx Proxy Manager" class="tech-icon"> Nginx Proxy Manager</h3>
-                        <p>Consigo configurar Proxy Hosts e SSL no Nginx Proxy Manager, no futuro pretendo aprender
-                            todas as funções dele. (Usado nesse site anteriormente.)</p>
-                    </div>
-
-                    <div class="stack-bubble">
-
-                        <h3><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/webmin.svg"
-                                alt="Webmin" class="tech-icon"> Webmin</h3>
-                        <p>Usava para gerenciar o servidor via web junto com o website.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <span class="stack-badge">Usado no site</span>
-                        <h3><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/figma-icon.png"
-                                alt="Figma" class="tech-icon"> Figma</h3>
-                        <p>Sei fazer designs básicos no Figma como as estrelas flutuantes no fundo dessa página e minha
-                            logo
-                            do zero.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/canva-icon.svg"
-                                alt="Canva" class="tech-icon"> Canva</h3>
-                        <p>Sei fazer designs básicos no Canva e editar imagens.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://upload.wikimedia.org/wikipedia/commons/9/90/DaVinci_Resolve_17_logo.svg"
-                                alt="DaVinci" class="tech-icon"> DaVinci Resolve</h3>
-                        <p>Consigo fazer edição de vídeo intermediária no Davinci Resolve.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Audacity_Logo_nofilter.svg"
-                                alt="Audacity" class="tech-icon"> Audacity</h3>
-                        <p>Uso básico pra editar alguns áudios de maneira rápida.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <span class="stack-badge">Usado no site</span>
-                        <h3><img src="/assets/antigravity.svg" alt="Google Antigravity" class="tech-icon"> Google
-                            Antigravity
-                        </h3>
-                        <p>IDE que eu uso para codar, de vez em quando usando os agentes pra me ajudar com o código os
-                            fazer
-                            coisas simples e longas pra economizar tempo.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/PuTTY_Icon.svg/500px-PuTTY_Icon.svg.png"
-                                alt="PuTTY" class="tech-icon"> PuTTY</h3>
-                        <p>Uso para acessar minha VPS via SSH com private key sem senha.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-
-                        <h3><img src="https://www.svgrepo.com/show/353659/docker-icon.svg" alt="Docker"
-                                class="tech-icon">
-                            Docker</h3>
-                        <p>Uso para criar containers virtualizados para rodar alguns dos meus serviços e para
-                            facilitar o deploy dos mesmos.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://previews.123rf.com/images/saryuuu10/saryuuu102305/saryuuu10230500037/203682512-vpn-internet-icon-vpn-network-editable-vector.avif"
-                                alt="VPN" class="tech-icon"> VPNs | Tailscale | ZeroTier</h3>
-                        <p>Uso para gerir minha rede local privada e acessar meus serviços de qualquer lugar.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="/assets/playit.png" alt="Playit" class="tech-icon"> Playit.gg</h3>
-                        <p>Usava para expor serviços da minha rede local para a internet sem precisar configurar
-                            redirecionamento de portas.</p>
-                    </div>
-
-
-                    <div class="stack-bubble">
-                        <span class="stack-badge">Usado no site</span>
-                        <h3><img src="https://www.svgrepo.com/show/353564/cloudflare.svg" alt="Cloudflared"
-                                class="tech-icon">
-                            Cloudflared</h3>
-                        <p>Uso pra direcionar os projetos hosteados no meu workstation em casa por um tunnel pro meu
-                            domínio
-                            gerenciado pela cloudflare com proteção.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <span class="stack-badge">Usado no site</span>
-                        <h3><img src="https://www.svgrepo.com/show/353564/cloudflare.svg" alt="Cloudflared"
-                                class="tech-icon">
-                            Cloudflare Zero Trust</h3>
-                        <p>Uso nos meus sites e projetos pra proteção contra ataques ddos, esconder meu ip real do
-                            público e manter a página em cache caso o back-end caia fora do ar.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://wazuh.com/uploads/2025/06/monitoring-hyper-v-with-wazuh-logo.png"
-                                alt="Hyper-V" class="tech-icon"> Hyper-V</h3>
-                        <p>Ativado na minha máquina principal para rodar Linux e Windows ao mesmo tempo em nível 1 VT.
-                        </p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="/assets/MCP.svg" alt="MCP" class="tech-icon"> MCP Servers</h3>
-                        <p>Consigo integrar um servidor MCP à um LLM Local usando Docker MCP, seja com o Claude
-                            Desktop, Gemini CLI, Ollama/LMStudio ou à uma LLM externa com uma API local aberta pra web.
-                        </p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/lmstudio.png"
-                                alt="LMStudio" class="tech-icon"> LMStudio / Ollama</h3>
-                        <p>Uso para rodar LLMs locais na minha máquina e uso a API local para meus projetos,
-                            conectando meus modelos locais aos projetos.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/openrouter.png"
-                                alt="OpenRouter" class="tech-icon"> OpenRouter API</h3>
-                        <p>API que uso para colocar LLMs mais pesadas em meus projetos sem precisar do modelo
-                            localmente.</p>
-                    </div>
-
-                    <div class="stack-bubble">
-                        <h3><img src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-avatar/avatars/aistudio.webp"
-                                alt="Google AI Studio" class="tech-icon"> Google AI Studio</h3>
-                        <p>Tenho Google AI Plus, então por que não usar né.</p>
-                    </div>
-                </div>
-            </div>
-            <button class="toggle-collapse-btn" onclick="toggleCollapse(this)">Mostrar mais <i
-                    class="fas fa-chevron-down"></i></button>
-        </section>
-
-        <!-- Formação & Educação -->
-        <section class="about-section glass-card" style="max-width: 900px; margin-top: 48px;">
-            <h2><svg class="anime-icon" style="color: var(--accent-lilac);">
-                    <use href="#icon-soulgem-homura"></use>
-                </svg> Formação & Educação</h2>
-            <div class="formation-list">
-                <a href="https://pensi.com.br/" target="_blank" rel="noopener noreferrer">
-                    <div class="active-goal-card">
-                        <span class="goal-icon"><img src="/assets/pensi.svg" alt="Colégio PENSI"
-                                class="education-logo"></span>
-                        <div>
-                            <h4>Colégio PENSI Copacabana</h4>
-                            <p>Estudante na unidade de Copacabana do PENSI.</p>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://fiap.com.br/" target="_blank" rel="noopener noreferrer">
-                    <div class="active-goal-card">
-                        <span class="goal-icon"><img
-                                src="https://www.alura.com.br/assets/img/podcasts/fiapcast-logo.1750260031.svg"
-                                alt="FIAP" class="education-logo"></span>
-                        <div>
-                            <h4>FIAP — Certificações de TI</h4>
-                            <p>Atualmente cursando: "Gestão de Infraestrutura de TI" e "Design Thinking".</p>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://aulas.devclub.com.br/" target="_blank" rel="noopener noreferrer">
-                    <div class="active-goal-card">
-                        <span class="goal-icon"><img src="https://aulas.devclub.com.br/assets/logo-6EGyML0K.png"
-                                alt="DevClub" class="education-logo"></span>
-                        <div>
-                            <h4>DevClub | Cursos de Desenvolvedor</h4>
-                            <p>Cursando os cursos de Desenvolvedor Full Stack & MBA em IA e Automações para
-                                Negócios na DevClub.</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- Conquistas & Certificados -->
-        <section class="about-section glass-card" style="max-width: 900px; margin-top: 48px;">
-            <h2><svg class="anime-icon" style="color: var(--accent-gold);">
-                    <use href="#icon-soulgem-mami"></use>
-                </svg> Conquistas & Certificados</h2>
-
-            <p style="font-size:0.85rem; color: var(--text-muted); margin-bottom: 12px;">Clique numa pasta para
-                ver os certificados</p>
-            <div class="folder-system">
-                <div class="folder-tabs">
-                    <div class="folder-tab active" data-panel="panel-devclub"><svg class="anime-icon"
-                            style="margin-right: 4px; color: var(--accent-rose);">
-                            <use href="#icon-soulgem-madoka"></use>
-                        </svg> DevClub</div>
-                    <div class="folder-tab" data-panel="panel-irs"><svg class="anime-icon"
-                            style="margin-right: 4px; color: var(--accent-gold);">
-                            <use href="#icon-locket"></use>
-                        </svg> IRS</div>
-                    <div class="folder-tab" data-panel="panel-onia"><svg class="anime-icon"
-                            style="margin-right: 4px; color: var(--accent-lilac);">
-                            <use href="#icon-soulgem-homura"></use>
-                        </svg> ONIA</div>
-                    <div class="folder-tab" data-panel="panel-bradesco"><svg class="anime-icon"
-                            style="margin-right: 4px; color: var(--accent-gold);">
-                            <use href="#icon-soulgem-mami"></use>
-                        </svg> Bradesco</div>
-                    <div class="folder-tab" data-panel="panel-obr"><svg class="anime-icon"
-                            style="margin-right: 4px; color: var(--accent-cyan);">
-                            <use href="#icon-soulgem-sayaka"></use>
-                        </svg> OBR</div>
-                    <div class="folder-tab" data-panel="panel-fiap"><svg class="anime-icon"
-                            style="margin-right: 4px; color: var(--accent-rose);">
-                            <use href="#icon-soulgem-kyoko"></use>
-                        </svg> FIAP</div>
-                </div>
-
-                <!-- Filtro Interativo por Ano -->
-                <div class="cert-year-filter" id="cert-year-filter">
-                    <span class="year-filter-label"><svg class="anime-icon" style="color: var(--accent-gold);">
-                            <use href="#icon-star-badge"></use>
-                        </svg> Ano:</span>
-                    <button type="button" class="year-chip active" data-year="all">Todos os Anos</button>
-                    <button type="button" class="year-chip" data-year="2026">2026</button>
-                    <button type="button" class="year-chip" data-year="2025">2025</button>
-                    <button type="button" class="year-chip" data-year="2024">2024</button>
-                </div>
-
-
-
-                <div id="panel-devclub" class="folder-panel active">
-                    <div class="cert-grid">
-                        <div class="cert-card" data-year="2026"
-                            onclick="openLightbox('/assets/DEVCLUBC.png', 'Missão Programação com IA do Zero', 'Certificado de conclusão da Missão Programação com IA do Zero pela plataforma DevClub.', 'DevClub', '2026')">
-                            <span class="cert-year-tag">03/2026</span>
-                            <img src="/assets/DEVCLUBC.png" alt="Certif. DevClub" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Missão Programação com IA</h4>
-                                <p>DevClub </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id="panel-irs" class="folder-panel">
-                    <div class="cert-grid">
-                        <div class="cert-card cert-card-duo" data-year="2025" id="irs-diploma-card"
-                            onclick="handleCertCardClick(event, this, '/assets/irs-frente.png', '/assets/irs-verso.png', 'Programa Desenvolvendo Talentos II', 'Diploma oficial de conclusão do Programa Desenvolvendo Talentos II pelo Instituto Rogerio Steinberg.', 'IRS', '2025', 'Programa Desenvolvendo Talentos II — Grade Curricular & Carga Horária', 'Verso oficial do diploma detalhando todas as oficinas e carga horária (2024: 292h / 2025: 240h — Total: 532 horas): Robótica, LabMaker, Áudio Visual, Excel, Educação Financeira e Empreendedorismo.')">
-                            <span class="cert-year-tag">12/2025</span>
-
-                            <!-- Indicador Flutuante Frente & Verso 3D -->
-                            <div class="cert-duo-indicator"
-                                title="Este documento possui frente e verso! Clique para virar"
-                                onclick="event.stopPropagation(); toggleDiplomaFlip();">
-                                <span class="duo-icon">⟲⟳</span>
-                                <span class="duo-text">Frente &amp; Verso</span>
-                            </div>
-
-                            <!-- 3D Flip Card Container -->
-                            <div class="cert-3d-scene">
-                                <div class="cert-3d-card" id="irs-flip-inner">
-                                    <!-- Face Frontal (Frente) -->
-                                    <div class="cert-face cert-face-front">
-                                        <div class="cert-face-tag">Pág. 1 de 2 • Frente (Diploma Oficial)</div>
-                                        <img src="/assets/irs-frente.png" alt="Diploma IRS - Frente" loading="lazy">
-                                    </div>
-
-                                    <!-- Face Traseira (Verso) -->
-                                    <div class="cert-face cert-face-back">
-                                        <div class="cert-face-tag cert-face-tag-back">Pág. 2 de 2 • Verso (Grade
-                                            Curricular - 532h)</div>
-                                        <img src="/assets/irs-verso.png" alt="Diploma IRS - Verso (Grade Curricular)"
-                                            loading="lazy">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Seletor Tátil de Lado (Frente / Verso) -->
-                            <div class="cert-side-nav" onclick="event.stopPropagation();">
-                                <button type="button" class="cert-side-pill active" id="irs-pill-front"
-                                    onclick="setDiplomaSide('front')">
-                                    <svg class="anime-icon" style="width: 12px; height: 12px; margin-right: 4px;">
-                                        <use href="#icon-star-badge"></use>
-                                    </svg>
-                                    Frente
-                                </button>
-                                <button type="button" class="cert-side-pill highlight-verso" id="irs-pill-back"
-                                    onclick="setDiplomaSide('back')">
-                                    <span class="pulse-beacon"></span>
-                                    <svg class="anime-icon"
-                                        style="width: 12px; height: 12px; margin-right: 4px; color: var(--accent-gold);">
-                                        <use href="#icon-locket"></use>
-                                    </svg>
-                                    Verso (Grade 532h)
-                                </button>
-                            </div>
-
-                            <!-- Informações do Card -->
-                            <div class="cert-card-info">
-                                <div class="cert-card-title-row">
-                                    <h4>Desenvolvendo Talentos II</h4>
-
-                                </div>
-                                <p>Instituto Rogerio Steinberg</p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="panel-onia" class="folder-panel">
-                    <div class="cert-grid">
-                        <div class="cert-card" data-year="2025"
-                            onclick="openLightbox('/assets/ONIAP1.png', 'Participação na ONIA 2 | 1ª Fase', 'Certificado de participação na 1ª fase da 2ª Olimpíada Nacional de Inteligência Artificial (ONIA).', 'ONIA', '2025')">
-                            <span class="cert-year-tag">11/2025</span>
-                            <img src="/assets/ONIAP1.png" alt="Certif. ONIA 1" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na ONIA 2 | 1ª Fase</h4>
-                                <p>EDUSPACE &middot H2IA &middot IIA-LNCC &middot MCTI
-                                <p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2025"
-                            onclick="openLightbox('/assets/ONIAP2.png', 'Participação na ONIA 2 | 2ª Fase', 'Certificado de avanço e participação na 2ª fase da Olimpíada Nacional de Inteligência Artificial (ONIA).', 'ONIA', '2025')">
-                            <span class="cert-year-tag">12/2025</span>
-                            <img src="/assets/ONIAP2.png" alt="Certif. ONIA 2" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na ONIA 2 | 2ª Fase</h4>
-                                <p>EDUSPACE &middot H2IA &middot IIA-LNCC &middot MCTI</p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2026"
-                            onclick="openLightbox('/assets/ONIAP3.png', 'Participação na ONIA 2 | 3ª Fase', 'Certificado de participação e classificação para a 3ª fase da Olimpíada Nacional de Inteligência Artificial (ONIA).', 'ONIA', '2026')">
-                            <span class="cert-year-tag">03/2026</span>
-                            <img src="/assets/ONIAP3.png" alt="Certif. ONIA 3" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na ONIA 2 | 3ª Fase</h4>
-                                <p>EDUSPACE &middot H2IA &middot IIA-LNCC &middot MCTI</p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2026"
-                            onclick="openLightbox('/assets/ONIAP3.2.png', 'Participação na ONIA 2 | 3ª Fase 2ª Etapa', 'Certificado de conclusão da 2ª etapa da 3ª fase da Olimpíada Nacional de Inteligência Artificial (ONIA).', 'ONIA', '2026')">
-                            <span class="cert-year-tag">03/2026</span>
-                            <img src="/assets/ONIAP3.2.png" alt="Certif. ONIA 2" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na ONIA 2 | 3ª Fase 2ª Etapa</h4>
-                                <p>EDUSPACE &middot H2IA &middot IIA-LNCC &middot MCTI</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="panel-bradesco" class="folder-panel">
-                    <div class="cert-grid">
-                        <div class="cert-card" data-year="2025"
-                            onclick="openLightbox('/assets/BPOO.png', 'Programação Orientada a Objetos', 'Certificado do curso de Programação Orientada a Objetos emitido pela Fundação Bradesco.', 'Bradesco', '2025')">
-                            <span class="cert-year-tag">11/2025</span>
-                            <img src="/assets/BPOO.png" alt="Certif. POO" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Programação Orientada a Objetos</h4>
-                                <p>Bradesco EV</p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2025"
-                            onclick="openLightbox('/assets/FTI.png', 'Fundamentos de TI', 'Certificado do curso de Fundamentos de Tecnologia da Informação emitido pela Fundação Bradesco.', 'Bradesco', '2025')">
-                            <span class="cert-year-tag">11/2025</span>
-                            <img src="/assets/FTI.png" alt="Certif. FTI" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Fundamentos de TI</h4>
-                                <p>Bradesco EV</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="panel-obr" class="folder-panel">
-                    <div class="cert-grid">
-                        <div class="cert-card" data-year="2024"
-                            onclick="openLightbox('/assets/REG-P.png', 'OBR 2024 | 1ª Fase, Regional', 'Certificado de participação na modalidade prática da 1ª Fase Regional da Olimpíada Brasileira de Robótica em Maricá.', 'OBR', '2024')">
-                            <span class="cert-year-tag">08/2024</span>
-                            <img src="/assets/REG-P.png" alt="Certif. OBR Regional" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na OBR 2024 | 1ª Fase, Regional</h4>
-                                <p>IFRN &middot RoboCup Brasil</p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2024"
-                            onclick="openLightbox('/assets/EST-P.png', 'OBR 2024 | 2ª Fase, Estadual', 'Certificado de participação na modalidade prática da 2ª Fase Estadual da Olimpíada Brasileira de Robótica em Maricá.', 'OBR', '2024')">
-                            <span class="cert-year-tag">09/2024</span>
-                            <img src="/assets/EST-P.png" alt="Certif. OBR Estadual" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na OBR 2024 | 2ª Fase, Estadual</h4>
-                                <p>IFRN &middot RoboCup Brasil</p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2024"
-                            onclick="openLightbox('/assets/OURODESIGN-EST.png', 'Medalha de Melhor Design na OBR 2024 Estadual', 'Conquista de Medalha de Ouro / Destaque de Melhor Design de Robô na Etapa Estadual da OBR 2024.', 'OBR', '2024')">
-                            <span class="cert-year-tag">09/2024</span>
-                            <img src="/assets/OURODESIGN-EST.png" alt="Certif. Melhor Design" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Medalha de Melhor Design na OBR 2024 Estadual</h4>
-                                <p>IFRN &middot RoboCup Brasil</p>
-                            </div>
-                        </div>
-                        <div class="cert-card" data-year="2024"
-                            onclick="openLightbox('/assets/TEO3-P.png', 'OBR 2024 | Teórica N3', 'Certificado de participação na modalidade teórica Nível 3 da Olimpíada Brasileira de Robótica 2024.', 'OBR', '2024')">
-                            <span class="cert-year-tag">06/2024</span>
-                            <img src="/assets/TEO3-P.png" alt="Certif. OBR Teórica" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na OBR 2024 | Teórica N3</h4>
-                                <p>IFRN &middot RoboCup Brasil</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="panel-fiap" class="folder-panel">
-                    <div class="cert-grid">
-                        <div class="cert-card" data-year="2026"
-                            onclick="openLightbox('/assets/FIAP-ST1.jpg', 'Participação na Live Semana Tech da FIAP', 'Certificado de participação e conclusão na Live Semana Tech promovida pela FIAP.', 'FIAP', '2026')">
-                            <span class="cert-year-tag">02/2026</span>
-                            <img src="/assets/FIAP-ST1.jpg" alt="Certif. FIAP-ST1" loading="lazy">
-                            <div class="cert-card-info">
-                                <h4>Participação na Live Semana Tech da FIAP</h4>
-                                <p>FIAP &middot ALURA</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Meu Setup -->
-        <section class="about-section glass-card workstation-section" style="max-width: 900px; margin-top: 48px;">
-            <div class="workstation-header">
-                <div>
-                    <h2><svg class="anime-icon" style="color: var(--accent-rose);">
-                            <use href="#icon-soulgem-kyoko"></use>
-                        </svg> Meu Setup</h2>
-                    <p class="workstation-subtitle">Estação de trabalho completa: PC, áudio customizado DIY, monitores e
-                        periféricos.
-                    </p>
-                </div>
-
-                <div class="workstation-toggle" role="tablist">
-                    <button type="button" class="workstation-tab-btn active" id="btn-ws-current"
-                        onclick="switchWorkstation('current')">
-                        <svg class="anime-icon" style="margin-right: 6px;">
-                            <use href="#icon-vintage-book"></use>
-                        </svg> Setup Atual
-                    </button>
-                    <button type="button" class="workstation-tab-btn" id="btn-ws-dream"
-                        onclick="switchWorkstation('dream')">
-                        <svg class="anime-icon" style="margin-right: 6px; color: var(--accent-gold);">
-                            <use href="#icon-star-badge"></use>
-                        </svg> Setup dos Sonhos
-                    </button>
-                </div>
-            </div>
-
-            <!-- Painel: Setup Atual -->
-            <div id="ws-panel-current" class="workstation-panel active">
-                <div class="hw-grid">
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">PROCESSADOR // CPU</span>
-                                <span class="hw-badge hw-badge-tuning">UNDERVOLT &amp; ECO</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre AMD Ryzen 7 5700G" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">AMD Ryzen 7 5700G</h4>
-                        <p class="hw-detail">8 Cores / 16 Threads &bull; Perfil de baixo consumo 24/7</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">PROCESSADOR // CPU</span>
-                                    <h5>AMD Ryzen 7 5700G</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 8C / 16T, 3.8GHz base / 4.6GHz
-                                    boost, 16MB L3, TDP 65W, litografia 7nm Zen 3 Cezanne.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Configurado com undervolt e Curve Optimizer via BIOS para manter temperaturas
-                                        abaixo de 55°C e consumo mínimo em idle. Foco em estabilidade absoluta 24/7 para
-                                        compilação e servidores locais.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">REFRIGERAÇÃO // COOLER</span>
-                                <span class="hw-badge hw-badge-air">SILENT AIR TOWER</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Noctua NH-D15" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Noctua NH-D15 chromax.black</h4>
-                        <p class="hw-detail">Dupla torre com fans PWM de ultra silêncio</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">REFRIGERAÇÃO // COOLER</span>
-                                    <h5>Noctua NH-D15 chromax.black</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Dupla torre de aletas de alumínio, 6
-                                    heatpipes de cobre, duas ventoinhas NF-A15 de 140mm SSO2 PWM.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Dissipador topo de linha. O processador opera gelado e as ventoinhas giram em
-                                        rotação tão baixa que o ruído sonoro é imperceptível mesmo sob carga máxima.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">GRÁFICOS // GPU</span>
-                                <span class="hw-badge hw-badge-apu">APU INTEGRADA</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Radeon Vega 8 iGPU" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Radeon Vega 8 iGPU (Ryzen 7 5700G)</h4>
-                        <p class="hw-detail">Gráficos integrados dedicados à interface do sistema</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">GRÁFICOS // GPU</span>
-                                    <h5>Radeon Vega 8 iGPU (Ryzen 7 5700G)</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 8 CUs integrados, frequência de
-                                    2000MHz, memória VRAM compartilhada de alta velocidade DDR4.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Alimenta os dois monitores com aceleração por hardware fluida para browsers,
-                                        renderização 2D e interface, sem gerar calor excessivo nem consumir energia de
-                                        uma placa dedicada em idle.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MEMÓRIA // RAM</span>
-                                <span class="hw-badge hw-badge-oc">OVERCLOCKED 3934MHz</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre 24GB DDR4" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">24GB DDR4 3934MHz CL20</h4>
-                        <p class="hw-detail">Overclock afinado e timings de baixa latência</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MEMÓRIA // RAM</span>
-                                    <h5>24GB DDR4 3934MHz CL20</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Configuração híbrida calibrada a
-                                    3934MHz, latência primária CL20 e subtimings afinados manualmente.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Ajuste fino de clock e voltagem para impulsionar a largura de banda do Infinity
-                                        Fabric e acelerar o processamento na APU, mantendo estabilidade para VMs
-                                        simultâneas.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">PLACA-MÃE // MOTHERBOARD</span>
-                                <span class="hw-badge hw-badge-std">AM4 SOCKET</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre ASRock B450M-HDV" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">ASRock B450M-HDV R4.0</h4>
-                        <p class="hw-detail">PCIe 3.0 &bull; Suporte a NVMe e conexões essenciais</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">PLACA-MÃE // MOTHERBOARD</span>
-                                    <h5>ASRock B450M-HDV R4.0</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Soquete AM4, Chipset AMD B450, slot
-                                    M.2 PCIe 3.0 x4 Ultra, áudio Realtek ALC887, Gigabit LAN.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Placa compacta e confiável. Com as curvas de ventilação configuradas e undervolt
-                                        no processador, o circuito de VRM opera sempre em temperatura segura.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">ARMAZENAMENTO // STORAGE</span>
-                                <span class="hw-badge hw-badge-storage">4.8TB POOL HÍBRIDO</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Armazenamento" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">SSDs 1.38TB + HDDs 3.5TB</h4>
-                        <p class="hw-detail">480GB NVMe + 900GB SATA SSDs + HDDs 1.5TB e 2TB para dados</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">ARMAZENAMENTO // STORAGE</span>
-                                    <h5>Pool de Armazenamento Híbrido</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 480GB NVMe M.2 (SO/Ferramentas) +
-                                    900GB SSDs SATA (Projetos/Docker) + 1.5TB HDD + 2TB HDD (Mídia/Backups).</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Separação lógica por velocidade: NVMe para inicialização em segundos, SSDs SATA
-                                        para I/O rápido em builds, e discos rígidos dedicados para arquivamento frio de
-                                        dumps e mídias.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">ENERGIA // PSU</span>
-                                <span class="hw-badge hw-badge-std">600W POWER</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Aerocool VX-600" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Aerocool VX-600 600W</h4>
-                        <p class="hw-detail">Fornecimento estável para o conjunto atual</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">ENERGIA // PSU</span>
-                                    <h5>Aerocool VX-600 600W</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 600W de potência contínua, ventoinha
-                                    de 120mm com controle térmico inteligente de rotação.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Ampla margem de segurança para a configuração atual focada em APU, trabalhando
-                                        sempre com folga e gerando mínimo de calor na parte inferior do chassi.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">GABINETE // CHASSIS</span>
-                                <span class="hw-badge hw-badge-case">FULL TOWER XL-ATX</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Aerocool XPredator" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Aerocool XPredator Evil Green</h4>
-                        <p class="hw-detail">Chassis de alto fluxo de ar e amplo espaço interno</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">GABINETE // CHASSIS</span>
-                                    <h5>Aerocool XPredator Evil Green</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Full Tower, chassi em aço japonês
-                                    0.8mm/1.0mm, aletas reguláveis no teto, fan frontal de 230mm.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Um clássico robusto. As dimensões generosas facilitam a manutenção e garantem
-                                        excelente fluxo de ar natural mesmo com rotação de ventoinhas reduzida.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card hw-card-full">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">SISTEMA OPERACIONAL // OS &amp; RUNTIME</span>
-                                <span class="hw-badge hw-badge-os">ENTERPRISE LTSC</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Windows 11 LTSC" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Windows 11 Enterprise LTSC + WSL2 &amp; Docker</h4>
-                        <p class="hw-detail">Núcleo limpo sem telemetria, Hyper-V ativado e contêineres Docker locais
-                        </p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">SISTEMA OPERACIONAL // OS</span>
-                                    <h5>Windows 11 Enterprise LTSC + WSL2</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Windows 11 Enterprise LTSC (sem
-                                    bloatware/Cortana/telemetrias intrusivas), WSL2 Linux Kernel 6.x, Docker Engine.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>O ambiente perfeito para produção de código: a estabilidade e previsibilidade
-                                        corporativa do Windows LTSC combinada com o poder nativo do Linux via WSL2 para
-                                        pipelines de desenvolvimento.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- MONITORES, ÁUDIO E PERIFÉRICOS -->
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MONITOR PRINCIPAL // DISPLAY 1</span>
-                                <span class="hw-badge hw-badge-air">IPS FULL HD &bull; POPUP CAM</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre HP Elitedesk E243m" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">HP EliteDisplay E243m</h4>
-                        <p class="hw-detail">23.8" IPS Full HD, webcam retrátil popup HD e áudio estéreo embutido</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MONITOR PRINCIPAL // DISPLAY 1</span>
-                                    <h5>HP EliteDisplay E243m</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 23.8" IPS, 1920x1080 (16:9),
-                                    micro-edge em 3 lados, webcam retrátil 720p popup, microfones duplos frontais,
-                                    caixas Bang &amp; Olufsen integradas.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Meu monitor central de foco para programação e terminal. A fidelidade de cor do
-                                        painel IPS e a webcam retrátil embutida mantêm a mesa super limpa e livre de
-                                        fios extras para videochamadas.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MONITOR SECUNDÁRIO // DISPLAY 2</span>
-                                <span class="hw-badge hw-badge-tuning">18.5" AUXILIAR &bull; TELEMETRIA</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre LG FLATRON W1941S" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">LG FLATRON W1941S</h4>
-                        <p class="hw-detail">18.5" widescreen auxiliar para logs, documentações e monitoramento</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MONITOR SECUNDÁRIO // DISPLAY 2</span>
-                                    <h5>LG FLATRON W1941S</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 18.5" Widescreen 16:9, resolução
-                                    1366x768, tempo de resposta 5ms, taxa de contraste 8000:1 DFC.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Tela lateral sempre ligada com dashboards do Proxmox, logs de compilação, Spotify
-                                        e documentação de bibliotecas para não poluir o espaço de código principal.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card hw-card-full">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">SISTEMA ACÚSTICO // ÁUDIO DIY</span>
-                                <span class="hw-badge hw-badge-oc">PROJETO ARTESANAL 5.1</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Sistema de Som DIY" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Sistema de Som "5.1" Customizado DIY</h4>
-                        <p class="hw-detail">Soundbar quad-speaker TV plasma Samsung 2006 + Subwoofer LG Home Theater +
-                            Subwoofer Microlab + Satélites R+L Microlab + Controladora Z-TB21</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">SISTEMA ACÚSTICO // SOM DIY</span>
-                                    <h5>Sistema de Som "5.1" Customizado</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Soundbar quad-speaker de TV de
-                                    plasma Samsung (2006), Subwoofer de home theater LG de alta excursão, Subwoofer
-                                    Microlab, Caixas satélites R+L Microlab, Módulo amplificador e crossover Z-TB21
-                                    (Bluetooth 5.0 + AUX).</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Engenharia de áudio caseira pura! Resgatei os transdutores da clássica TV de
-                                        plasma Samsung de 2006 para compor o palco sonoro frontal e combinei os dois
-                                        subwoofers (LG e Microlab) com a controladora Z-TB21. Toda a fiação foi feita
-                                        com condutores e blindagem retirados de cabos HDMI e VGA antigos, garantindo
-                                        sinal limpo sem chiados cruzando todo o escritório.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MOUSE // PERIFÉRICOS</span>
-                                <span class="hw-badge hw-badge-tuning">PIXART 32K DPI</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Redragon Lonewolf2" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Redragon Lonewolf2 M721-PRO</h4>
-                        <p class="hw-detail">Sensor Pixart PMW3335 até 32.000 DPI, switches ópticos e botões macro
-                            programáveis</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MOUSE // PERIFÉRICOS</span>
-                                    <h5>Redragon Lonewolf2 M721-PRO</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Sensor óptico Pixart PMW3335 (100 a
-                                    32.000 DPI, 400 IPS, 40G), 10 botões customizáveis, memória onboard para perfis.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Pegada confortável para longas sessões de código. Os botões laterais extras foram
-                                        configurados como macros rápidas para navegação de abas no IDE e comandos
-                                        frequentes no terminal.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">TECLADO // PERIFÉRICOS</span>
-                                <span class="hw-badge hw-badge-case">FOAM MOD &bull; SWITCH AZUL</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Redragon Kumara Pro" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Redragon Kumara Pro</h4>
-                        <p class="hw-detail">Custom FOAM MOD interno, switches mecânicos azul táctil e conexões tri-mode
-                        </p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">TECLADO // PERIFÉRICOS</span>
-                                    <h5>Redragon Kumara Pro (Custom Mod)</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Layout TKL 80%, conexões Bluetooth
-                                    5.0 / 2.4GHz sem fio / USB-C, switches azuis táteis com feedback sonoro nítido.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Fiz o custom FOAM MOD inserindo manta de amortecimento acústico de alta densidade
-                                        no fundo da carcaça para eliminar o eco oco metálico. A resposta dos switches
-                                        azuis é fantástica para digitar código com precisão e velocidade.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workstation-footer-note">
-                    <svg class="anime-icon" style="color: var(--accent-gold);">
-                        <use href="#icon-star-badge"></use>
-                    </svg>
-                    <span>Configuração completa, estável e acústica afinada para compilação, testes e uso diário
-                        contínuo. Clique no botão de informação de cada item para ler os detalhes e notas.</span>
-                </div>
-            </div>
-
-            <!-- Painel: Setup dos Sonhos -->
-            <div id="ws-panel-dream" class="workstation-panel">
-                <div class="dream-hero-banner">
-                    <div class="dream-badge">PROJETO DE UPGRADE // LLM COMPUTE RIG</div>
-                    <h3>Setup dos Sonhos: Computação de Alta Densidade e Criação</h3>
-                    <p>Setup planejado para inferência e fine-tuning de LLMs pesadas (70B+ como Llama 3, Qwen e
-                        DeepSeek), Docker MCP clusters e virtualização profunda sem gargalos térmicos ou de VRAM.</p>
-                </div>
-
-                <div class="hw-grid">
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">PROCESSADOR // CPU</span>
-                                <span class="hw-badge hw-badge-dream">16C / 32T &bull; 5.7GHz</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre AMD Ryzen 9 9950X" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">AMD Ryzen 9 9950X (Zen 5)</h4>
-                        <p class="hw-detail">16 Núcleos / 32 Threads, IPC de ponta para pipelines de IA e compilação
-                            maciça</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">PROCESSADOR // CPU</span>
-                                    <h5>AMD Ryzen 9 9950X</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 16C / 32T, boost de até 5.7GHz, 80MB
-                                    de Cache combinado, instruções AVX-512 com throughput dobrado.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Meta para compilação distribuída instantânea e pré-processamento de datasets com
-                                        pipelines AVX-512 sem sobrecarregar a GPU.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">ACELERADORES IA // GPU</span>
-                                <span class="hw-badge hw-badge-dream">32GB GDDR7 &bull; TENSOR CORES</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre RTX 5090" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">NVIDIA GeForce RTX 5090 32GB</h4>
-                        <p class="hw-detail">VRAM massiva para rodar quantizações de 70B+ em FP8/FP16 nativo 24/7 com
-                            throughput instantâneo</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">ACELERADORES IA // GPU</span>
-                                    <h5>NVIDIA GeForce RTX 5090 32GB</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 32GB GDDR7, barramento 512-bit,
-                                    largura de banda de até 1.790 GB/s, Tensor Cores Blackwell de 5ª geração.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>A chave para rodar modelos gigantescos em servidor de inferência local sem
-                                        depender de APIs pagas de nuvem e com zero vazamento de dados.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MEMÓRIA UNIFICADA // RAM</span>
-                                <span class="hw-badge hw-badge-dream">128GB DDR5 6000MHz</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre 128GB DDR5" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">128GB (4x32GB) DDR5 6000MHz CL30</h4>
-                        <p class="hw-detail">Largura de banda elevada para offload de modelos pesados e múltiplos
-                            contêineres Docker simultâneos</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MEMÓRIA // RAM</span>
-                                    <h5>128GB DDR5 6000MHz CL30</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 4 módulos de 32GB com perfil AMD
-                                    EXPO calibrado, latência CL30 ultra responsiva.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Capacidade essencial para manter instâncias de desenvolvimento completas, bancos
-                                        vetoriais em RAM e compilações concorrentes no Proxmox.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">REFRIGERAÇÃO // COOLING</span>
-                                <span class="hw-badge hw-badge-dream">420mm LIQUID FREEZER</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Arctic Liquid Freezer" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Arctic Liquid Freezer III 420 A-RGB</h4>
-                        <p class="hw-detail">Radiador de 420mm com operação silenciosa e fan dedicada para os VRMs da
-                            placa-mãe</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">REFRIGERAÇÃO // COOLING</span>
-                                    <h5>Arctic Liquid Freezer III 420</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Radiador de 38mm de espessura com 3
-                                    fans de 140mm e ventoinha auxiliar dedicada de 60mm para os VRMs.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>A melhor eficiência térmica em circuito fechado do mercado, mantendo o 9950X
-                                        estável em clocks elevados sem gerar ruído acústico incômodo.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">PLACA-MÃE // MOTHERBOARD</span>
-                                <span class="hw-badge hw-badge-dream">PCIe 5.0 &bull; USB4 40Gbps</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre ASUS ROG Crosshair" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">ASUS ROG Crosshair X870E Hero</h4>
-                        <p class="hw-detail">VRM 18+2+2 estágios para carga contínua, conectividade 10GbE e slots PCIe
-                            5.0</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">PLACA-MÃE // MOTHERBOARD</span>
-                                    <h5>ASUS ROG Crosshair X870E Hero</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 18+2+2 fases de alimentação 110A,
-                                    dual USB4 40Gbps, Wi-Fi 7, LAN 5GbE/2.5GbE, 5 slots M.2 integrados.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Plataforma robusta para operação contínua sem degradação térmica, com suporte a
-                                        passthrough de dispositivos IOMMU para máquinas virtuais no Linux.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">ARMAZENAMENTO // STORAGE</span>
-                                <span class="hw-badge hw-badge-dream">10TB ULTRA NVMe</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Armazenamento NVMe" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">2TB PCIe 5.0 + 8TB PCIe 4.0 NVMe</h4>
-                        <p class="hw-detail">Até 14.000 MB/s de leitura para carregamento instantâneo de checkpoints e
-                            pesos de IA em memória</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">ARMAZENAMENTO // STORAGE</span>
-                                    <h5>10TB NVMe em Alta Velocidade</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 2TB Crucial T705 PCIe 5.0 (14.500
-                                    MB/s) + 8TB Samsung 990 Pro PCIe 4.0.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>I/O ultra veloz para carregar tensores de modelos de 50GB em questão de 3
-                                        segundos diretamente para a VRAM da placa de vídeo.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">ALIMENTAÇÃO // PSU</span>
-                                <span class="hw-badge hw-badge-dream">TITANIUM ATX 3.1</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Seasonic 1600W" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Seasonic PRIME TX-1600W 80+ Titanium</h4>
-                        <p class="hw-detail">Eficiência de 94%+, cabos nativos 12V-2x6 e proteção industrial para
-                            operação 24 horas ininterrupta</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">ALIMENTAÇÃO // PSU</span>
-                                    <h5>Seasonic PRIME TX-1600W Titanium</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 1600W, certificação 80 Plus Titanium
-                                    / Cybenetics Titanium, cabos 12V-2x6 reforçados.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Alimentação limpa com regulação de microtensão de 0.5%, garantindo vida útil
-                                        prolongada aos componentes de ponta sob carga contínua.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">GABINETE // CHASSIS</span>
-                                <span class="hw-badge hw-badge-dream">DUAL CHAMBER FLOW</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Lian Li O11" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Lian Li O11 Dynamic EVO XL</h4>
-                        <p class="hw-detail">Câmara dupla, fluxo vertical otimizado e painel de vidro temperado fumê</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">GABINETE // CHASSIS</span>
-                                    <h5>Lian Li O11 Dynamic EVO XL</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Design modular reversível, suporte a
-                                    até 3 radiadores de 420mm simultâneos, câmara dupla isolada para a fonte.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Gabinete moderno com organização exemplar de cabos e refrigeração vertical para
-                                        que a placa de vídeo receba ar fresco direto do fundo.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card hw-card-full">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">ARQUITETURA DE SO &amp; HIPERVISOR</span>
-                                <span class="hw-badge hw-badge-dream">VIRTUALIZAÇÃO NÍVEL 1</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Proxmox VE" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Proxmox VE (Kernel Linux) + VM Windows 11 LTSC Passthrough</h4>
-                        <p class="hw-detail">Hipervisor Type-1 rodando instâncias de Ollama, vLLM e servidores MCP
-                            diretamente no hardware via PCIe IOMMU</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">SISTEMA // HIPERVISOR</span>
-                                    <h5>Proxmox VE + PCIe Passthrough</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Hipervisor Bare-Metal Debian, ZFS
-                                    storage pool com snapshots automáticos, orquestração de contêineres LXC.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Arquitetura onde a máquina física vira um datacenter pessoal: VMs Linux isoladas
-                                        para IA rodando 24 horas, e passthrough direto de GPU para a estação de trabalho
-                                        principal.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- MONITORES, ÁUDIO E PERIFÉRICOS (SONHOS) -->
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MONITOR PRINCIPAL // DISPLAY 1</span>
-                                <span class="hw-badge hw-badge-dream">23.8" IPS &bull; POPUP CAM</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre HP Elitedesk E243m" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">HP EliteDisplay E243m</h4>
-                        <p class="hw-detail">23.8" IPS Full HD, webcam retrátil popup HD e áudio estéreo embutido</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MONITOR PRINCIPAL // DISPLAY 1</span>
-                                    <h5>HP EliteDisplay E243m</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 23.8" IPS, micro-bordas, webcam
-                                    retrátil e microfone estéreo integrados.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Mantido inicialmente no projeto pelo formato prático e integrado; posteriormente
-                                        pretendo planejar um upgrade com painel OLED de alta taxa de atualização.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MONITOR SECUNDÁRIO // DISPLAY 2</span>
-                                <span class="hw-badge hw-badge-dream">18.5" AUXILIAR &bull; TELEMETRIA</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre LG FLATRON W1941S" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">LG FLATRON W1941S</h4>
-                        <p class="hw-detail">18.5" widescreen auxiliar para logs, documentações e monitoramento de nós
-                        </p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MONITOR SECUNDÁRIO // DISPLAY 2</span>
-                                    <h5>LG FLATRON W1941S</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> 18.5" Widescreen 16:9, tempo de
-                                    resposta 5ms, dedicado à telemetria.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Companheiro fiel para acompanhar saídas de compilação contínua e status dos
-                                        contêineres enquanto o monitor principal foca no código.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card hw-card-full">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">SISTEMA ACÚSTICO // ÁUDIO DIY</span>
-                                <span class="hw-badge hw-badge-dream">PROJETO ARTESANAL 5.1</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Sistema de Som DIY" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Sistema de Som "5.1" Customizado DIY</h4>
-                        <p class="hw-detail">Soundbar quad-speaker TV plasma Samsung 2006 + Subwoofer LG Home Theater +
-                            Subwoofer Microlab + Satélites R+L Microlab + Controladora Z-TB21</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">SISTEMA ACÚSTICO // SOM DIY</span>
-                                    <h5>Sistema de Som "5.1" Customizado</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Soundbar quad-speaker TV Samsung
-                                    plasma, subwoofer LG, subwoofer Microlab, satélites Microlab, módulo Z-TB21.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Mantido com muito orgulho no setup dos sonhos! A assinatura sonora personalizada
-                                        com o cabeamento blindado reciclado de HDMI/VGA entrega uma resposta acústica
-                                        encorpada e única.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">MOUSE // PERIFÉRICOS</span>
-                                <span class="hw-badge hw-badge-dream">PIXART 32K DPI</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Redragon Lonewolf2" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Redragon Lonewolf2 M721-PRO</h4>
-                        <p class="hw-detail">Sensor Pixart PMW3335 até 32.000 DPI, switches ópticos e botões macro
-                            programáveis</p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">MOUSE // PERIFÉRICOS</span>
-                                    <h5>Redragon Lonewolf2 M721-PRO</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Sensor Pixart PMW3335, switches
-                                    ópticos de alta durabilidade, 10 botões com macros para IDE e terminal.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>Mesmo mouse de alta precisão configurado para máxima produtividade nos atalhos
-                                        diários.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="hw-card dream-card">
-                        <div class="hw-top">
-                            <div class="hw-meta-left">
-                                <span class="hw-category">TECLADO // PERIFÉRICOS</span>
-                                <span class="hw-badge hw-badge-dream">FOAM MOD &bull; SWITCH AZUL</span>
-                            </div>
-                            <button type="button" class="hw-info-btn" title="Ver detalhes e notas pessoais"
-                                aria-label="Detalhes sobre Redragon Kumara Pro" onclick="toggleHwModal(this, event)">
-                                <svg class="hw-info-icon" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10" stroke-width="2" />
-                                    <line x1="12" y1="16" x2="12" y2="12" stroke-width="2" />
-                                    <circle cx="12" cy="8" r="1.2" fill="currentColor" />
-                                </svg>
-                            </button>
-                        </div>
-                        <h4 class="hw-title">Redragon Kumara Pro</h4>
-                        <p class="hw-detail">Custom FOAM MOD interno, switches mecânicos azul táctil e conexões tri-mode
-                        </p>
-
-                        <div class="hw-popover">
-                            <div class="hw-popover-header">
-                                <div class="hw-popover-title">
-                                    <span class="hw-popover-badge">TECLADO // PERIFÉRICOS</span>
-                                    <h5>Redragon Kumara Pro (Custom Mod)</h5>
-                                </div>
-                                <button type="button" class="hw-popover-close"
-                                    onclick="closeHwModal(this, event)">✕</button>
-                            </div>
-                            <div class="hw-popover-body">
-                                <p class="hw-popover-specs"><strong>Specs:</strong> Formato TKL 80%, modificação interna
-                                    de espuma isolante (Foam Mod), switches azuis com feedback mecânico sonoro.</p>
-                                <div class="hw-popover-notes">
-                                    <div class="hw-notes-label">💡 Notas do Leonardo:</div>
-                                    <p>O som e o toque do teclado mecânico com amortecimento acústico customizado
-                                        proporcionam uma sensação de digitação imbatível para programar.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="workstation-footer-note dream-note">
-                    <svg class="anime-icon" style="color: var(--accent-rose);">
-                        <use href="#icon-soulgem-kyoko"></use>
-                    </svg>
-                    <span>Esta é uma meta de engenharia de hardware em constante refinamento para suportar meus projetos
-                        de inteligência artificial de forma 100% autônoma e privada.</span>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- Lightbox Modal para Certificados (Liquid Glass) -->
-    <div id="cert-lightbox" class="lightbox-shell" aria-hidden="true" role="dialog" aria-modal="true">
-        <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
-        <div class="lightbox-content">
-            <button type="button" class="lightbox-close" onclick="closeLightbox()"
-                aria-label="Fechar modal">&times;</button>
-
-            <!-- Seletor de Páginas (Frente e Verso) -->
-            <div id="lb-page-switcher" class="lightbox-page-switcher" style="display: none;">
-                <button type="button" class="lb-page-btn active" id="lb-btn-front"
-                    onclick="switchLightboxPage('front')">
-                    <span class="lb-page-num">1</span>
-                    <span class="lb-page-title">Página 1: Frente (Diploma Oficial)</span>
-                </button>
-                <button type="button" class="lb-page-btn" id="lb-btn-back" onclick="switchLightboxPage('back')">
-                    <span class="lb-page-num">2</span>
-                    <span class="lb-page-title">Página 2: Verso (Grade Curricular • 532h)</span>
-                    <span class="pulse-beacon"></span>
-                </button>
-            </div>
-
-            <div class="lightbox-img-wrapper" id="lb-img-wrapper" onclick="toggleLightboxFlip()"
-                title="Clique na imagem para alternar frente e verso">
-                <img id="lb-img" src="" alt="Certificado em tamanho ampliado">
-            </div>
-
-            <div class="lightbox-info">
-                <div class="lightbox-meta">
-                    <span class="lb-badge lb-inst" id="lb-inst">Instituição</span>
-                    <span class="lb-badge lb-year" id="lb-year">Ano</span>
-                    <span class="lb-badge lb-page-indicator" id="lb-page-indicator" style="display: none;">Página 1 de 2: Frente</span>
-                </div>
-                <h3 id="lb-title"></h3>
-                <p id="lb-desc"></p>
-                <div class="lightbox-actions">
-                    <a id="lb-download" href="" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                        <svg class="anime-icon" style="margin-right: 6px;">
-                            <use href="#icon-locket"></use>
-                        </svg> <span id="lb-download-label">Ver Imagem Original</span>
-                    </a>
-                </div>
-            </div>
+            <p>
+              Sinceramente, não faço a mínima ideia. Nunca fui de ler livros na infância (Ainda! Mas sigo procurando
+              obras e ensaios de teoria literária que me prendam de verdade).
+              Se tivesse que apostar, diria que veio dos desenhos na TV, de passar horas desmontando placas em casa e,
+              depois, dos animes, artigos técnicos e notícias.
+            </p>
+          </section>
         </div>
+
+        <hr class="inu-lace-divider" />
+
+        <div>
+          <span class="glass-kicker">Princípios &amp; Bússola Pessoal</span>
+          <h2 style="font-size: 21px; font-weight: 300; margin: 6px 0 4px;">Como Eu Penso e Trabalho</h2>
+          <div class="thought-compass-grid">
+            <article class="compass-item">
+              <strong>Curiosidade &amp; Steelman</strong>
+              <p>Perguntar “por quê?” até chegar na raiz e entender o melhor argumento do outro lado antes de criticar
+                a ideia.</p>
+            </article>
+            <article class="compass-item">
+              <strong>Cultura Maker Soberana (DIY)</strong>
+              <p>Tecnologia que você abre, conserta, modifica e hospeda em casa — nunca depender às cegas de
+                caixas-pretas fechadas.</p>
+            </article>
+            <article class="compass-item">
+              <strong>Educação pela Pergunta</strong>
+              <p>Estudo ativo com método Feynman, flashcards no Anki e zero “ilusão de competência”: aprender começa
+                despertando curiosidade.</p>
+            </article>
+            <article class="compass-item">
+              <strong>Transparência, Dados &amp; Solarpunk</strong>
+              <p>Usar código e dados públicos verificáveis para explicar como cidades e sistemas funcionam — juntando
+                tecnologia e vida humana.</p>
+            </article>
+          </div>
+        </div>
+
+        <hr class="inu-lace-divider" />
+
+        <div>
+          <span class="glass-kicker">Mapa de Curiosidades · 4 Eixos</span>
+          <h2 style="font-size: 21px; font-weight: 300; margin: 6px 0 4px;">Tudo o que Exploro em Paralelo</h2>
+          <div class="study-axes-grid">
+            <div class="study-axis">
+              <span>Computação &amp; IA</span>
+              <p>IA/ML (ONIA), Full-Stack JS/Python, Infra Linux, Redes &amp; Cibersegurança.</p>
+            </div>
+            <div class="study-axis">
+              <span>Hardware &amp; Bancada</span>
+              <p>Reparo de placas, firmware modding, som DIY, CAD mecânico, Impressão 3D e Eletrônica.</p>
+            </div>
+            <div class="study-axis">
+              <span>Histórias &amp; Mídia</span>
+              <p>Cinema, Roteiro, Color Grading no DaVinci Resolve, Design UI/UX e Música.</p>
+            </div>
+            <div class="study-axis">
+              <span>Sociedade &amp; Cidade</span>
+              <p>Economia, Direito Constitucional, Urbanismo sustentável e Ciência de Dados Públicos.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr class="inu-lace-divider" />
+
+        <div>
+          <span class="glass-kicker">Formação &amp; Educação</span>
+          <h2 style="font-size: 21px; font-weight: 300; margin: 6px 0 4px;">Onde estou estudando hoje</h2>
+          <div class="formation-open-list">
+
+
+            <a href="https://fiap.com.br/" target="_blank" rel="noopener noreferrer"
+              class="glass-pill formation-link-row">
+              <span class="formation-logo-badge" style="color: #ff2e63;">FIAP</span>
+              <div>
+                <strong>FIAP — Certificações de TI</strong>
+                <p style="font-size: 13px; color: var(--ink-secondary);">Cursando "Gestão de Infraestrutura de TI" e
+                  "Design Thinking".</p>
+              </div>
+            </a>
+
+            <a href="https://aulas.devclub.com.br/" target="_blank" rel="noopener noreferrer"
+              class="glass-pill formation-link-row">
+              <img src="/links/assets/original/icon-devclub.png" alt="DevClub" width="34" height="34" />
+              <div>
+                <strong>DevClub — Desenvolvedor Full Stack &amp; IA</strong>
+                <p style="font-size: 13px; color: var(--ink-secondary);">Cursando Desenvolvedor Full Stack.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- COLUNA LATERAL: Linha do Tempo + Frase + Portais Rápidos -->
+      <aside class="glass-sheet glass-sheet--compact">
+        <span class="glass-kicker">Linha do Tempo</span>
+        <h2 style="font-size: 21px; font-weight: 300; margin: 6px 0 18px;">Como vim parar aqui</h2>
+
+        <ol class="timeline-list">
+          <li>
+            <strong>Infância · Arquitetura de Casas</strong>
+            <span>O sonho de desenhar lugares melhores pra viver que depois virou paixão por projetar sistemas e
+              código.</span>
+          </li>
+          <li>
+            <strong>Bancada &amp; Primeiro PC</strong>
+            <span>Desmontando eletrônicos curiosos em casa, aprendendo multímetro e montando meu desktop peça por
+              peça.</span>
+          </li>
+          <li>
+            <strong>2024 · OBR &amp; Robótica</strong>
+            <span>1ª Fase Regional, 2ª Fase Estadual em Maricá e Medalha de Melhor Design na OBR 2024.</span>
+          </li>
+          <li>
+            <strong>2024–2025 · Instituto Rogerio Steinberg</strong>
+            <span>532 horas no Programa Desenvolvendo Talentos II (Robótica, LabMaker, Áudio Visual, Excel, Finanças e
+              Empreendedorismo).</span>
+          </li>
+          <li>
+            <strong>2025–2026 · ONIA, HomeLab &amp; Voz Autoral</strong>
+            <span>3ª Fase (2ª Etapa) da ONIA 2, mods de hardware em bancada e
+              criação deste site do zero.</span>
+          </li>
+        </ol>
+
+        <hr class="inu-lace-divider" />
+
+        <div class="quote-side-note">
+          <span class="glass-kicker">Duas frases que considero serem importantes pra mim:</span>
+          <p>“A vida não te ataca onde você é fraco, te ataca onde você é <strong>perigoso.</strong>” <br> [Inspirado em
+            Ne
+            4:7–8, Gn 37 e 1Sm 18:7–9]
+          </p>
+          <p>"Porque a sabedoria serve de defesa, assim como o dinheiro serve de defesa, mas a vantagem da sabedoria é
+            que ela preserva a vida de quem a possui." <br> [Ec. 7:12]</p>
+        </div>
+
+        <hr class="inu-lace-divider" />
+
+        <span class="glass-kicker">Continue explorando</span>
+        <div class="home-hero-actions" style="margin-top: 12px;">
+          <a href="/sobre/gostos/" class="glass-pill glass-pill--mini">Estante &amp; Gostos →</a>
+          <a href="/sobre/setup/" class="glass-pill glass-pill--mini">Setup &amp; Bancada →</a>
+          <a href="/sobre/conquistas/" class="glass-pill glass-pill--mini">Certificados &amp; IRS 3D →</a>
+        </div>
+      </aside>
     </div>
 
-    <script defer src="/layout.js"></script>
-    <script defer src="/script.js"></script>
+    <!-- MURAL DE RECADOS (GUESTBOOK ANOS 2000 + DISCORD WEBHOOK) -->
+    <section id="mural" class="glass-sheet section-gap inu-curry-collage" data-guestbook>
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Mural da Bancada // Deixa um Salve</span>
+          <h2>Passou por aqui? Deixa um recado</h2>
+          <p class="glass-copy" style="margin-top: 6px; max-width: 62ch;">
+            Vale perguntar sobre algum projeto, recomendar um anime, dar pitaco no setup ou só mandar um oi mesmo. Sem
+            conta, sem login — vai direto pro meu Discord.
+          </p>
+        </div>
+      </div>
 
+      <div class="guestbook-split">
+        <form id="recado-form" class="recado-form" data-recado-form data-origem="sobre">
+          <div class="recado-field">
+            <label for="recado-nome">Como te chamar? (opcional)</label>
+            <input type="text" id="recado-nome" name="nome" class="glass-input" maxlength="60" autocomplete="nickname"
+              placeholder='Seu nome, @nick ou "Visitante aleatório"' />
+          </div>
+
+          <div class="recado-field">
+            <label for="recado-mensagem">Seu recado</label>
+            <textarea id="recado-mensagem" name="mensagem" class="glass-textarea" minlength="3" maxlength="500" required
+              placeholder='Ex.: "Curti o som 5.1 DIY!", "Joga osu! em qual rank?", ou só um salve...'></textarea>
+          </div>
+
+          <!-- Honeypot anti-bot invisível -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="recado-website">Não preencha este campo</label>
+            <input type="text" id="recado-website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="recado-field">
+            <label>Onde isso aparece?</label>
+            <div class="recado-vis-group">
+              <label class="recado-vis-option">
+                <input type="radio" name="visibilidade" value="privado" checked />
+                <strong>Só pro Leo (Discord)</strong>
+                <small>Cai direto no meu canal privado. Ninguém mais lê.</small>
+              </label>
+
+              <label class="recado-vis-option">
+                <input type="radio" name="visibilidade" value="publico" />
+                <strong>Publicar no Mural</strong>
+                <small>Vai pro Discord e, depois que eu aprovar em 1 clique, aparece aqui.</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="recado-form-foot">
+            <span class="recado-char-count" data-char-count>0 / 500</span>
+            <button type="submit" id="recado-submit" class="glass-pill glass-pill--accent">
+              <svg class="ui-icon" aria-hidden="true">
+                <use href="#ui-send"></use>
+              </svg>
+              <span data-submit-label>Mandar pro Discord →</span>
+            </button>
+          </div>
+
+          <p id="recado-status" class="recado-status" data-recado-status role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div>
+          <span class="glass-kicker" style="margin-bottom: 12px;">Bilhetes Pendurados no Mural</span>
+          <div id="recados-list" class="recados-list" data-recados-list>
+            <p class="glass-copy">Carregando recados…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/guestbook.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
 </body>
 
 </html>

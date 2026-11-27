@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup, Bancada &amp; Arsenal | Leonardo P. Soares</title>
+  <meta name="description"
+    content="Minha workstation Ryzen 7 5700G, sistema de som 5.1 DIY, setup dos sonhos, ferramentas que utilizo e ideias na fila." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
+
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+
+<body data-theme="madoka" data-subtheme="homura" data-bg-key="sobre">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <main id="main-content" class="page-stage">
+    <header class="glass-sheet room-hero homura-time-frame inu-curry-collage" style="overflow: hidden;">
+      <div class="homura-gear-backdrop" aria-hidden="true"></div>
+      <div class="theme-ornament homura-clock-crest" aria-hidden="true">
+        <span class="soul-gem-crest soul-gem-crest--homura"></span>
+      </div>
+      <h1 class="glass-title">Quarto, Workstation &amp; Arsenal</h1>
+      <p class="glass-copy" style="max-width: 64ch;">
+        Meu computador principal montado peça por peça, o som surround 5.1 artesanal, o servidor HomeLab 24/7,
+        tudo que já aprendi a operar e os experimentos que estão na fila da bancada.
+      </p>
+      <div class="inu-ribbon-trim" aria-hidden="true"></div>
+    </header>
+
+    <!-- WORKSTATION ATUAL + SETUP DOS SONHOS -->
+    <section class="setup-dual-grid" aria-label="Especificações de hardware">
+      <article class="glass-sheet">
+        <span class="glass-kicker">Em Uso Diário</span>
+        <h2 style="font-size: 24px; font-weight: 200; margin: 6px 0 8px;">Workstation Atual</h2>
+        <p class="glass-copy">
+          Afinada para silêncio absoluto e estabilidade 24/7 com VMs, Docker e HomeLab.
+        </p>
+
+        <ul class="spec-inline-list">
+          <li><span>Gabinete</span><strong>Aerocool XPredator XL-ATX Evil Green (do lixo)</strong></li>
+          <li><span>Processador</span><strong>AMD Ryzen 7 5700G (Underclock &amp; Undervolt)</strong></li>
+          <li><span>Cooler</span><strong>Noctua NH-D15 chromax.black (20 pila na feira do rolo)</strong></li>
+          <li><span>GPU Integrada</span><strong>Radeon Vega 8 iGPU (APU Ryzen 5700G)</strong></li>
+          <li><span>Placa-Mãe</span><strong>ASRock B450M-HDV R4.0</strong></li>
+          <li><span>Memória RAM</span><strong>24 GB DDR4 @ 3934 MHz CL20 (Overclocked. São duas chinesas em flex de 8 e
+              16)</strong></li>
+          <li><span>Armazenamento</span><strong>480GB NVMe M.2 + 900GB SATA SSDs + HDDs 1.5TB + 2TB (todos
+              doados)</strong></li>
+          <li><span>Fonte</span><strong>Aerocool VX-600 — 600W (doado)</strong></li>
+          <li><span>Monitor Principal</span><strong>HP EliteDisplay E243 24" (100 reais na olx)</strong></li>
+          <li><span>Monitor Auxiliar</span><strong>LG FLATRON W1941S 18.5" (doado)</strong></li>
+          <li><span>Sistema</span><strong>Windows 11 Enterprise LTSC + Hyper-V + WSL2/Docker</strong></li>
+          <li><span>Mouse</span><strong>Redragon Lonewolf2 M721-PRO (doado)</strong></li>
+          <li><span>Teclado</span><strong>Redragon Kumara Pro (Custom FOAM MOD · Switch Azul)</strong></li>
+        </ul>
+
+        <hr class="inu-lace-divider" />
+
+        <span class="glass-kicker">Engenharia de Áudio Caseira</span>
+        <h3 style="font-size: 18px; font-weight: 400; margin: 6px 0 8px;">Sistema de Som "5.1" Customizado DIY</h3>
+        <p class="glass-copy" style="font-size: 14px;">
+          Resgatei a soundbar quad-speaker de uma TV de plasma Samsung de 2006 e combinei com um subwoofer LG de home
+          theater,
+          um subwoofer Microlab e satélites R+L ligados à controladora Z-TB21 (Bluetooth 5.0 + AUX) — com toda a fiação
+          e blindagem
+          feitas aproveitando cabos HDMI e VGA antigos!
+        </p>
+
+        <hr class="inu-lace-divider" />
+
+        <span class="glass-kicker">Servidor 24/7 &amp; Protocolo de Bancada</span>
+        <h3 style="font-size: 18px; font-weight: 400; margin: 6px 0 8px;">HomeLab Jellyfin &amp; Etiqueta Técnica</h3>
+        <p class="glass-copy" style="font-size: 14px;">
+          A Workstation roda serviços locais 24/7 — incluindo catálogo próprio no <strong>Jellyfin</strong> (acervo
+          curado em 10-bit / BDRip de <em>Madoka</em>, <em>Made in Abyss</em>, <em>Gosick</em>, <em>Chuunibyou</em> e
+          <em>K-ON!</em>), <code>n8n</code> e túnel privado via Tailscale. Nos reparos de hardware, uso etiqueta
+          padronizada de diagnóstico (<code>SeSi-Li Ca=2,FP vvv</code>) e controle de validade de pasta térmica
+          (<code>GD900</code>).
+        </p>
+      </article>
+
+      <article class="glass-sheet glass-sheet--compact">
+        <span class="glass-kicker">Meta de Upgrade // LLM Compute Rig</span>
+        <h2 style="font-size: 24px; font-weight: 200; margin: 6px 0 8px;">Setup dos Sonhos</h2>
+        <p class="glass-copy">
+          Planejado para inferência de LLMs, Fine-Tuning, DaVinci Resolve pesado e virtualização sem gargalo
+          de VRAM.
+        </p>
+
+        <ul class="spec-inline-list">
+          <li><span>CPU</span><strong>AMD Ryzen 9 9950X (16C / 32T · Zen 5)</strong></li>
+          <li><span>GPU</span><strong>NVIDIA GeForce RTX 5090 32GB GDDR7</strong></li>
+          <li><span>Memória</span><strong>128 GB (4x32GB) DDR5 6000 MHz CL30</strong></li>
+          <li><span>Refrigeração</span><strong>Arctic Liquid Freezer III 420</strong></li>
+          <li><span>Placa-Mãe</span><strong>ASUS ROG Crosshair X870E Hero</strong></li>
+          <li><span>Armazenamento</span><strong>2TB PCIe 5.0 (T705) + 8TB PCIe 4.0 (990 Pro)</strong></li>
+          <li><span>Gabinete</span><strong>Lian Li O11 Dynamic EVO XL</strong></li>
+          <li><span>Fonte</span><strong>Seasonic PRIME TX-1600W 80+ Titanium</strong></li>
+          <li><span>Hipervisor / SO</span><strong>Proxmox VE (Kernel Linux) + VM Windows 11 LTSC Passthrough</strong>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ARSENAL DE FERRAMENTAS INTERATIVO (Ícones reais de 1ed3847) -->
+    <section class="glass-sheet section-gap" aria-labelledby="arsenal-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Stack &amp; Software</span>
+          <h2 id="arsenal-title">Ferramentas que utilizo</h2>
+        </div>
+      </div>
+
+      <div class="arsenal-layout">
+        <div class="tool-chips-grid">
+          <button type="button" class="glass-pill tool-chip is-active" data-tool-btn data-tool-title="Front-end"
+            data-tool-badge="Web Dev"
+            data-tool-desc="Aprendendo na DevClub a trilha Fullstack pra evoluir no front-end e back-end. Me considero iniciante e uso agentes LLM pra ajudar com JS e CSS.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" />
+            <span>Front-end</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="Oracle Cloud VPS (Ubuntu Linux)" data-tool-badge="Infraestrutura"
+            data-tool-desc="Crio, gerencio e mantenho VPS Linux baseada em Debian/Ubuntu (Always Free em Vinhedo), configurando firewall UFW, SSH sem senha e serviços.">
+            <img src="/assets/svg/oracle.svg" alt="" />
+            <span>Oracle Cloud VPS</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="Cloudflared &amp; Zero Trust" data-tool-badge="Usado no site"
+            data-tool-desc="Direciono projetos hospedados na minha workstation por túnel para o meu domínio com proteção contra DDoS, cache e ocultação do IP real.">
+            <img src="https://www.svgrepo.com/show/353564/cloudflare.svg" alt="" />
+            <span>Cloudflare Zero Trust</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="Nginx Proxy Manager &amp; Webmin" data-tool-badge="Reverse Proxy"
+            data-tool-desc="Configuração de Proxy Hosts, certificados SSL e gerenciamento web do servidor Linux.">
+            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nginx-proxy-manager.svg" alt="" />
+            <span>Nginx Proxy Manager</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="Docker &amp; Hyper-V"
+            data-tool-badge="Virtualização"
+            data-tool-desc="Contêineres para serviços locais (Jellyfin, n8n, MCP) + Hyper-V ativado na máquina principal para rodar Linux e Windows em nível 1.">
+            <img src="https://www.svgrepo.com/show/353659/docker-icon.svg" alt="" />
+            <span>Docker &amp; Hyper-V</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="Tailscale · ZeroTier · Playit.gg" data-tool-badge="Redes Privadas"
+            data-tool-desc="Uso para gerir minha rede privada mesh e acessar serviços em casa sem precisar abrir portas públicas no roteador.">
+            <img src="/assets/icons/original/playit.png" alt="" />
+            <span>Tailscale &amp; Playit</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="LM Studio &amp; Ollama"
+            data-tool-badge="IA Local"
+            data-tool-desc="Execução de LLMs locais na minha máquina conectados aos meus projetos via API local.">
+            <img
+              src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/lmstudio.png"
+              alt="" />
+            <span>LM Studio / Ollama</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="MCP Servers"
+            data-tool-badge="Automação IA"
+            data-tool-desc="Integração de servidores MCP em Docker com Claude Desktop, Gemini CLI e modelos locais ou externos.">
+            <img src="/assets/svg/MCP.svg" alt="" />
+            <span>MCP Servers</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="Google Antigravity"
+            data-tool-badge="IDE &amp; Agentes"
+            data-tool-desc="IDE que uso para codar, usando agentes para acelerar partes longas e estruturar meus projetos.">
+            <img src="/assets/svg/antigravity.svg" alt="" />
+            <span>Google Antigravity</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="OpenRouter · AI Studio · Pollinations" data-tool-badge="APIs"
+            data-tool-desc="APIs que uso para testar modelos e gerações mais pesadas que ainda não cabem localmente na minha máquina.">
+            <img
+              src="https://raw.githubusercontent.com/lobehub/lobe-icons/refs/heads/master/packages/static-png/dark/openrouter.png"
+              alt="" />
+            <span>OpenRouter / APIs</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="PuTTY (SSH Private Key)"
+            data-tool-badge="Acesso Remoto"
+            data-tool-desc="Cliente SSH com autenticação por chave privada sem senha para administrar minhas instâncias Ubuntu na Oracle Cloud.">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/putty/putty-original.svg" alt="" />
+            <span>PuTTY (SSH)</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="DaVinci Resolve &amp; Audacity" data-tool-badge="Audiovisual"
+            data-tool-desc="Edição intermediária de vídeo e áudio no DaVinci Resolve + ajustes rápidos de áudio no Audacity.">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/DaVinci_Resolve_17_logo.svg" alt="" />
+            <span>DaVinci &amp; Audacity</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="Figma &amp; Canva"
+            data-tool-badge="Design"
+            data-tool-desc="Uso para criar protótipos (como o Group 29 de /links/), minha logo do zero e composições visuais.">
+            <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/figma-icon.png"
+              alt="" />
+            <span>Figma &amp; Canva</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn data-tool-title="Python &amp; Bash"
+            data-tool-badge="Leitura &amp; CLI"
+            data-tool-desc="Consigo ler scripts em Python e operar sistemas Linux pelo Bash do dia a dia (com foco em aprofundar mais pra frente).">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" />
+            <span>Python &amp; Bash</span>
+          </button>
+
+          <button type="button" class="glass-pill tool-chip" data-tool-btn
+            data-tool-title="Mojo &amp; Astro &amp; Typescript" data-tool-badge="Leitura &amp; AI"
+            data-tool-desc="Aprendendo porque são bons pra usar nos meus projetos">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="" />
+            <span>Mojo &amp; Astro &amp; Typescript</span>
+          </button>
+        </div>
+
+        <aside id="arsenal-inspector" class="arsenal-inspector" aria-live="polite">
+          <span class="glass-kicker" data-inspector-badge>Web Dev</span>
+          <h3 data-inspector-title>HTML · CSS · JavaScript</h3>
+          <p class="glass-copy" data-inspector-desc>
+            Aprendendo na DevClub a trilha Fullstack pra evoluir no front-end e back-end. Me considero iniciante e uso
+            agentes LLM pra ajudar com JS e CSS.
+          </p>
+        </aside>
+      </div>
+
+      <hr class="inu-lace-divider" />
+
+      <!-- O QUE EU SEI FAZER (1ed3847 completo e aberto) -->
+      <span class="glass-kicker" style="margin-bottom: 14px;">O que eu sei fazer na prática</span>
+      <div class="skills-columns">
+        <div class="skills-group">
+          <h3>Hardware &amp; Software</h3>
+          <ul>
+            <li>
+              <strong>Montagem, Manutenção &amp; Modificação de Eletrônicos</strong>
+              Desmontagem, diagnóstico com multímetro, regravação EEPROM (CH341) e mods físicos para adicionar ou
+              liberar funções.
+            </li>
+            <li>
+              <strong>Sistemas Operacionais &amp; Windows Avançado</strong>
+              Instalação e gestão de Windows (IoT LTSC, GPO, Hyper-V, VHDX), Linux (UFW, Webmin) e macOS (Hackintosh).
+            </li>
+            <li>
+              <strong>Docker &amp; Virtualização</strong>
+              Contêineres no Docker Desktop / WSL e máquinas virtuais Linux isoladas.
+            </li>
+          </ul>
+        </div>
+
+        <div class="skills-group">
+          <h3>Redes, IA &amp; Audiovisual</h3>
+          <ul>
+            <li>
+              <strong>Redes Privadas, Reverse Proxy &amp; Zero Trust</strong>
+              Tailscale, ZeroTier, Nginx Proxy Manager com SSL, Cloudflared tunnels, Cloudflare Zero Trust, subdomínios
+              via FreeDNS e deploy GitHub → Vercel.
+            </li>
+            <li>
+              <strong>IA Local, Voz &amp; APIs</strong>
+              Ollama, LM Studio, MCP Servers, setup básico do OpenClaw, OpenRouter, Google AI Studio, Pollinations, além
+              de Stable Diffusion, Applio (RVC), chatterbox e LuxTTS (faz tempo que não mexo nesses últimos por estar
+              sem GPU dedicada).
+            </li>
+            <li>
+              <strong>Audiovisual &amp; Design</strong>
+              Edição intermediária no DaVinci Resolve, Audacity e prototipação no Figma e Canva.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANCADA & RADARES VIVOS -->
+    <section class="glass-sheet section-gap inu-curry-collage" aria-labelledby="radares-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Na Fila da Bancada</span>
+          <h2 id="radares-title">Quero Fazer &amp; Aprender</h2>
+        </div>
+        <a href="/projetos/" class="glass-pill glass-pill--mini">Ver "Na Prancheta" em /projetos/ →</a>
+      </div>
+
+      <div class="radares-grid">
+        <article class="radar-item">
+          <h3>Dashpage Pessoal (OS Local)</h3>
+          <p>Hub privado rodando 24/7 na Workstation integrado direto ao meu cofre de notas Markdown e arquivos JSON —
+            unificando rotina, fila de reparos, telemetria e serviços locais.</p>
+        </article>
+        <article class="radar-item">
+          <h3>Notebook Linux com Placa de Galaxy S10+</h3>
+          <p>Transformar a placa de um Samsung Galaxy S10+ em um notebook Linux DIY com carcaça própria, dissipador pro
+            Exynos, bateria grande e hub USB-C/HDMI interno.</p>
+        </article>
+
+        <article class="radar-item">
+          <h3>Modelagem CAD &amp; Impressão 3D</h3>
+          <p>Aprofundar em CAD para fabricar peças mecânicas, suportes e carcaças customizadas pros meus mods de
+            eletrônica.</p>
+        </article>
+        <article class="radar-item">
+          <h3>Eletrotécnica e Música</h3>
+          <p>Estudar eletrotécnica pra projetos DIY mais ambiciosos e teoria musical (meta: bateria, piano e violino).
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
+</body>
+
+</html>

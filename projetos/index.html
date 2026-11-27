@@ -2,497 +2,684 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projetos | Leonardo P. Soares</title>
-    <meta name="description"
-        content="Projetos de Leonardo P. Soares — website pessoal, infraestrutura em nuvem, workstation custom, workloads de IA, servidor local e mais.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos | Leonardo P. Soares</title>
+  <meta name="description"
+    content="Laboratório de ideias, infraestrutura, IA local, hardware e projetos construídos na prática por Leonardo P. Soares." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
 
-    <!-- Script síncrono anti-FOUC (Prevenção de flash de tema) -->
-    <script>
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.add('light', 'light-theme');
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
         }
-    </script>
+      } catch (e) { }
+    })();
+  </script>
 
-    <!-- Fontes Google Otimizadas (display=swap, zero CLS) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 
-<body data-theme="gosick">
+<body data-theme="gosick" data-bg-key="projetos">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-    <div class="content-wrapper">
-        <header class="hero glass-panel">
-            <h1>Meus Projetos</h1>
-            <p class="subtitle">Laboratório de ideias, infraestrutura e aprendizado contínuo.</p>
-        </header>
+  <main id="main-content" class="page-stage">
+    <header class="glass-sheet room-hero gosick-filigree-corners gosick-library-hero">
+      <div class="theme-ornament gosick-wax-seal" aria-hidden="true">
+        <span>ST. M</span>
+        <small>ARCHIVE</small>
+      </div>
+      <h1 class="glass-title gosick-case-title">Meus Projetos</h1>
+      <p class="glass-copy" style="max-width: 64ch;">
+        Laboratório de ideias, infraestrutura e aprendizado contínuo. Cada dossiê abaixo guarda o que construí,
+        por que resolvi inventar isso e onde deu certo (ou ainda está em obra).
+      </p>
 
-        <!-- Filtros -->
-        <div class="project-filters">
-            <button class="filter-btn active" data-filter="all"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-vintage-book"></use></svg> Todos</button>
-            <button class="filter-btn" data-filter="web"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-locket"></use></svg> Web</button>
-            <button class="filter-btn" data-filter="infra"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-pipe"></use></svg> Infra</button>
-            <button class="filter-btn" data-filter="ia"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-locket"></use></svg> IA</button>
-            <button class="filter-btn" data-filter="hardware"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-pipe"></use></svg> Hardware</button>
-            <button class="filter-btn" data-filter="outros"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-dress-bow"></use></svg> Outros</button>
+      <div class="home-hero-actions" style="margin-top: 18px;" role="group" aria-label="Filtrar projetos por área">
+        <button type="button" class="glass-pill glass-pill--mini is-active" data-proj-filter="all">Todos (13)</button>
+        <button type="button" class="glass-pill glass-pill--mini" data-proj-filter="web">Web</button>
+        <button type="button" class="glass-pill glass-pill--mini" data-proj-filter="infra">Infra</button>
+        <button type="button" class="glass-pill glass-pill--mini" data-proj-filter="ia">IA Local</button>
+        <button type="button" class="glass-pill glass-pill--mini" data-proj-filter="hardware">Hardware</button>
+        <button type="button" class="glass-pill glass-pill--mini" data-proj-filter="outros">Lua &amp; Outros</button>
+      </div>
+      <p data-proj-status
+        style="margin-top: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">
+        Mostrando todos os 13 projetos
+      </p>
+    </header>
+
+    <section class="gosick-dossier-grid" aria-label="Dossiês de projetos">
+
+
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="web">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">Polus</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Em Breve · GNU AGPLv3</span>
         </div>
 
-        <main class="projects-container">
+        <div class="case-tags">
+          <span class="case-tag">HTML</span>
+          <span class="case-tag">CSS</span>
+          <span class="case-tag">JavaScript</span>
+          <span class="case-tag">TypeScript</span>
+          <span class="case-tag">13 Eixos · TRI + CAT</span>
+        </div>
 
-            <article class="project-card" data-category="web">
-                <div class="project-header">
-                    <h2 class="project-title">Diagnóstico Técnico (Ajuda)</h2>
-                    <div class="status-badge"
-                        style="background: rgba(212, 175, 55, 0.15); color: var(--accent-gold); border: 1px solid rgba(212, 175, 55, 0.3);">
-                        <svg class="anime-icon"><use href="#icon-locket"></use></svg> Em Desenvolvimento</div>
-                </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Observatório político multidimensional em 13 eixos ortogonais com engine CAT Bayesiano + trade-offs e metodologia V-Dem, WVS 7 e MARPOR — reunindo 276 ideologias mapeadas, 784 figuras históricas, 320 países/regimes e 207 partidos reais.</p>
+          <p><strong>Por Que:</strong> Uma linha única esquerda-direita achata o pensamento político real. Derivei e expandi ideias de projetos open-source do 12axes reconstruindo tudo com embasamento em ciência política e psicologia.</p>
+        </div>
 
-                <div class="tech-stack">
-                    <span class="tech-pill">HTML</span>
-                    <span class="tech-pill">CSS</span>
-                    <span class="tech-pill">JavaScript</span>
-                    <span class="tech-pill">JSON</span>
-                    <span class="tech-pill">Vercel</span>
-                    <span class="tech-pill">GitHub</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Minha página de técnico de TI, junto com uma ferramenta para o cliente achar a estimativa de
-                        preço e tempo de serviço antes de me contratar. Feito com HTML, CSS e JS e com deploy no Vercel
-                        com GitHub.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Por Que:</h4>
-                    <p>A maior parte dos técnicos tem apenas uma página que mostra um link pro whatsapp, assim algumas
-                        pessoas se desinteressam e nem sequer entram em contato. Eu queria algo que já desse ao cliente
-                        o que ele precisa saber, o que também economiza meu tempo caso alguém queira um tipo de serviço
-                        que eu não ofereça.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Milestones:</h4>
-                    <ul class="milestones">
-                        <li class="done">Criar o layout standalone "Aero Glass" e responsivo.</li>
-                        <li class="done">Refatorar dados fixos para buscar dinamicamente com manipulação de DOM pelo
-                            JavaScript (Fetch API + JSON).</li>
-                        <li class="done">Implementar e polir as páginas complementares de "Avaliações" e "Trabalhos".
-                        </li>
-                        <li>Separar totalmente em um subdomínio (Ex: ajuda.meusite.com).</li>
-                        <li>Lançamento final para clientes.</li>
-                    </ul>
-                </div>
-
-                <div class="project-section" style="margin-top: 30px;">
-                    <a href="/ajuda/index.html" target="_blank" class="btn-secondary"
-                        style="display: inline-flex; align-items: center; gap: 10px;">
-                        <svg class="anime-icon"><use href="#icon-locket"></use></svg> Ver Prévia do Projeto
-                    </a>
-                </div>
-
-                <button class="toggle-media-btn" onclick="toggleProjectMedia(this)">
-                    <svg class="anime-icon"><use href="#icon-vintage-book"></use></svg> Ver Capturas de Tela <i class="fas fa-chevron-down"></i>
-                </button>
-                <div class="project-media-collapse">
-                    <div class="project-carousel" data-current-slide="0">
-                        <div class="carousel-track-container">
-                            <div class="carousel-track">
-                                <div class="carousel-slide active">
-                                    <img src="/assets/ajuda-main.png" alt="Painel de Diagnóstico Técnico"
-                                        class="carousel-img">
-                                    <div class="carousel-caption">Landing Page do site.</div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <img src="/assets/ajuda-resolve.png" alt="Interface de Atendimento"
-                                        class="carousel-img">
-                                    <div class="carousel-caption">Exemplo da página final que o cliente cai.</div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <img src="/assets/ajuda-review.png" alt="Página de Avaliações" class="carousel-img">
-                                    <div class="carousel-caption">Página com as avaliações que me deram.</div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <img src="/assets/ajuda-work.png" alt="Página de Trabalhos" class="carousel-img">
-                                    <div class="carousel-caption">Página com os trabalhos que me deram e que já
-                                        realizei.</div>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="carousel-control-btn prev-btn" onclick="shiftSlide(this, -1)">‹</button>
-                        <button class="carousel-control-btn next-btn" onclick="shiftSlide(this, 1)">›</button>
-                        <div class="carousel-indicators">
-                            <span class="indicator-dot active" onclick="goToSlide(this, 0)"></span>
-                            <span class="indicator-dot" onclick="goToSlide(this, 1)"></span>
-                            <span class="indicator-dot" onclick="goToSlide(this, 2)"></span>
-                            <span class="indicator-dot" onclick="goToSlide(this, 3)"></span>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card" data-category="web">
-                <div class="project-header">
-                    <h2 class="project-title">Meu Website</h2>
-                    <div class="status-badge"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-vintage-book"></use></svg> Repositório Público</div>
-                </div>
-                <div class="github-stats-container" data-repo="webglossdev/website">
-                    <div class="stat-loading">Carregando dados do GitHub...</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">HTML</span>
-                    <span class="tech-pill">CSS</span>
-                    <span class="tech-pill">JavaScript</span>
-                    <span class="tech-pill">GitHub</span>
-                    <span class="tech-pill">Vercel</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Esse website que você está acessando agora, hospedado na Vercel com deploy automático via GitHub.
-                        Anteriormente rodava em uma VPS da Oracle Cloud com Nginx & Nginx Proxy Manager.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Por Que:</h4>
-                    <p>Eu queria ter um website pessoal para mostrar mais sobre mim e outras coisas, e também
-                        aprender mais sobre desenvolvimento web. Esse projeto me ajudou a entender melhor HTML, e
-                        JavaScript.
-                    </p>
-                </div>
-
-                <div class="project-section" style="margin-top: 30px;">
-                    <a href="https://github.com/webglossdev/website" target="_blank" class="btn-secondary"
-                        style="display: inline-flex; align-items: center; gap: 10px;">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                        </svg>
-                        Acessar Repositório
-                    </a>
-                </div>
-
-                <button class="toggle-media-btn" onclick="toggleProjectMedia(this)">
-                    <svg class="anime-icon"><use href="#icon-vintage-book"></use></svg> Ver Capturas de Tela <i class="fas fa-chevron-down"></i>
-                </button>
-                <div class="project-media-collapse">
-                    <div class="project-carousel" data-current-slide="0">
-                        <div class="carousel-track-container">
-                            <div class="carousel-track">
-                                <div class="carousel-slide active">
-                                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800"
-                                        alt="Home do Portfólio" class="carousel-img">
-                                    <div class="carousel-caption">Home Page com Tema Escuro e Efeitos Partículas</div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?w=800"
-                                        alt="Código Fonte do Portfólio" class="carousel-img">
-                                    <div class="carousel-caption">Estrutura de Código no VS Code e Design Glassmorphic
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="carousel-control-btn prev-btn" onclick="shiftSlide(this, -1)">‹</button>
-                        <button class="carousel-control-btn next-btn" onclick="shiftSlide(this, 1)">›</button>
-                        <div class="carousel-indicators">
-                            <span class="indicator-dot active" onclick="goToSlide(this, 0)"></span>
-                            <span class="indicator-dot" onclick="goToSlide(this, 1)"></span>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card" data-category="web">
-                <div class="project-header">
-                    <h2 class="project-title">Calendário Olímpico</h2>
-                    <div class="status-badge"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-locket"></use></svg> Público</div>
-                </div>
-                <div class="github-stats-container" data-repo="webglossdev/Calendario-Olimpico">
-                    <div class="stat-loading">Carregando dados do GitHub...</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">HTML</span>
-                    <span class="tech-pill">CSS</span>
-                    <span class="tech-pill">JavaScript</span>
-                    <span class="tech-pill">JSON (Base de dados)</span>
-                    <span class="tech-pill">Vercel</span>
-                    <span class="tech-pill">Github</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Um website que centraliza todas as olimpíadas científicas brasileiras do ano: datas de provas e
-                        inscrição, matérias que caem, séries que podem participar e links para estudo específico de cada
-                        prova.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Por Que:</h4>
-                    <p>Eu participava de várias olimpíadas e notei que era muito difícil encontrar todas as informações
-                        organizadas em um só lugar. Decidi criar essa ferramenta para ajudar outros estudantes.</p>
-                </div>
-
-                <div class="project-section" style="margin-top: 30px;">
-                    <a href="https://calendario-olimpico.vercel.app" target="_blank" class="btn-secondary"
-                        style="display: inline-flex; align-items: center; gap: 10px;">
-                        <svg class="anime-icon"><use href="#icon-locket"></use></svg> Acessar o Site
-                    </a>
-                </div>
-
-                <button class="toggle-media-btn" onclick="toggleProjectMedia(this)">
-                    <svg class="anime-icon"><use href="#icon-vintage-book"></use></svg> Ver Capturas de Tela <i class="fas fa-chevron-down"></i>
-                </button>
-                <div class="project-media-collapse">
-                    <div class="project-carousel" data-current-slide="0">
-                        <div class="carousel-track-container">
-                            <div class="carousel-track">
-                                <div class="carousel-slide active">
-                                    <img src="/assets/c1.png" alt="Página Inicial do Calendário Olímpico"
-                                        class="carousel-img">
-                                    <div class="carousel-caption">Página Inicial do Calendário Olímpico</div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <img src="/assets/c2.png" alt="Lista de Olimpíadas" class="carousel-img">
-                                    <div class="carousel-caption">Lista Centralizada de Olimpíadas Científicas</div>
-                                </div>
-                                <div class="carousel-slide">
-                                    <img src="/assets/c3.png" alt="Página de Detalhes" class="carousel-img">
-                                    <div class="carousel-caption">Área de Cronogramas, Links de Inscrição e Estudos
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="carousel-control-btn prev-btn" onclick="shiftSlide(this, -1)">‹</button>
-                        <button class="carousel-control-btn next-btn" onclick="shiftSlide(this, 1)">›</button>
-                        <div class="carousel-indicators">
-                            <span class="indicator-dot active" onclick="goToSlide(this, 0)"></span>
-                            <span class="indicator-dot" onclick="goToSlide(this, 1)"></span>
-                            <span class="indicator-dot" onclick="goToSlide(this, 2)"></span>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-card" data-category="infra">
-                <div class="project-header">
-                    <h2 class="project-title">Infraestrutura em Nuvem</h2>
-                    <div class="status-badge"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-pipe"></use></svg> Privado</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">Oracle Cloud</span>
-                    <span class="tech-pill">Nginx</span>
-                    <span class="tech-pill">Nginx Proxy Manager</span>
-                    <span class="tech-pill">Linux (Ubuntu 22.04)</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Meu VPS da Oracle Cloud (Forever-Free Tier | Vinhedo) com Ubuntu 22.04 para rodar alguns projetos
-                        leves. Utilizando Nginx Proxy Manager para gerenciar subdomínio/reverse proxy com certificado
-                        SSL.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Por Que:</h4>
-                    <p>Eu queria hospedar meu próprio website e serviços sem pagar e sem usar minha própria
-                        máquina, então peguei um VPS simples e gratuito.</p>
-                </div>
-
-
-            </article>
-
-            <article class="project-card" data-category="hardware">
-                <div class="project-header">
-                    <h2 class="project-title">Workstation Custom</h2>
-                    <div class="status-badge"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-pipe"></use></svg> Privado</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">Hardware</span>
-                    <span class="tech-pill">Software (BIOS)</span>
-                    <span class="tech-pill">Figma (Design)</span>
-                    <span class="tech-pill">3D Modeling em CAD</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Minha máquina pessoal que estou construindo lentamente, feita para rodar tudo que preciso
-                        com peças escolhidas, montadas, configuradas, customizadas e com overclock por mim mesmo.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Milestones:</h4>
-                    <ul class="milestones">
-                        <li class="done">Ter a máquina "básica/base"</li>
-                        <li class="done">Saber as peças que vou comprar e planejamento de gasto</li>
-                        <li>Comprar as peças novas e montar a workstation.</li>
-                        <li>Fazer a Customização da Workstation, físico e digital.</li>
-                    </ul>
-                </div>
-
-
-            </article>
-
-            <article class="project-card" data-category="ia">
-                <div class="project-header">
-                    <h2 class="project-title">Playground e Workloads de IA</h2>
-                    <div class="status-badge"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-locket"></use></svg> Privado</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">Ollama / LLM Studio</span>
-                    <span class="tech-pill">Applio</span>
-                    <span class="tech-pill">MCP Docker</span>
-                    <span class="tech-pill">Stable Diffusion e LoRA</span>
-                    <span class="tech-pill">Python</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Workloads de IA que rodam localmente na minha máquina, para trabalho e diversão. LLMs,
-                        Inferência de Voz com IA, Geração de imagens com Stable Diffusion e treinamento com LoRA.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Milestones:</h4>
-                    <ul class="milestones">
-                        <li class="done">Aprender mais sobre os conceitos básicos e teóricos.</li>
-                        <li>Começar a aplicação prática intensiva após o upgrade da máquina.</li>
-                    </ul>
-                </div>
-
-
-            </article>
-
-            <article class="project-card" data-category="infra">
-                <div class="project-header">
-                    <h2 class="project-title">Servidor Local</h2>
-                    <div class="status-badge"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-pipe"></use></svg> Privado</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">Tailscale / ZeroTier One</span>
-                    <span class="tech-pill">Minecraft Server (mcss)</span>
-                    <span class="tech-pill">Playit.gg</span>
-                    <span class="tech-pill">Jellyfin</span>
-                    <span class="tech-pill">Docker Compose</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Serviços para mim e meus amigos rodando localmente: Jellyfin para streaming privado,
-                        Servidor de Minecraft, Playit.gg para IP público sem port forwarding, Docker Desktop e
-                        Tailscale/ZeroTier para acesso remoto.</p>
-                </div>
-
-                <div class="project-section">
-                    <h4>Milestones:</h4>
-                    <ul class="milestones">
-                        <li class="done">Configurar e subir todos esses serviços na máquina atual.</li>
-                        <li>Transicionar completamente do ZeroTier ao Tailscale.</li>
-                        <li>Upgrade na máquina pra rodar tudo 24/7.</li>
-                    </ul>
-                </div>
-
-
-            </article>
-
-            <article class="project-card" data-category="outros">
-                <div class="project-header">
-                    <h2 class="project-title">Lua UI Hub (Ambiente Roblox)</h2>
-                    <div class="status-badge public"><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-dress-bow"></use></svg> Repositório Público Arquivado</div>
-                </div>
-
-                <div class="tech-stack">
-                    <span class="tech-pill">Lua</span>
-                    <span class="tech-pill">UI Libraries</span>
-                    <span class="tech-pill">Roblox Engine</span>
-                </div>
-
-                <div class="project-section">
-                    <h4>O Quê e Como:</h4>
-                    <p>Um hub GUI de scripts para jogos na plataforma Roblox, feito completamente em Lua com a UI
-                        Library "OrionLib".</p>
-                </div>
-
-                <div class="project-section" style="margin-top: 30px;">
-                    <a href="https://github.com/webglossdev/Orionlib/tree/main" target="_blank" class="btn-secondary"
-                        style="display: inline-flex; align-items: center; gap: 10px;">
-                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                        </svg>
-                        Acessar Repositório
-                    </a>
-                </div>
-
-
-            </article>
-
-        </main>
-
-        <!-- Projetos Futuros -->
-        <section class="future-projects">
-            <div class="section-header">
-                <h2 class="section-title"><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-vintage-book"></use></svg> Na Prancheta</h2>
+        <div class="proj-carousel" aria-label="Capturas do Polus">
+          <div class="proj-carousel__viewport">
+            <div class="proj-carousel__track">
+              <div class="proj-carousel__slide is-active">
+                <img src="/assets/previews/original/polus.png" alt="Página Inicial do Polus" loading="lazy" />
+                <div class="proj-carousel__caption">Página Inicial do Polus — Observatório Político 13D</div>
+              </div>
             </div>
-            <p style="text-align: center; margin-bottom: 30px; color: var(--text-secondary);">Projetos que estão
-                aguardando apenas eu adquirir mais experiência técnica.</p>
+          </div>
+        </div>
 
-            <div class="future-timeline">
-                <div class="future-card">
-                    <h3><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-locket"></use></svg> Website de Playground e Ferramentas IA</h3>
-                    <p>Website onde usuários acessam diversas ferramentas de IA, incluindo modelos locais e API
-                        para integrar em projetos. Open WebUI + Applio + planos gratuitos e pagos.</p>
-                </div>
+        <div class="home-hero-actions">
+          <a href="https://polus.webglossdev.tech/" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Site</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+          <a href="https://github.com/webglossdev/polus" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Repositório</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
 
-                <div class="future-card">
-                    <h3><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-pipe"></use></svg> Casa Inteligente</h3>
-                    <p>Automatizar minha casa inteira com aparelhos modulares conectados. Sistema centralizado
-                        de controle com foco em automação e economia máxima de energia.</p>
-                </div>
 
-                <div class="future-card">
-                    <h3><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-pipe"></use></svg> Robô Humanoide Controlado por IA</h3>
-                    <p>Robô funcional com exterior impresso em 3D, atuadores mecânicos, e cérebro processado
-                        por IA multimodal local (inspirado no Gemini Robotics).</p>
-                </div>
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="web">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">Calendário Olímpico</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Público</span>
+        </div>
 
-                <div class="future-card">
-                    <h3><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-dress-bow"></use></svg> Bicicleta Elétrica DIY</h3>
-                    <p>Bicicleta elétrica do zero: células de lítio, pack de bateria customizado, motor de cubo
-                        e painel customizado (talvez com PCB desenhada por mim).</p>
-                </div>
+        <div class="gh-metrics-row" data-github-repo="webglossdev/Calendario-Olimpico"></div>
 
-                <div class="future-card">
-                    <h3><svg class="anime-icon" style="color: var(--accent-emerald);"><use href="#icon-locket"></use></svg> Meu Próprio Android Custom (OS)</h3>
-                    <p>Fork do AOSP com KernelSU Next, otimizações de scheduler/kernel e remoção de bloatware.
-                        Possível versão GSI no GitHub para a comunidade.</p>
-                </div>
+        <div class="case-tags">
+          <span class="case-tag">HTML</span>
+          <span class="case-tag">CSS</span>
+          <span class="case-tag">JavaScript</span>
+          <span class="case-tag">Vercel</span>
+          <span class="case-tag">GNU AGPLv3</span>
+        </div>
 
-                <div class="future-card">
-                    <h3><svg class="anime-icon" style="color: var(--accent-gold);"><use href="#icon-vintage-book"></use></svg> Meus próprios apps e ferramentas</h3>
-                    <p>Criar minhas próprias versões de ferramentas e apps que eu uso do zero quando tiver
-                        conhecimento suficiente em programação.</p>
-                </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Um website que centraliza todas as olimpíadas científicas brasileiras do
+            ano: datas de provas e inscrição, matérias que caem, séries elegíveis, acervo de provas anteriores e API pública.</p>
+          <p><strong>Por Que:</strong> Eu participava de várias olimpíadas e notei que era muito difícil encontrar todas
+            as informações organizadas em um só lugar. Decidi criar essa ferramenta para ajudar outros estudantes.</p>
+        </div>
+
+        <div class="proj-carousel" aria-label="Capturas do Calendário Olímpico">
+          <div class="proj-carousel__viewport">
+            <div class="proj-carousel__track">
+              <div class="proj-carousel__slide is-active">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/c1.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/c1.webp" />
+                  <img src="/assets/previews/original/c1.png" alt="Página Inicial do Calendário Olímpico"
+                    loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Página Inicial do Calendário Olímpico</div>
+              </div>
+              <div class="proj-carousel__slide">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/c2.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/c2.webp" />
+                  <img src="/assets/previews/original/c2.png" alt="Lista Centralizada de Olimpíadas" loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Lista Centralizada de Olimpíadas Científicas</div>
+              </div>
+              <div class="proj-carousel__slide">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/c3.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/c3.webp" />
+                  <img src="/assets/previews/original/c3.png" alt="Cronogramas e Links de Estudo" loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Área de Cronogramas, Inscrição e Estudos</div>
+              </div>
             </div>
-        </section>
+          </div>
+          <div class="proj-carousel__controls">
+            <button type="button" class="glass-pill proj-carousel__prev" aria-label="Slide anterior">‹</button>
+            <button type="button" class="glass-pill proj-carousel__next" aria-label="Próximo slide">›</button>
+          </div>
+          <div class="proj-carousel__dots"></div>
+        </div>
 
-    </div>
-    <script defer src="/layout.js"></script>
-    <script defer src="/script.js"></script>
+        <div class="home-hero-actions">
+          <a href="https://calendario-olimpico.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Site</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+          <a href="https://github.com/webglossdev/Calendario-Olimpico" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Repositório</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="web">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">praça.</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Público</span>
+        </div>
+
+        <div class="gh-metrics-row" data-github-repo="webglossdev/praca"></div>
+
+        <div class="case-tags">
+          <span class="case-tag">Astro</span>
+          <span class="case-tag">Python</span>
+          <span class="case-tag">TypeScript</span>
+          <span class="case-tag">HTML</span>
+          <span class="case-tag">CSS</span>
+          <span class="case-tag">GNU AGPLv3</span>
+        </div>
+
+        <div class="case-prose">
+          <p><strong>O Quê é:</strong> Observatório aberto de política e governo brasileiro em interface estática rápida e citável, com 594 perfis reais da Câmara (513 deputados) e do Senado (81 senadores), mandatos, votações, despesas e fontes datadas — sem rastreadores.</p>
+          <p><strong>Por Que:</strong> Eu quero uma plataforma única, gratuita e de código aberto que me permita checar o governo e seus integrantes com atribuição verificável.</p>
+        </div>
+
+        <div class="proj-carousel" aria-label="Capturas do projeto praça.">
+          <div class="proj-carousel__viewport">
+            <div class="proj-carousel__track">
+              <div class="proj-carousel__slide is-active">
+                <img src="/assets/previews/original/praca.png" alt="Página Inicial do projeto praça." loading="lazy" />
+                <div class="proj-carousel__caption">Página Inicial do praça.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="https://webglossdev.github.io/praca/" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Site</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+          <a href="https://github.com/webglossdev/praca" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Repositório</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- CEFET-RJ 2027 (Novo repositório público) -->
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="web">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">CEFET-RJ 2027 — Plataforma de Estudos</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Público</span>
+        </div>
+
+        <div class="gh-metrics-row" data-github-repo="webglossdev/CEFET"></div>
+
+        <div class="case-tags">
+          <span class="case-tag">HTML5</span>
+          <span class="case-tag">CSS3</span>
+          <span class="case-tag">JavaScript ES6+</span>
+          <span class="case-tag">Liquid Glass</span>
+          <span class="case-tag">Offline-First</span>
+          <span class="case-tag">GNU AGPLv3</span>
+        </div>
+
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Plataforma aberta, ultraveloz e anti-decoreba — sem NPM nem dependências — com progresso salvo offline em LocalStorage e interface Apple Liquid Glass para estudo focado no Processo Seletivo do Ensino Médio Técnico Integrado do CEFET-RJ 2027 (Campus Maracanã).</p>
+          <p><strong>Por Que:</strong> Ajudar outros estudantes que querem passar na prova do CEFET-RJ com material organizado, leve e acessível gratuitamente.</p>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="https://cefet-eta.vercel.app" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Site</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+          <a href="https://github.com/webglossdev/CEFET" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--accent">
+            <span>Acessar o Repositório</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- ProjectBEA Fork (Novo repositório público) -->
+      <article class="glass-sheet gosick-case" data-cats="ia outros">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 22px; margin-top: 4px;">ProjectBEA (Fork &amp; Contribuições)</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Fork · Contribuição</span>
+        </div>
+
+        <div class="gh-metrics-row" data-github-repo="webglossdev/projectBEA"></div>
+
+        <div class="case-tags">
+          <span class="case-tag">Python</span>
+          <span class="case-tag">IA Persona</span>
+          <span class="case-tag">Docker</span>
+          <span class="case-tag">Discord / Telegram / Twitch / Minecraft</span>
+        </div>
+
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Versão modificada do ProjectBEA — uma engine de persona de IA sempre ativa que conversa, joga Minecraft e lembra de você entre sessões usando a mesma mente em Discord, Telegram, Twitch e servidor Minecraft.</p>
+          <p><strong>Por Que:</strong> Adicionar melhorias e recursos que considero úteis no dia a dia e contribuir de volta com o repositório oficial.</p>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="https://github.com/webglossdev/projectBEA" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--mini">
+            <span>Acessar o Repositório</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+          <a href="https://projectbea.emqnuele.dev/" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--mini">
+            <span>Site Oficial</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+
+
+      <!-- CASO 02: Desbloqueio CFW Epson XP-241 -->
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="hardware">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">Desbloqueio CFW Epson XP-241</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Hardware Mod</span>
+        </div>
+
+        <div class="case-tags">
+          <span class="case-tag">EEPROM SOP8</span>
+          <span class="case-tag">CH341 3.3V Mod</span>
+          <span class="case-tag">Firmware .bin</span>
+        </div>
+
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Gravação direta dos dois chips EEPROM da placa lógica com programadora CH341
+            modificada para 3.3V e garra jacaré SOP8, convertendo a impressora para firmware sem bloqueio de chip de
+            cartucho.</p>
+          <p><strong>Por Que:</strong> Cobravam quase R$ 300 por um desbloqueio — passei dois dias pesquisando até fazer
+            de graça e documentei tudo sem anúncios ou malware no blog.</p>
+        </div>
+
+        <div class="proj-carousel" aria-label="Foto da placa Epson XP-241">
+          <div class="proj-carousel__viewport">
+            <div class="proj-carousel__track">
+              <div class="proj-carousel__slide is-active">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/xp-241tut.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/xp-241tut.webp" />
+                  <img src="/assets/previews/original/xp-241tut.png" alt="Placa lógica Epson XP-241 com CIs EEPROM"
+                    loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Identificação dos dois CIs EEPROM na placa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="/blog/?post=04-08-2026-12.24_1" class="glass-pill glass-pill--accent">Ler Tutorial Completo →</a>
+          <a href="/posts/04-08-2026-12.24_1.html" class="glass-pill glass-pill--mini">Downloads (.bin / Driver)</a>
+        </div>
+      </article>
+
+      <!-- CASO 03: Diagnóstico Técnico (/ajuda) -->
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="web hardware">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">Diagnóstico Técnico (/ajuda)</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Em Desenvolvimento</span>
+        </div>
+
+        <div class="case-tags">
+          <span class="case-tag">HTML</span>
+          <span class="case-tag">CSS</span>
+          <span class="case-tag">JavaScript</span>
+
+        </div>
+
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Minha página de técnico de TI com um quiz interativo em JSON para o cliente
+            estimar custo e prazo antes mesmo de entrar em contato.</p>
+          <p><strong>Por Que:</strong> A maior parte dos técnicos mostra só um botão de WhatsApp e as pessoas desanimam.
+            Assim o cliente já vê o que precisa e nós dois economizamos tempo.</p>
+        </div>
+
+        <ul class="case-milestones">
+          <li class="is-done">Criar layout standalone responsivo e árvore dinâmica via <code>quiz.json</code>.</li>
+          <li class="is-done">Implementar subpáginas de Trabalhos, Avaliações e Admin SHA-256.</li>
+          <li>Popular dados reais de avaliações/trabalhos e lançar em subdomínio próprio.</li>
+        </ul>
+
+        <div class="proj-carousel" aria-label="Capturas do Diagnóstico Técnico">
+          <div class="proj-carousel__viewport">
+            <div class="proj-carousel__track">
+              <div class="proj-carousel__slide is-active">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/ajuda-main.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/ajuda-main.webp" />
+                  <img src="/assets/previews/original/ajuda-main.png" alt="Landing Page do Diagnóstico"
+                    loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Landing Page do Diagnóstico Técnico</div>
+              </div>
+              <div class="proj-carousel__slide">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/ajuda-resolve.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/ajuda-resolve.webp" />
+                  <img src="/assets/previews/original/ajuda-resolve.png" alt="Tela de resultado e estimativa"
+                    loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Resultado final com estimativa de custo e prazo</div>
+              </div>
+              <div class="proj-carousel__slide">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/ajuda-review.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/ajuda-review.webp" />
+                  <img src="/assets/previews/original/ajuda-review.png" alt="Página de avaliações" loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Página de avaliações</div>
+              </div>
+              <div class="proj-carousel__slide">
+                <picture>
+                  <source type="image/avif" srcset="/assets/previews/avif/ajuda-work.avif" />
+                  <source type="image/webp" srcset="/assets/previews/webp/ajuda-work.webp" />
+                  <img src="/assets/previews/original/ajuda-work.png" alt="Página de trabalhos" loading="lazy" />
+                </picture>
+                <div class="proj-carousel__caption">Página de trabalhos realizados</div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-carousel__controls">
+            <button type="button" class="glass-pill proj-carousel__prev" aria-label="Slide anterior">‹</button>
+            <button type="button" class="glass-pill proj-carousel__next" aria-label="Próximo slide">›</button>
+          </div>
+          <div class="proj-carousel__dots"></div>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="/ajuda/" target="_blank" rel="noopener noreferrer" class="glass-pill glass-pill--accent">
+            <span>Abrir Prévia (/ajuda)</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- CASO 04: Meu Website -->
+      <article class="glass-sheet gosick-case gosick-filigree-corners" data-cats="web">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 23px; margin-top: 4px;">Meu Website (webglossdev.tech)</h2>
+          </div>
+
+        </div>
+
+        <div class="gh-metrics-row" data-github-repo="webglossdev/website"></div>
+
+        <div class="case-tags">
+          <span class="case-tag">HTML</span>
+          <span class="case-tag">'Liquid Glass' CSS</span>
+          <span class="case-tag">Vanilla JS</span>
+          <span class="case-tag">Vercel</span>
+          <span class="case-tag">Cloudflare</span>
+        </div>
+
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Esse website que você está acessando agora, hospedado na Vercel com deploy
+            automático via GitHub (anteriormente rodava numa VPS Oracle Cloud com Nginx Proxy Manager).</p>
+          <p><strong>Por Que:</strong> Eu queria ter um espaço pessoal criativo na web — inspirado nos sites dos anos
+            2000, nos meus animes favoritos e na estética Liquid Glass do cartão <code>/links/</code>.</p>
+        </div>
+
+        <div class="home-hero-actions">
+          <a href="https://github.com/webglossdev/website" target="_blank" rel="noopener noreferrer" class="glass-pill">
+            <span>Repositório GitHub</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- CASO 05: Infraestrutura em Nuvem -->
+      <article class="glass-sheet gosick-case" data-cats="infra">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 22px; margin-top: 4px;">Infraestrutura em Nuvem</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Privado</span>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Oracle Cloud</span>
+          <span class="case-tag">Ubuntu 22.04</span>
+          <span class="case-tag">Nginx Proxy Manager</span>
+        </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> VPS da Oracle Cloud (Forever-Free Tier | Vinhedo) com Ubuntu Linux para
+            rodar projetos leves, gerenciando subdomínios, reverse proxy e certificados SSL.</p>
+          <p><strong>Por Que:</strong> Hospedar serviços fora de casa sem gastar nada e aprender administração real de
+            servidor Linux na prática.</p>
+        </div>
+      </article>
+
+      <!-- CASO 06: Servidor Local (HomeLab) -->
+      <article class="glass-sheet gosick-case" data-cats="infra">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 22px; margin-top: 4px;">Servidor Local &amp; HomeLab</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Em Uso</span>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Tailscale / ZeroTier</span>
+          <span class="case-tag">Jellyfin</span>
+          <span class="case-tag">Minecraft (mcss)</span>
+          <span class="case-tag">Playit.gg</span>
+          <span class="case-tag">Docker</span>
+        </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Serviços para mim e meus amigos rodando localmente: Jellyfin para streaming
+            privado, servidor de Minecraft, Playit.gg sem port-forwarding e rede privada mesh.</p>
+        </div>
+        <ul class="case-milestones">
+          <li class="is-done">Subir todos os serviços em contêineres na máquina atual.</li>
+          <li>Transicionar completamente do ZeroTier ao Tailscale + upgrade 24/7.</li>
+        </ul>
+      </article>
+
+      <!-- CASO 07: Workstation Custom -->
+      <article class="glass-sheet gosick-case" data-cats="hardware">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 22px; margin-top: 4px;">Workstation Custom</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Evolução Contínua</span>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Hardware</span>
+          <span class="case-tag">BIOS &amp; Overclock</span>
+          <span class="case-tag">Áudio 5.1 DIY</span>
+        </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Minha máquina pessoal construída lentamente com peças escolhidas, montadas,
+            afinadas na BIOS (undervolt + RAM 3934 MHz) e com som 5.1 DIY artesanal.</p>
+        </div>
+        <div class="home-hero-actions">
+          <a href="/sobre/setup/" class="glass-pill glass-pill--mini">Inspecionar Setup Completo →</a>
+        </div>
+      </article>
+
+      <!-- CASO 08: Playground e Workloads de IA -->
+      <article class="glass-sheet gosick-case" data-cats="ia">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 22px; margin-top: 4px;">Playground e Workloads de IA</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Laboratório</span>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Ollama / LM Studio</span>
+          <span class="case-tag">Applio</span>
+          <span class="case-tag">MCP Docker</span>
+          <span class="case-tag">Stable Diffusion &amp; LoRA</span>
+        </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Workloads de IA locais para experimentos e automações: LLMs offline,
+            servidores MCP em Docker, inferência de voz e geração de imagens.</p>
+        </div>
+      </article>
+
+      <!-- CASO 09: Lua UI Hub -->
+      <article class="glass-sheet gosick-case gosick-case--wide" data-cats="outros">
+        <div class="case-header">
+          <div>
+            <span class="gosick-case-number"></span>
+            <h2 class="gosick-case-title" style="font-size: 22px; margin-top: 4px;">Lua UI Hub (Ambiente Roblox)</h2>
+          </div>
+          <span class="glass-pill glass-pill--mini">Repositório Arquivado</span>
+        </div>
+        <div class="case-tags">
+          <span class="case-tag">Lua</span>
+          <span class="case-tag">OrionLib</span>
+          <span class="case-tag">Roblox Engine</span>
+        </div>
+        <div class="case-prose">
+          <p><strong>O Quê e Como:</strong> Um hub GUI de scripts para jogos na plataforma Roblox, feito completamente
+            em Lua usando a UI Library OrionLib.</p>
+        </div>
+        <div class="home-hero-actions">
+          <a href="https://github.com/webglossdev/Orionlib/tree/main" target="_blank" rel="noopener noreferrer"
+            class="glass-pill glass-pill--mini">
+            <span>Acessar Repositório</span>
+            <svg class="ui-icon" aria-hidden="true">
+              <use href="#ui-arrow-up-right"></use>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- NA PRANCHETA (Projetos Futuros completos de 1ed3847 + S10+) -->
+    <section class="glass-sheet section-gap gosick-filigree-corners" aria-labelledby="prancheta-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Futuros Experimentos</span>
+          <h2 id="prancheta-title" class="gosick-case-title">Na Prancheta</h2>
+          <p class="glass-copy" style="margin-top: 6px;">
+            Projetos que estão aguardando apenas eu adquirir mais tempo, peças ou experiência técnica.
+          </p>
+        </div>
+      </div>
+
+      <div class="radares-grid">
+        <article class="radar-item">
+          <h3>Website de Playground e Ferramentas IA</h3>
+          <p>Website onde usuários acessam diversas ferramentas de IA, juntando Open WebUI, Applio, modelos locais e
+            APIs em planos gratuitos e pagos.</p>
+        </article>
+        <article class="radar-item">
+          <h3>Casa Inteligente</h3>
+          <p>Automatizar minha casa inteira com aparelhos modulares conectados e controle centralizado focado em
+            economia máxima de energia.</p>
+        </article>
+        <article class="radar-item">
+          <h3>Robô Humanoide Controlado por IA</h3>
+          <p>Robô funcional com exterior impresso em 3D, atuadores mecânicos e cérebro por IA multimodal local
+            (inspirado no Gemini Robotics).</p>
+        </article>
+        <article class="radar-item">
+          <h3>Bicicleta Elétrica DIY</h3>
+          <p>Do zero: células de lítio, pack de bateria customizado, motor de cubo e painel feito por mim (talvez até
+            com PCB desenhada do zero).</p>
+        </article>
+        <article class="radar-item">
+          <h3>Meu Próprio Android Custom (OS)</h3>
+          <p>Fork do AOSP com KernelSU Next, otimizações de scheduler/kernel, zero bloatware e possível versão GSI no
+            GitHub para a comunidade.</p>
+        </article>
+        <article class="radar-item">
+          <h3>Meus Próprios Apps &amp; Notebook S10+</h3>
+          <p>Criar versões próprias das ferramentas que uso do zero — e transformar a placa de um Galaxy S10+ em um
+            notebook Linux DIY.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
 </body>
 
 </html>

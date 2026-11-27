@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gostos, Estante &amp; Hobbies | Leonardo P. Soares</title>
+  <meta name="description"
+    content="Animes favoritos, por que gosto de boas histórias, jogos como osu!, músicas e o que faço fora do terminal." />
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/logo.svg" />
+
+  <script>
+    (function () {
+      try {
+        var tone = localStorage.getItem('glass_tone_override_v1');
+        if (tone === 'dark' || tone === 'balanced' || tone === 'daylight') {
+          document.documentElement.setAttribute('data-glass-tone', tone);
+          document.documentElement.setAttribute('data-glass-tone-mode', tone);
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/liquid-glass.css" />
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+
+<body data-theme="madoka" data-subtheme="sayaka-kyoko" data-bg-key="sobre">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+  <main id="main-content" class="page-stage">
+    <header class="glass-sheet room-hero stained-glass-frame inu-curry-collage">
+      <div class="theme-ornament dual-soulgem-crest" aria-hidden="true">
+
+      </div>
+      <h1 class="glass-title">Gostos, Histórias &amp; Passatempos</h1>
+      <p class="glass-copy" style="max-width: 64ch;">
+        O que eu curto assistir, jogar, ouvir e fazer quando não estou mexendo com terminal ou ferro de solda.
+      </p>
+      <div class="inu-ribbon-trim" aria-hidden="true"></div>
+    </header>
+
+    <!-- ENSAIO ABERTO SOBRE NARRATIVA -->
+    <section class="glass-sheet stained-glass-frame" aria-labelledby="narrativa-title">
+      <span class="glass-kicker">O Que Me Prende em Uma Obra</span>
+      <h2 id="narrativa-title" style="font-size: clamp(22px, 2.4vw, 28px); font-weight: 200; margin: 6px 0 14px;">
+        Por que gosto tanto de analisar histórias
+      </h2>
+      <div class="sobre-editorial-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <p class="glass-copy">
+          O que coloca <strong>Madoka Magica</strong>, <strong>Chuunibyou</strong> e <strong>Gosick</strong> no meu
+          topo
+          não é clichê vazio de romance, mas <strong>altas apostas emocionais</strong>, <strong>idealismo vs.
+            realidade</strong> e dificuldades enfrentadas (como Kazuya e Victorique enfrentando o caos, ou os quase 100
+          loops temporais
+          da Homura).
+        </p>
+        <p class="glass-copy">
+          Adoro aprender sobre metáfora visual, semiótica, conceitos com regras rígidas vs.
+          livres
+          (como o preço matemático de entropia dos Incubadores ou a Maldição das camadas em <em>Made in Abyss</em>).
+        </p>
+      </div>
+
+      <hr class="inu-lace-divider" />
+
+      <span class="glass-kicker">Método das 4 Lentes de Desconstrução</span>
+      <div class="lenses-grid">
+        <div class="lens-item">
+          <strong>01 · O Golpe Principal</strong>
+          <p>A cena exata em que a obra quebra a expectativa e prova que não vai poupar ninguém.</p>
+        </div>
+        <div class="lens-item">
+          <strong>02 · A Engrenagem</strong>
+          <p>A matemática interna que move o universo por consequência lógica, sem conveniência de roteiro.</p>
+        </div>
+        <div class="lens-item">
+          <strong>03 · O Subtexto</strong>
+          <p>O debate psicológico ou social escondido por trás da estética e dos diálogos.</p>
+        </div>
+        <div class="lens-item">
+          <strong>04 · Tensão Estrutural</strong>
+          <p>Escolhas ousadas de direção ou ritmo onde a forma visual espelha o estado mental da obra.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTANTE CLICÁVEL (gostos.json) -->
+    <section class="glass-sheet section-gap" data-gostos-shelf aria-labelledby="estante-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Coleção Comentada · Clique em qualquer item</span>
+          <h2 id="estante-title">Minha Estante</h2>
+        </div>
+        <div class="gostos-search-wrap">
+          <label for="gostos-search" class="sr-only">Filtrar estante por título ou personagem</label>
+          <input type="search" id="gostos-search" class="glass-input" data-gostos-search
+            placeholder="Buscar obra, tag ou nota…" />
+          <span class="gostos-count" data-gostos-count></span>
+        </div>
+      </div>
+
+      <div class="gostos-toolbar">
+        <div class="gostos-tabs" data-gostos-tabs></div>
+      </div>
+
+      <div class="gostos-grid" data-gostos-grid>
+        <p class="glass-copy">Carregando estante de gostos…</p>
+      </div>
+    </section>
+
+    <!-- HOBBIES OFFLINE (Voz autoral 1ed3847 + Fotos Polaroid Inu Curry) -->
+    <section class="glass-sheet section-gap inu-curry-collage" aria-labelledby="hobbies-title">
+      <div class="sheet-head">
+        <div>
+          <span class="glass-kicker">Fora do Terminal</span>
+          <h2 id="hobbies-title">O que eu faço offline (ou quase)</h2>
+        </div>
+      </div>
+
+      <div class="hobbies-gallery">
+        <article class="hobby-story">
+          <figure class="polaroid-cutout" style="--tilt: -1.6deg;">
+            <picture>
+              <source type="image/avif" srcset="/assets/hobbies/avif/elec.avif" />
+              <source type="image/webp" srcset="/assets/hobbies/webp/elec.webp" />
+              <img src="/assets/hobbies/original/elec.jpeg" alt="Consertando eletrônicos com multímetro"
+                loading="lazy" />
+            </picture>
+            <figcaption>Bancada &amp; multímetro</figcaption>
+          </figure>
+          <h3>Consertar e Modificar Eletrônicos</h3>
+          <p>
+            Nossa, só de pensar em abrir algo pra consertar e ficar horas medindo coisa com multímetro só pro problema
+            ser algo banal me deixa ansioso pra começar.
+            Se me pedem pra modificar algo então? Vixe, fico maluco pra fazer.
+          </p>
+        </article>
+
+        <article class="hobby-story">
+          <figure class="polaroid-cutout" style="--tilt: 1.2deg;">
+            <picture>
+              <source type="image/avif" srcset="/assets/hobbies/avif/davinci-resolve.avif" />
+              <source type="image/webp" srcset="/assets/hobbies/webp/davinci-resolve.webp" />
+              <img src="/assets/hobbies/original/davinci-resolve.jpg" alt="Edição no DaVinci Resolve 20"
+                loading="lazy" />
+            </picture>
+            <figcaption>Timeline no DaVinci Resolve</figcaption>
+          </figure>
+          <h3>Edição Audiovisual</h3>
+          <p>
+            Tenho alguns vídeos pra editar no DaVinci Resolve 20 porque me interesso em edição e criação de roteiros.
+            Parte de eu ainda não ter postado tudo é porque minha GPU quebrou e outra parte é preguiça de trocar de
+            software — mas tenho vídeos pro YouTube sendo produzidos!
+          </p>
+        </article>
+
+        <article class="hobby-story">
+          <figure class="polaroid-cutout" style="--tilt: -0.9deg;">
+            <picture>
+              <source type="image/avif" srcset="/assets/hobbies/avif/osu.avif" />
+              <source type="image/webp" srcset="/assets/hobbies/webp/osu.webp" />
+              <img src="/assets/hobbies/original/osu.jpg" alt="Jogatina no osu!" loading="lazy" />
+            </picture>
+            <figcaption>3+ anos clicando círculos</figcaption>
+          </figure>
+          <h3>Jogatina</h3>
+          <p>
+            Gosto de jogar <code>osu!</code> (não acredito que jogo isso há três anos e continuo viciado), e qualquer
+            outro jogo se eu estiver com meus amigos.
+            "Ninguém é de ferro né? Tem que deixar o mlk ter seu tempo de jogar."
+          </p>
+        </article>
+
+        <article class="hobby-story">
+          <figure class="polaroid-cutout" style="--tilt: 1.4deg;">
+            <picture>
+              <source type="image/avif" srcset="/assets/certificates/avif/ONIAP3.2.avif" />
+              <source type="image/webp" srcset="/assets/certificates/webp/ONIAP3.2.webp" />
+              <img src="/assets/certificates/original/ONIAP3.2.png" alt="Olimpíada Nacional de IA" loading="lazy" />
+            </picture>
+            <figcaption>ONIA · 3ª Fase Nacional</figcaption>
+          </figure>
+          <h3>Estudar para Olimpíadas</h3>
+          <p>
+            SÓ depois de estudar o que precisar! (e jogar também né). Estudo principalmente para aquelas ligadas à
+            tecnologia, como ONIA, OBI, OBR e OBICT.
+          </p>
+        </article>
+
+        <article class="hobby-story">
+          <figure class="polaroid-cutout" style="--tilt: -1.3deg;">
+            <picture>
+              <source type="image/avif" srcset="/assets/hobbies/avif/vscode-minimap.avif" />
+              <source type="image/webp" srcset="/assets/hobbies/webp/vscode-minimap.webp" />
+              <img src="/assets/hobbies/original/vscode-minimap.png" alt="Programação no VS Code" loading="lazy" />
+            </picture>
+            <figcaption>Projetos de madrugada</figcaption>
+          </figure>
+          <h3>Tempo ""Livre""</h3>
+          <p>
+            Tire os estudos escolares da minha rotina e você vai ver que ainda tô estudando algo só pela diversão mesmo,
+            fazendo algum projeto pra guardar e nunca mais ver e também jogando (não posso perder minha classificação né
+            kk).
+          </p>
+        </article>
+
+        <article class="hobby-story">
+          <figure class="polaroid-cutout" style="--tilt: 0.8deg;">
+            <picture>
+              <source type="image/avif" srcset="/assets/hobbies/avif/programming.avif" />
+              <source type="image/webp" srcset="/assets/hobbies/webp/programming.webp" />
+              <img src="/assets/hobbies/original/programming.jpg" alt="Consumindo conteúdo e estudando"
+                loading="lazy" />
+            </picture>
+            <figcaption>YouTube, blogs e animes</figcaption>
+          </figure>
+          <h3>Consumindo Conteúdo</h3>
+          <p>
+            No kit jovem do século XXI não podia faltar YouTube, blogs técnicos e streams. Não curto muito vídeos
+            curtos, prefiro vídeos longos bem montados — e sigo vendo animes no meu ritmo.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/wallpaper-engine.js" defer></script>
+  <script src="/js/layout.js" defer></script>
+  <script src="/js/gostos-shelf.js" defer></script>
+  <script src="/js/interactions.js" defer></script>
+</body>
+
+</html>

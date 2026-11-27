@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leonardo Soares • webglossdev / leosoares.rj</title>
+  <meta name="description" content="Links oficiais de Leonardo Soares (@webglossdev &amp; @leosoares.rj)." />
+  <meta name="robots" content="index,follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#09070f" />
+  <script>
+    (function () {
+      var path = window.location.pathname || '';
+      if (window.location.protocol !== 'file:' && !path.endsWith('/') && !/\.html?$/i.test(path)) {
+        window.location.replace(path + '/' + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+
+  <!-- Tipografia Inter (200 ExtraLight / 300 Light) fiel ao redesign Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&amp;display=swap" rel="stylesheet" />
+
+  <!-- CSS 100% autocontido na pasta links/ -->
+  <link rel="stylesheet" href="./style.css?v=20261111-v8" />
+</head>
+
+<body class="figma-links-body">
+  <!-- ==========================================================================
+         FILTRO SVG EXATO DO FIGMA (Chuunibyou Backdrop + Inner Glow Lavanda + Blur)
+         ========================================================================== -->
+  <svg class="figma-svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="figma-bg-filter" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+        <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+          result="hardAlpha" />
+        <feMorphology radius="154" operator="erode" in="SourceAlpha" result="effect1_innerShadow" />
+        <feOffset dy="4" />
+        <feGaussianBlur stdDeviation="50" />
+        <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1" />
+        <feColorMatrix type="matrix" values="0 0 0 0 0.683876 0 0 0 0 0.630177 0 0 0 0 0.923077 0 0 0 0.37 0" />
+        <feBlend mode="normal" in2="shape" result="effect1_innerShadow_merged" />
+        <feGaussianBlur stdDeviation="4.5" result="effect2_foregroundBlur" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ==========================================================================
+         WALLPAPER DE FUNDO (100% autocontido em links/assets/)
+         ========================================================================== -->
+  <div class="figma-wallpaper-wrap" aria-hidden="true">
+    <div class="figma-wallpaper-base"></div>
+    <picture>
+      <source type="image/avif" srcset="./assets/avif/bg-chuunibyou.avif" />
+      <source type="image/webp" srcset="./assets/webp/bg-chuunibyou.webp" />
+      <img src="./assets/original/bg-chuunibyou.jpg" alt="" width="1919" height="1199" fetchpriority="high" decoding="async"
+        class="figma-wallpaper-img" />
+    </picture>
+    <div class="figma-wallpaper-vignette"></div>
+  </div>
+
+  <!-- Player invisível do YouTube (inert remove da árvore de acessibilidade e do foco via Tab) -->
+  <div class="yt-hidden-host" inert>
+    <div id="ytAudioPlayer"></div>
+  </div>
+
+  <!-- ==========================================================================
+         SPLASH DE ENTRADA (estilo guns.lol — desbloqueia áudio no clique e toca em 0:30)
+         ========================================================================== -->
+  <div class="entry-splash-overlay" id="entrySplashOverlay">
+    <button
+      type="button"
+      class="entry-splash-btn"
+      id="entrySplashBtn"
+      aria-label="Clique para ver meus links e iniciar a música"
+    >
+      <span class="entry-splash-content">
+        <span class="entry-splash-text">clique para ver meus links</span>
+        <span class="entry-splash-sub">webglossdev &bull; ♪ Lostinsummer</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ==========================================================================
+         PALCO CENTRALIZADO E ADAPTÁVEL AO DISPLAY (Redesign Group 29)
+         ========================================================================== -->
+  <main class="figma-viewport" id="mainViewport" inert tabindex="-1" aria-label="Página de Links de Leonardo Soares">
+    <div class="figma-stage" id="figmaStage">
+      <div class="figma-hero-area">
+        <!-- Avatar circular flutuante no canto superior esquerdo (116x116 no desktop) -->
+        <div class="profile-avatar-float">
+          <img src="./assets/original/avatar.jpg" alt="Avatar de Leonardo Soares" width="320" height="320"
+            decoding="async" fetchpriority="high" class="profile-avatar-img" />
+        </div>
+
+        <!-- BLOCO SUPERIOR: 3 Lemas + Nome + Nicks -->
+        <header class="figma-header-cluster">
+          <div class="figma-pill-row-1" aria-label="Lemas pessoais">
+            <div class="glass-surface glass-dark-pill mini-pill">
+              <span>Curiosidade</span>
+            </div>
+            <div class="glass-surface glass-dark-pill mini-pill">
+              <span>Conhecimento</span>
+            </div>
+            <div class="glass-surface glass-dark-pill mini-pill">
+              <span>Aperfeiçoamento</span>
+            </div>
+          </div>
+
+          <div class="figma-pill-row-2">
+            <div class="glass-surface glass-name-pill identity-pill">
+              <h1>Leonardo Soares</h1>
+            </div>
+
+            <div class="glass-surface glass-light-surface identity-pill pill-handles">
+              <span>webglossdev / leosoares.rj</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- CONTAINER CENTRAL DE VIDRO (Banners + Grid 3x3 de Redes Sociais) -->
+        <section class="glass-surface glass-light-surface main-links-box" aria-label="Website, Redes Sociais e DevClub">
+          <!-- BANNER SUPERIOR: MEU WEBSITE -->
+          <a href="https://webglossdev.tech/" target="_blank" rel="noopener noreferrer"
+            class="glass-surface glass-dark-pill wide-banner-pill wide-banner-website"
+            aria-label="Meu Website (webglossdev.tech)">
+            <picture>
+              <source type="image/avif" srcset="./assets/avif/icon-webglossdev.avif" />
+              <source type="image/webp" srcset="./assets/webp/icon-webglossdev.webp" />
+              <img src="./assets/original/icon-webglossdev.png" alt="" width="192" height="192" class="wide-banner-icon" />
+            </picture>
+            <span class="wide-banner-text">Meu Website</span>
+            <picture>
+              <source type="image/avif" srcset="./assets/avif/icon-webglossdev.avif" />
+              <source type="image/webp" srcset="./assets/webp/icon-webglossdev.webp" />
+              <img src="./assets/original/icon-webglossdev.png" alt="" width="192" height="192" class="wide-banner-icon" />
+            </picture>
+          </a>
+
+          <!-- GRID 3x3 DE REDES SOCIAIS (Layout exato do Group 29.svg) -->
+          <div class="links-columns-grid">
+            <!-- Linha 1 -->
+            <a href="https://www.youtube.com/@webglossdev" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@webglossdev no YouTube">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-youtube-red.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-youtube-red.webp" />
+                <img src="./assets/original/icon-youtube-red.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@webglossdev</span>
+            </a>
+
+            <a href="https://x.com/webglossdev" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@webglossdev no X">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-x.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-x.webp" />
+                <img src="./assets/original/icon-x.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@webglossdev</span>
+            </a>
+
+            <a href="https://www.instagram.com/webglossdev/" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@webglossdev no Instagram">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-instagram.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-instagram.webp" />
+                <img src="./assets/original/icon-instagram.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@webglossdev</span>
+            </a>
+
+            <!-- Linha 2 -->
+            <a href="https://www.tiktok.com/@leosoares.rj" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@leosoares.rj no TikTok">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-tiktok.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-tiktok.webp" />
+                <img src="./assets/original/icon-tiktok.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@leosoares.rj</span>
+            </a>
+
+            <a href="https://www.youtube.com/@leosoares.rj" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@leosoares.rj no YouTube">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-youtube-cyan.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-youtube-cyan.webp" />
+                <img src="./assets/original/icon-youtube-cyan.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@leosoares.rj</span>
+            </a>
+
+            <a href="https://www.instagram.com/leosoares.rj/" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@leosoares.rj no Instagram">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-instagram.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-instagram.webp" />
+                <img src="./assets/original/icon-instagram.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@leosoares.rj</span>
+            </a>
+
+            <!-- Linha 3 -->
+            <a href="https://github.com/webglossdev" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@webglossdev no GitHub">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-github.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-github.webp" />
+                <img src="./assets/original/icon-github.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@webglossdev</span>
+            </a>
+
+            <a href="https://osu.ppy.sh/users/webglossdev" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" aria-label="@webglossdev no osu!">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-osu.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-osu.webp" />
+                <img src="./assets/original/icon-osu.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle">@webglossdev</span>
+            </a>
+
+            <a href="https://discord.com/users/mineleogamer" target="_blank" rel="noopener noreferrer"
+              class="glass-surface glass-dark-pill social-pill" id="discordPill" data-discord="mineleogamer"
+              aria-label="@mineleogamer no Discord (clique para copiar)">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-discord.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-discord.webp" />
+                <img src="./assets/original/icon-discord.png" alt="" width="256" height="256" class="social-pill-icon" />
+              </picture>
+              <span class="social-pill-handle" id="discordHandleText">@mineleogamer</span>
+            </a>
+          </div>
+
+          <!-- BANNER INFERIOR: ESTUDE NO DEVCLUB TAMBÉM! -->
+          <a href="https://api.membros.devclub.com.br/r/REF_DBJKXZR1" target="_blank" rel="noopener noreferrer"
+            class="glass-surface glass-dark-pill wide-banner-pill wide-banner-devclub"
+            aria-label="Estude no Devclub também!">
+            <picture>
+              <source type="image/avif" srcset="./assets/avif/icon-devclub.avif" />
+              <source type="image/webp" srcset="./assets/webp/icon-devclub.webp" />
+              <img src="./assets/original/icon-devclub.png" alt="" width="160" height="160" class="wide-banner-icon" />
+            </picture>
+            <span class="wide-banner-text">Estude no Devclub também!</span>
+            <picture>
+              <source type="image/avif" srcset="./assets/avif/icon-devclub.avif" />
+              <source type="image/webp" srcset="./assets/webp/icon-devclub.webp" />
+              <img src="./assets/original/icon-devclub.png" alt="" width="160" height="160" class="wide-banner-icon" />
+            </picture>
+          </a>
+        </section>
+      </div>
+
+      <!-- BLOCO INFERIOR: MUSIC PLAYER (Esquerda) + LYRICS SINCRONIZADAS (Direita) -->
+      <div class="figma-bottom-row">
+        <!-- CARD ESQUERDO + POP-UP DE PLATAFORMAS DE MÚSICA -->
+        <div class="music-player-slot" id="musicPlayerSlot">
+          <section class="glass-surface glass-light-surface music-player-card"
+            aria-label="Reprodutor de Música: Lostinsummer por Yowane">
+            <button type="button" class="music-cover-wrap music-platforms-trigger" id="musicPlatformsTrigger"
+              aria-expanded="false" aria-controls="musicPlatformsPopup"
+              aria-label="Capa de Lostinsummer — abrir links nas plataformas de música">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/cover-lostinsummer.avif" />
+                <source type="image/webp" srcset="./assets/webp/cover-lostinsummer.webp" />
+                <img src="./assets/original/cover-lostinsummer.png" alt="" width="746" height="746" class="music-cover-img" />
+              </picture>
+            </button>
+
+            <div class="music-meta">
+              <h2 class="music-title">Lostinsummer</h2>
+              <p class="music-artist">Yowane</p>
+            </div>
+
+            <!-- Botão sutil para liberar áudio caso o navegador bloqueie autoplay com som -->
+            <button type="button" class="glass-surface glass-dark-pill audio-unlock-pill" id="audioUnlockPill" hidden
+              aria-label="Ativar áudio da música">
+              Ativar som
+            </button>
+
+            <!-- Botão Play/Pause em Vidro -->
+            <button type="button" class="music-play-btn" id="musicPlayBtn"
+              aria-label="Reproduzir ou pausar Lostinsummer" aria-pressed="true">
+              <svg class="music-play-svg" viewBox="865 820 45 49" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <defs>
+                  <linearGradient id="playStrokeGrad" x1="870" y1="825" x2="905" y2="865"
+                    gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.10)" />
+                    <stop offset="100%" stop-color="rgba(255,255,255,0.40)" />
+                  </linearGradient>
+                </defs>
+                <!-- Play -->
+                <path class="play-icon-path" style="display: none"
+                  d="M902.866 842.402C904.866 843.557 904.866 846.443 902.866 847.598L874.583 863.927C872.583 865.082 870.083 863.638 870.083 861.329L870.083 828.671C870.083 826.361 872.583 824.918 874.583 826.073L902.866 842.402Z"
+                  fill="rgba(255, 255, 255, 0.09)" stroke="url(#playStrokeGrad)" stroke-width="1.4" />
+                <!-- Pause -->
+                <g class="pause-icon-group">
+                  <rect x="874" y="827" width="8.5" height="36" rx="3" fill="rgba(255, 255, 255, 0.12)"
+                    stroke="url(#playStrokeGrad)" stroke-width="1.3" />
+                  <rect x="890" y="827" width="8.5" height="36" rx="3" fill="rgba(255, 255, 255, 0.12)"
+                    stroke="url(#playStrokeGrad)" stroke-width="1.3" />
+                </g>
+              </svg>
+            </button>
+
+            <!-- Barra de Progresso Interativa + Timestamp -->
+            <div class="music-progress-row">
+              <div class="music-progress-track" id="musicProgressTrack" role="slider" tabindex="0"
+                aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="146" aria-valuenow="30">
+                <div class="music-progress-line"></div>
+                <div class="music-progress-fill" id="musicProgressFill"></div>
+                <div class="glass-surface glass-light-surface music-progress-knob" id="musicProgressKnob"></div>
+              </div>
+              <span class="music-timestamp" id="musicTimestamp">0:30 - 2:26</span>
+            </div>
+          </section>
+
+          <!-- Pop-up de links para plataformas de música (hover no PC / clique no mobile) -->
+          <div class="glass-surface music-platforms-popup" id="musicPlatformsPopup" role="group"
+            aria-label="Ouvir Lostinsummer em plataformas de música" inert>
+            <a href="https://music.apple.com/us/album/lostinsummer-feat-kasane-teto/6815094641?i=6815094642"
+              target="_blank" rel="noopener noreferrer" class="music-platform-link music-platform-apple"
+              aria-label="Ouvir Lostinsummer no Apple Music">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-apple-music.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-apple-music.webp" />
+                <img src="./assets/original/icon-apple-music.png" alt="" width="256" height="256" class="music-platform-icon" />
+              </picture>
+            </a>
+
+            <a href="https://music.youtube.com/watch?v=ZvNruouy08M" target="_blank" rel="noopener noreferrer"
+              class="music-platform-link music-platform-ytm" aria-label="Ouvir Lostinsummer no YouTube Music">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-youtube-music.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-youtube-music.webp" />
+                <img src="./assets/original/icon-youtube-music.png" alt="" width="256" height="256" class="music-platform-icon" />
+              </picture>
+            </a>
+
+            <a href="https://open.spotify.com/track/5ItRwI5kxGSmMVmi2o2As7" target="_blank" rel="noopener noreferrer"
+              class="music-platform-link music-platform-spotify" aria-label="Ouvir Lostinsummer no Spotify">
+              <picture>
+                <source type="image/avif" srcset="./assets/avif/icon-spotify.avif" />
+                <source type="image/webp" srcset="./assets/webp/icon-spotify.webp" />
+                <img src="./assets/original/icon-spotify.png" alt="" width="256" height="256" class="music-platform-icon" />
+              </picture>
+            </a>
+          </div>
+        </div>
+
+        <!-- CARD DIREITO: LYRICS SINCRONIZADAS EM TEMPO REAL -->
+        <section class="glass-surface glass-light-surface lyrics-card" aria-label="Letra sincronizada de Lostinsummer">
+          <h2 class="lyrics-heading">Lyrics</h2>
+          <div class="lyrics-viewport" id="lyricsViewport">
+            <div class="lyrics-track" id="lyricsTrack"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+         MOTOR DE ESCALA + YOUTUBE AUTOPLAY + SINCRONIA DE LYRICS EM TEMPO REAL
+         ========================================================================== -->
+  <script>
+    (function () {
+      // ------------------------------------------------------------------
+      // 1. Escala inteligente baseada no tamanho REAL do conjunto (nunca corta Lyrics)
+      // ------------------------------------------------------------------
+      var stage = document.getElementById('figmaStage');
+
+      function updateLayoutScale() {
+        if (!stage) return;
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+
+        // Em telas estreitas / mobile, empilha naturalmente com scroll vertical
+        if (vw <= 860) {
+          document.documentElement.classList.add('is-compact-layout');
+          document.body.classList.add('is-compact-layout');
+          stage.style.transform = 'none';
+          return;
+        }
+
+        document.documentElement.classList.remove('is-compact-layout');
+        document.body.classList.remove('is-compact-layout');
+
+        var natW = stage.offsetWidth || 972;
+        var natH = stage.offsetHeight || 824;
+
+        var marginX = vw < 1140 ? 28 : 48;
+        var marginY = vh < 860 ? 24 : 36;
+
+        var scaleX = (vw - marginX) / natW;
+        var scaleY = (vh - marginY) / natH;
+        var scale = Math.min(scaleX, scaleY, 1.1);
+
+        // Se precisaria diminuir abaixo de 0.56 (janela muito baixa/estreita), muda para modo rolável compacto
+        if (scale < 0.56) {
+          document.documentElement.classList.add('is-compact-layout');
+          document.body.classList.add('is-compact-layout');
+          stage.style.transform = 'none';
+          return;
+        }
+
+        stage.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+
+      window.addEventListener('resize', updateLayoutScale);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateLayoutScale);
+      }
+      updateLayoutScale();
+
+      // ------------------------------------------------------------------
+      // 2. Copiar Discord (@mineleogamer)
+      // ------------------------------------------------------------------
+      var discordPill = document.getElementById('discordPill');
+      var discordHandleText = document.getElementById('discordHandleText');
+      if (discordPill && discordHandleText) {
+        discordPill.addEventListener('click', function (e) {
+          var tag = discordPill.getAttribute('data-discord') || 'mineleogamer';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            e.preventDefault();
+            navigator.clipboard.writeText(tag).then(function () {
+              var original = discordHandleText.textContent;
+              discordHandleText.textContent = 'Copiado!';
+              setTimeout(function () {
+                discordHandleText.textContent = original;
+              }, 1500);
+            });
+          }
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // 3. Letras sincronizadas oficiais (LRCLIB: Lostinsummer - Yowane, 2:26)
+      // ------------------------------------------------------------------
+      var LYRICS_LRC = [
+        { t: 0.0, text: '♪ Lostinsummer — Yowane' },
+        { t: 3.8, text: "On the way back, we don't even say a word" },
+        { t: 7.36, text: "You're so fast, I run to keep up, but you just walk on" },
+        { t: 10.87, text: 'My summer is still far from done' },
+        { t: 13.21, text: 'But yours has already grown cold' },
+        { t: 16.38, text: "I know what you're gonna say" },
+        { t: 19.85, text: "I know what you're gonna say" },
+        { t: 23.31, text: "I know what you're gonna say" },
+        { t: 26.83, text: "I know what you're gonna say" },
+        { t: 30.31, text: "Don't wanna hear it" },
+        { t: 31.87, text: "I'll follow you anywhere." },
+        { t: 33.89, text: "If you push me away and leave, I'll make a fuss right here." },
+        { t: 37.39, text: "Don't say that you don't want me to cry, just stay here." },
+        { t: 40.89, text: "Don't wanna hear you're sorry, I didn't hear anything" },
+        { t: 44.32, text: "I'm lost in summer" },
+        { t: 45.83, text: "I'll follow you anywhere." },
+        { t: 47.88, text: "If you're trying to be mean on purpose, I don't care" },
+        { t: 51.35, text: "I'll turn into a ghost, haunt you in your nightmares" },
+        { t: 54.84, text: "Stop saying that you're sorry, I didn't hear anything" },
+        { t: 58.3, text: "I'm lost in summer" },
+        { t: 63.19, text: "So you don't love me anymore? Okay, I guess that's just how it is" },
+        { t: 70.23, text: "Just like I can't help myself, I still love you" },
+        { t: 86.48, text: 'Are you really going away?' },
+        { t: 89.95, text: 'Are you really going away?' },
+        { t: 93.32, text: 'Are you really going away?' },
+        { t: 96.81, text: 'Are you really going away?' },
+        { t: 99.52, text: "Can't you at least turn around once?" },
+        { t: 101.89, text: "I'll follow you anywhere." },
+        { t: 103.87, text: "If you push me away and leave I'll make a fuss right here." },
+        { t: 107.45, text: "Don't say that you don't want me to cry, just stay here." },
+        { t: 110.84, text: "Don't wanna hear you're sorry, I didn't hear anything" },
+        { t: 114.41, text: "I'm lost in summer" },
+        { t: 115.95, text: "I'll follow you anywhere." },
+        { t: 117.9, text: "If you're trying to be mean on purpose, I don't care" },
+        { t: 121.38, text: "I'll turn into a ghost, haunt you in your nightmares" },
+        { t: 124.86, text: "Stop saying that you're sorry, I didn't hear anything" },
+        { t: 128.38, text: "I'm lost in summer" },
+        { t: 130.45, text: '...' },
+      ];
+
+      var lyricsViewport = document.getElementById('lyricsViewport');
+      var lyricsTrack = document.getElementById('lyricsTrack');
+      var playBtn = document.getElementById('musicPlayBtn');
+      var unlockPill = document.getElementById('audioUnlockPill');
+      var trackEl = document.getElementById('musicProgressTrack');
+      var fillEl = document.getElementById('musicProgressFill');
+      var knobEl = document.getElementById('musicProgressKnob');
+      var timestampEl = document.getElementById('musicTimestamp');
+      var playPath = playBtn ? playBtn.querySelector('.play-icon-path') : null;
+      var pauseGroup = playBtn ? playBtn.querySelector('.pause-icon-group') : null;
+
+      var entrySplashOverlay = document.getElementById('entrySplashOverlay');
+      var entrySplashBtn = document.getElementById('entrySplashBtn');
+      var mainViewport = document.getElementById('mainViewport');
+
+      var START_TIME = 30; // Começa em 0:30
+      var TOTAL_DURATION = 146; // 2:26
+      var currentTime = START_TIME;
+      var isPlaying = false;
+      var activeLyricIdx = -1;
+      var ytPlayer = null;
+      var ytReady = false;
+      var ytFailed = false;
+      var hasEntered = false;
+      var hasPrewarmed = false;
+      var needsAudioUnlock = false;
+      var pausedByUser = false;
+      var userHasInteracted = false;
+      var audioUnlockedConfirmed = false;
+      var verifyTimer = null;
+      var verifyAttempts = 0;
+      var lastTickMs = performance.now();
+
+      // Renderiza todas as linhas da letra na interface
+      var lyricEls = [];
+      if (lyricsTrack) {
+        LYRICS_LRC.forEach(function (entry, idx) {
+          var p = document.createElement('p');
+          p.className = 'lyric-line';
+          p.textContent = entry.text;
+          p.setAttribute('data-idx', String(idx));
+          p.addEventListener('click', function (e) {
+            e.stopPropagation();
+            seekToTime(entry.t, true);
+          });
+          lyricsTrack.appendChild(p);
+          lyricEls.push(p);
+        });
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
+        var m = Math.floor(s / 60);
+        var rem = s % 60;
+        return m + ':' + (rem < 10 ? '0' : '') + rem;
+      }
+
+      function updatePlayButtonUI(playing) {
+        if (playBtn) {
+          playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        }
+        if (playPath && pauseGroup) {
+          playPath.style.display = playing ? 'none' : '';
+          pauseGroup.style.display = playing ? '' : 'none';
+        }
+      }
+
+      function updateLyricsSync(timeSec, forceScroll) {
+        var newIdx = 0;
+        for (var i = LYRICS_LRC.length - 1; i >= 0; i--) {
+          if (timeSec >= LYRICS_LRC[i].t) {
+            newIdx = i;
+            break;
+          }
+        }
+
+        if (newIdx !== activeLyricIdx || forceScroll) {
+          activeLyricIdx = newIdx;
+          lyricEls.forEach(function (el, idx) {
+            el.classList.remove('is-active', 'is-next', 'is-near', 'is-past');
+            if (idx === newIdx) {
+              el.classList.add('is-active');
+            } else if (idx === newIdx + 1) {
+              el.classList.add('is-next');
+            } else if (idx === newIdx + 2) {
+              el.classList.add('is-near');
+            } else if (idx < newIdx) {
+              el.classList.add('is-past');
+            }
+          });
+
+          if (lyricsViewport && lyricEls[newIdx]) {
+            var targetEl = lyricEls[newIdx];
+            var targetTop = Math.max(0, targetEl.offsetTop - 8);
+            lyricsViewport.scrollTo({
+              top: targetTop,
+              behavior: forceScroll ? 'auto' : 'smooth',
+            });
+          }
+        }
+      }
+
+      function renderProgress(timeSec) {
+        var pct = Math.max(0, Math.min(100, (timeSec / TOTAL_DURATION) * 100));
+        if (knobEl) knobEl.style.left = pct + '%';
+        if (fillEl) fillEl.style.width = pct + '%';
+        if (timestampEl) {
+          timestampEl.textContent =
+            formatTime(timeSec) + ' - ' + formatTime(TOTAL_DURATION);
+        }
+        if (trackEl) {
+          trackEl.setAttribute('aria-valuenow', String(Math.round(timeSec)));
+          trackEl.setAttribute('aria-valuemax', String(TOTAL_DURATION));
+        }
+      }
+
+      function seekToTime(sec, ensurePlayAndUnmute) {
+        currentTime = Math.max(0, Math.min(TOTAL_DURATION - 0.2, sec));
+        if (ytReady && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+          ytPlayer.seekTo(currentTime, true);
+          if (ensurePlayAndUnmute) {
+            unlockAudioAndPlay();
+          }
+        } else if (ensurePlayAndUnmute) {
+          userHasInteracted = true;
+          pausedByUser = false;
+          isPlaying = true;
+          updatePlayButtonUI(true);
+        }
+        renderProgress(currentTime);
+        updateLyricsSync(currentTime, false);
+      }
+
+      function showUnlockPill(visible) {
+        needsAudioUnlock = visible;
+        if (unlockPill) {
+          unlockPill.hidden = !visible;
+        }
+      }
+
+      function getMediaAutoplayPolicy() {
+        try {
+          if (typeof navigator.getAutoplayPolicy === 'function') {
+            return navigator.getAutoplayPolicy('mediaelement');
+          }
+        } catch (err) { }
+        return '';
+      }
+
+      function isPlayerMuted(p) {
+        return Boolean(p && typeof p.isMuted === 'function' && p.isMuted());
+      }
+
+      function getPlayerStateSafe(p) {
+        return p && typeof p.getPlayerState === 'function' ? p.getPlayerState() : -1;
+      }
+
+      function clearVerifyTimer() {
+        if (verifyTimer) {
+          clearTimeout(verifyTimer);
+          verifyTimer = null;
+        }
+      }
+
+      function removeGlobalUnlockListeners() {
+        window.removeEventListener('click', handleGlobalClickUnlock);
+        window.removeEventListener('keydown', handleGlobalKeyUnlock);
+      }
+
+      function schedulePlaybackCheck(delayMs) {
+        clearVerifyTimer();
+        verifyTimer = setTimeout(function () {
+          verifyTimer = null;
+          if (!ytReady || !ytPlayer || pausedByUser) return;
+
+          var st = getPlayerStateSafe(ytPlayer);
+          var muted = isPlayerMuted(ytPlayer);
+
+          // Aguarda buffering antes de assumir bloqueio de autoplay no Firefox
+          if (st === 3 && verifyAttempts < 4) {
+            verifyAttempts += 1;
+            schedulePlaybackCheck(500);
+            return;
+          }
+
+          if (st === 1 && !muted) {
+            audioUnlockedConfirmed = true;
+            isPlaying = true;
+            updatePlayButtonUI(true);
+            showUnlockPill(false);
+            removeGlobalUnlockListeners();
+            return;
+          }
+
+          if (userHasInteracted && verifyAttempts < 3) {
+            verifyAttempts += 1;
+            try {
+              if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+              if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(65);
+              if (st !== 1 && typeof ytPlayer.playVideo === 'function') {
+                ytPlayer.playVideo();
+              }
+            } catch (err) { }
+            schedulePlaybackCheck(450);
+            return;
+          }
+
+          if (st === 1 && muted) {
+            isPlaying = true;
+            updatePlayButtonUI(true);
+            showUnlockPill(true);
+            return;
+          }
+
+          if (!userHasInteracted) {
+            try {
+              if (typeof ytPlayer.mute === 'function') ytPlayer.mute();
+              if (typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo();
+            } catch (err) { }
+            showUnlockPill(true);
+            verifyTimer = setTimeout(function () {
+              verifyTimer = null;
+              if (!ytReady || !ytPlayer || pausedByUser) return;
+              var mutedSt = getPlayerStateSafe(ytPlayer);
+              if (mutedSt !== 1 && mutedSt !== 3) {
+                isPlaying = false;
+                updatePlayButtonUI(false);
+                showUnlockPill(true);
+              }
+            }, 650);
+          } else {
+            isPlaying = st === 1 || st === 3;
+            updatePlayButtonUI(isPlaying);
+            showUnlockPill(true);
+          }
+        }, delayMs);
+      }
+
+      function unlockAudioAndPlay() {
+        userHasInteracted = true;
+        pausedByUser = false;
+        isPlaying = true;
+        updatePlayButtonUI(true);
+        showUnlockPill(false);
+        if (ytReady && ytPlayer) {
+          verifyAttempts = 0;
+          try {
+            if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+            if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(65);
+            if (typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo();
+          } catch (err) { }
+          schedulePlaybackCheck(350);
+        }
+      }
+
+      function isActivatingKey(key) {
+        return (
+          key !== 'Tab' &&
+          key !== 'Escape' &&
+          key !== 'Shift' &&
+          key !== 'Control' &&
+          key !== 'Alt' &&
+          key !== 'Meta' &&
+          key !== 'CapsLock' &&
+          key !== 'NumLock' &&
+          key !== 'ScrollLock'
+        );
+      }
+
+      function handleGlobalClickUnlock() {
+        if (!hasEntered) return;
+        userHasInteracted = true;
+        if (pausedByUser || audioUnlockedConfirmed) return;
+        if (
+          needsAudioUnlock ||
+          !ytReady ||
+          (ytReady && ytPlayer && (isPlayerMuted(ytPlayer) || getPlayerStateSafe(ytPlayer) !== 1))
+        ) {
+          unlockAudioAndPlay();
+        }
+      }
+
+      function handleGlobalKeyUnlock(e) {
+        if (!hasEntered || !isActivatingKey(e.key)) return;
+        userHasInteracted = true;
+        if (pausedByUser || audioUnlockedConfirmed) return;
+        if (e.target === playBtn || e.target === unlockPill) return;
+        if (
+          needsAudioUnlock ||
+          !ytReady ||
+          (ytReady && ytPlayer && (isPlayerMuted(ytPlayer) || getPlayerStateSafe(ytPlayer) !== 1))
+        ) {
+          unlockAudioAndPlay();
+        }
+      }
+
+      // Usa click/keydown (não pointerdown) para garantir ativação de usuário no Firefox sem pausar ao clicar em Play
+      window.addEventListener('click', handleGlobalClickUnlock, { passive: true });
+      window.addEventListener('keydown', handleGlobalKeyUnlock, { passive: true });
+
+      if (unlockPill) {
+        unlockPill.addEventListener('click', function (e) {
+          e.stopPropagation();
+          unlockAudioAndPlay();
+        });
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          userHasInteracted = true;
+          var st = getPlayerStateSafe(ytPlayer);
+          var muted = isPlayerMuted(ytPlayer);
+
+          if (needsAudioUnlock || (ytReady && ytPlayer && (muted || (st !== 1 && st !== 3)))) {
+            unlockAudioAndPlay();
+            return;
+          }
+
+          isPlaying = !isPlaying;
+          pausedByUser = !isPlaying;
+          updatePlayButtonUI(isPlaying);
+          if (ytReady && ytPlayer) {
+            try {
+              if (isPlaying) {
+                if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+                if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(65);
+                ytPlayer.playVideo();
+                showUnlockPill(false);
+                verifyAttempts = 0;
+                schedulePlaybackCheck(350);
+              } else {
+                clearVerifyTimer();
+                ytPlayer.pauseVideo();
+                showUnlockPill(false);
+              }
+            } catch (err) { }
+          }
+        });
+      }
+
+      if (trackEl) {
+        trackEl.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var rect = trackEl.getBoundingClientRect();
+          var ratio = (e.clientX - rect.left) / rect.width;
+          ratio = Math.max(0, Math.min(1, ratio));
+          seekToTime(ratio * TOTAL_DURATION, true);
+        });
+
+        trackEl.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            seekToTime(currentTime + 5, false);
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            seekToTime(currentTime - 5, false);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            seekToTime(0, false);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            seekToTime(TOTAL_DURATION - 1, false);
+          }
+        });
+      }
+
+      function syncLoop(nowMs) {
+        var dt = Math.min(0.25, (nowMs - lastTickMs) / 1000);
+        lastTickMs = nowMs;
+
+        if (!hasEntered) {
+          renderProgress(currentTime);
+          requestAnimationFrame(syncLoop);
+          return;
+        }
+
+        if (ytReady && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
+          var ytState = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+          var dur = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+          if (dur > 30) TOTAL_DURATION = Math.round(dur);
+
+          if (ytState === 1) {
+            currentTime = ytPlayer.getCurrentTime();
+            isPlaying = true;
+            updatePlayButtonUI(true);
+          } else if (ytState === 0) {
+            ytPlayer.seekTo(0, true);
+            ytPlayer.playVideo();
+            currentTime = 0;
+          }
+        } else if (ytFailed && isPlaying) {
+          currentTime += dt;
+          if (currentTime >= TOTAL_DURATION) {
+            currentTime = 0;
+          }
+        }
+
+        renderProgress(currentTime);
+        updateLyricsSync(currentTime, false);
+        requestAnimationFrame(syncLoop);
+      }
+
+      function hideSplashOverlay() {
+        if (!entrySplashOverlay || entrySplashOverlay.hidden || entrySplashOverlay.hasAttribute('data-closing')) {
+          return;
+        }
+        entrySplashOverlay.setAttribute('data-closing', '');
+        if (mainViewport) {
+          mainViewport.inert = false;
+          if (typeof mainViewport.focus === 'function') {
+            try {
+              mainViewport.focus({ preventScroll: true });
+            } catch (err) {
+              mainViewport.focus();
+            }
+          }
+        }
+
+        function finishHide() {
+          if (entrySplashOverlay.hasAttribute('data-closing')) {
+            entrySplashOverlay.removeAttribute('data-closing');
+            entrySplashOverlay.hidden = true;
+          }
+        }
+
+        if (typeof entrySplashOverlay.getAnimations === 'function') {
+          var anims = entrySplashOverlay.getAnimations();
+          if (anims.length > 0) {
+            Promise.race([
+              Promise.all(anims.map(function (a) { return a.finished.catch(function () { }); })),
+              new Promise(function (r) { setTimeout(r, 600); }),
+            ]).then(finishHide);
+            return;
+          }
+        }
+        finishHide();
+      }
+
+      function enterExperience(e) {
+        if (hasEntered) return;
+        if (e && typeof e.stopPropagation === 'function') {
+          e.stopPropagation();
+        }
+        hasEntered = true;
+        userHasInteracted = true;
+        pausedByUser = false;
+        isPlaying = true;
+        currentTime = START_TIME;
+        updatePlayButtonUI(true);
+        renderProgress(START_TIME);
+        updateLyricsSync(START_TIME, true);
+        hideSplashOverlay();
+
+        if (ytReady && ytPlayer) {
+          verifyAttempts = 0;
+          try {
+            if (typeof ytPlayer.unMute === 'function') ytPlayer.unMute();
+            if (typeof ytPlayer.setVolume === 'function') ytPlayer.setVolume(65);
+            var cur = typeof ytPlayer.getCurrentTime === 'function' ? ytPlayer.getCurrentTime() : 0;
+            if (Math.abs(cur - START_TIME) > 1.2 && typeof ytPlayer.seekTo === 'function') {
+              ytPlayer.seekTo(START_TIME, true);
+            }
+            if (typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo();
+          } catch (err) { }
+          schedulePlaybackCheck(400);
+        }
+      }
+
+      if (entrySplashBtn) {
+        entrySplashBtn.addEventListener('click', enterExperience);
+      } else {
+        hasEntered = true;
+        if (mainViewport) mainViewport.inert = false;
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (!hasEntered && (e.key === 'Enter' || e.key === ' ') && e.target !== entrySplashBtn) {
+          e.preventDefault();
+          enterExperience();
+        }
+      });
+
+      function initYouTubePlayer() {
+        var initialPolicy = getMediaAutoplayPolicy();
+        window.onYouTubeIframeAPIReady = function () {
+          var policy = getMediaAutoplayPolicy() || initialPolicy;
+          var startMuted =
+            !hasEntered || (!userHasInteracted && (policy === 'allowed-muted' || policy === 'disallowed'));
+          var playerVars = {
+            autoplay: 1,
+            enablejsapi: 1,
+            start: START_TIME,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            iv_load_policy: 3,
+            loop: 1,
+            playlist: 'HuQwAtdbYT4',
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+          };
+          if (startMuted) {
+            playerVars.mute = 1;
+          }
+          if (window.location.protocol.indexOf('http') === 0) {
+            playerVars.origin = window.location.origin;
+          }
+
+          ytPlayer = new YT.Player('ytAudioPlayer', {
+            height: '200',
+            width: '200',
+            videoId: 'HuQwAtdbYT4',
+            playerVars: playerVars,
+            events: {
+              onReady: function (ev) {
+                ytReady = true;
+                var p = ev.target;
+                try {
+                  if (typeof p.getIframe === 'function') {
+                    var iframe = p.getIframe();
+                    if (iframe) {
+                      iframe.title = 'Reprodutor de áudio de fundo: Lostinsummer';
+                      iframe.tabIndex = -1;
+                      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                    }
+                  }
+
+                  var readyPolicy = getMediaAutoplayPolicy() || policy;
+
+                  if (!hasEntered) {
+                    if (typeof p.mute === 'function') p.mute();
+                    if (typeof p.seekTo === 'function') p.seekTo(START_TIME, true);
+                    if (readyPolicy !== 'disallowed' && typeof p.playVideo === 'function') {
+                      p.playVideo();
+                    }
+                    updatePlayButtonUI(false);
+                    showUnlockPill(false);
+                    return;
+                  }
+
+                  if (pausedByUser) {
+                    updatePlayButtonUI(false);
+                    showUnlockPill(false);
+                    return;
+                  }
+
+                  verifyAttempts = 0;
+                  if (typeof p.unMute === 'function') p.unMute();
+                  if (typeof p.setVolume === 'function') p.setVolume(65);
+                  if (typeof p.seekTo === 'function') {
+                    p.seekTo(currentTime > 1.5 ? currentTime : START_TIME, true);
+                  }
+                  if (typeof p.playVideo === 'function') p.playVideo();
+                  schedulePlaybackCheck(450);
+                } catch (e) {
+                  if (!hasEntered) return;
+                  try {
+                    p.mute();
+                    p.playVideo();
+                    showUnlockPill(true);
+                  } catch (e2) {
+                    isPlaying = false;
+                    updatePlayButtonUI(false);
+                    showUnlockPill(true);
+                  }
+                }
+              },
+              onStateChange: function (ev) {
+                if (ev.data === 1) {
+                  if (!hasEntered) {
+                    if (!hasPrewarmed) {
+                      hasPrewarmed = true;
+                      try {
+                        ev.target.pauseVideo();
+                        ev.target.seekTo(START_TIME, true);
+                      } catch (err) { }
+                    }
+                    return;
+                  }
+                  if (pausedByUser) {
+                    try {
+                      ev.target.pauseVideo();
+                    } catch (err) { }
+                    return;
+                  }
+                  isPlaying = true;
+                  updatePlayButtonUI(true);
+                  if (isPlayerMuted(ev.target)) {
+                    if (userHasInteracted && verifyAttempts < 3) {
+                      verifyAttempts += 1;
+                      try {
+                        ev.target.unMute();
+                        ev.target.setVolume(65);
+                      } catch (err) { }
+                      schedulePlaybackCheck(350);
+                    } else {
+                      showUnlockPill(true);
+                    }
+                  } else {
+                    audioUnlockedConfirmed = true;
+                    showUnlockPill(false);
+                    removeGlobalUnlockListeners();
+                  }
+                } else if (ev.data === 2) {
+                  if (!hasEntered) return;
+                  isPlaying = false;
+                  updatePlayButtonUI(false);
+                  if (!pausedByUser) {
+                    showUnlockPill(true);
+                  }
+                } else if (ev.data === 0) {
+                  ev.target.seekTo(0, true);
+                  ev.target.playVideo();
+                }
+              },
+              onAutoplayBlocked: function () {
+                if (!hasEntered || pausedByUser) return;
+                try {
+                  if (ytPlayer && typeof ytPlayer.mute === 'function') {
+                    ytPlayer.mute();
+                    ytPlayer.playVideo();
+                  }
+                } catch (err) { }
+                showUnlockPill(true);
+                verifyAttempts = 0;
+                schedulePlaybackCheck(450);
+              },
+              onError: function () {
+                ytFailed = true;
+                ytReady = false;
+                showUnlockPill(false);
+              },
+            },
+          });
+        };
+
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        tag.onerror = function () {
+          ytFailed = true;
+          ytReady = false;
+          showUnlockPill(false);
+        };
+        document.head.appendChild(tag);
+      }
+
+      updatePlayButtonUI(false);
+      renderProgress(START_TIME);
+      updateLyricsSync(START_TIME, true);
+      initYouTubePlayer();
+      requestAnimationFrame(syncLoop);
+
+      // ------------------------------------------------------------------
+      // 4. Pop-up de plataformas da música (hover/clique apenas na capa / teclado)
+      // ------------------------------------------------------------------
+      var musicPlayerSlot = document.getElementById('musicPlayerSlot');
+      var musicPlatformsTrigger = document.getElementById('musicPlatformsTrigger');
+      var musicPlatformsPopup = document.getElementById('musicPlatformsPopup');
+      if (musicPlayerSlot && musicPlatformsTrigger && musicPlatformsPopup) {
+        var coverHovered = false;
+        var popupHovered = false;
+        var popupPinned = false;
+        var hoverSuppressed = false;
+        var popupHideTimer = null;
+
+        function isCompactView() {
+          return document.documentElement.classList.contains('is-compact-layout');
+        }
+
+        function cancelPopupHide() {
+          if (popupHideTimer) {
+            clearTimeout(popupHideTimer);
+            popupHideTimer = null;
+          }
+        }
+
+        function schedulePopupHoverClose() {
+          cancelPopupHide();
+          popupHideTimer = setTimeout(function () {
+            popupHideTimer = null;
+            syncPopupVisibility();
+          }, 140);
+        }
+
+        function syncPopupVisibility() {
+          var activeEl = document.activeElement;
+          var focusInsidePopup = Boolean(
+            activeEl &&
+            activeEl !== document.body &&
+            musicPlatformsPopup.contains(activeEl)
+          );
+          var hovered = !isCompactView() && !hoverSuppressed && (coverHovered || popupHovered);
+          var open = popupPinned || hovered || focusInsidePopup;
+          musicPlatformsPopup.classList.toggle('is-open', open);
+          musicPlatformsPopup.inert = !open;
+          musicPlatformsTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        function closeMusicPlatformsPopup(returnFocus) {
+          cancelPopupHide();
+          var focusWasInPopup = musicPlatformsPopup.contains(document.activeElement);
+          popupPinned = false;
+          coverHovered = false;
+          popupHovered = false;
+          hoverSuppressed = false;
+          musicPlatformsPopup.classList.remove('is-open');
+          musicPlatformsPopup.inert = true;
+          musicPlatformsTrigger.setAttribute('aria-expanded', 'false');
+          if (returnFocus && focusWasInPopup) {
+            musicPlatformsTrigger.focus();
+          }
+        }
+
+        musicPlatformsTrigger.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse' || isCompactView()) return;
+          cancelPopupHide();
+          hoverSuppressed = false;
+          coverHovered = true;
+          syncPopupVisibility();
+        });
+
+        musicPlatformsTrigger.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          coverHovered = false;
+          hoverSuppressed = false;
+          schedulePopupHoverClose();
+        });
+
+        musicPlatformsPopup.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse' || isCompactView()) return;
+          cancelPopupHide();
+          popupHovered = true;
+          syncPopupVisibility();
+        });
+
+        musicPlatformsPopup.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          popupHovered = false;
+          schedulePopupHoverClose();
+        });
+
+        musicPlatformsTrigger.addEventListener('click', function () {
+          cancelPopupHide();
+          if (popupPinned) {
+            popupPinned = false;
+            hoverSuppressed = coverHovered;
+          } else {
+            popupPinned = true;
+            hoverSuppressed = false;
+          }
+          syncPopupVisibility();
+        });
+
+        musicPlatformsPopup.addEventListener('focusin', function () {
+          cancelPopupHide();
+          syncPopupVisibility();
+        });
+
+        musicPlatformsPopup.addEventListener('focusout', function () {
+          setTimeout(syncPopupVisibility, 0);
+        });
+
+        window.addEventListener('resize', function () {
+          if ((coverHovered || popupHovered) && isCompactView()) {
+            coverHovered = false;
+            popupHovered = false;
+            hoverSuppressed = false;
+            syncPopupVisibility();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          var insideInteractive =
+            musicPlatformsTrigger.contains(e.target) || musicPlatformsPopup.contains(e.target);
+          if (!insideInteractive && musicPlatformsPopup.classList.contains('is-open')) {
+            closeMusicPlatformsPopup(false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && musicPlatformsPopup.classList.contains('is-open')) {
+            e.stopPropagation();
+            closeMusicPlatformsPopup(true);
+            hoverSuppressed = true;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
