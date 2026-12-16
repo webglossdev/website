@@ -7,11 +7,6 @@
                                         "webp":  "bg-chuunibyou.webp"
                                     },
                                     {
-                                        "orig":  "bg-chuunibyou-bk.jpg",
-                                        "avif":  "bg-chuunibyou-bk.avif",
-                                        "webp":  "bg-chuunibyou-bk.webp"
-                                    },
-                                    {
                                         "orig":  "bg-chuunibyou-bk1.jpg",
                                         "avif":  "bg-chuunibyou-bk1.avif",
                                         "webp":  "bg-chuunibyou-bk1.webp"
@@ -40,11 +35,6 @@
                                         "orig":  "bg-chuunibyou-bk6.jpg",
                                         "avif":  "bg-chuunibyou-bk6.avif",
                                         "webp":  "bg-chuunibyou-bk6.webp"
-                                    },
-                                    {
-                                        "orig":  "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.jpg",
-                                        "avif":  "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.avif",
-                                        "webp":  "wallpaper-takanashi-rikka-by-soko-sensei-1920x1200.webp"
                                     },
                                     {
                                         "orig":  "wp2357759-chuniby-demo-koi-ga-shitai-wallpapers.jpg",
@@ -330,11 +320,6 @@
                                      "webp":  "1085852.webp"
                                  },
                                  {
-                                     "orig":  "bg-abyss.jpg",
-                                     "avif":  "bg-abyss.avif",
-                                     "webp":  "bg-abyss.webp"
-                                 },
-                                 {
                                      "orig":  "thumb-1920-1000342.jpg",
                                      "avif":  "thumb-1920-1000342.avif",
                                      "webp":  "thumb-1920-1000342.webp"
@@ -415,11 +400,6 @@
                                             "orig":  "811607.jpg",
                                             "avif":  "811607.avif",
                                             "webp":  "811607.webp"
-                                        },
-                                        {
-                                            "orig":  "thumb-1920-1137027.png",
-                                            "avif":  "thumb-1920-1137027.avif",
-                                            "webp":  "thumb-1920-1137027.webp"
                                         },
                                         {
                                             "orig":  "thumb-1920-718319.png",
